@@ -615,3 +615,35 @@ h2 { margin-bottom: 0; font-size: clamp(2.05rem, 3.2vw, 3.15rem); line-height: 1
   .analogy-grid { grid-template-columns: 1fr; }
   .analogy-visual svg { max-height: 190px; }
 }
+
+/* ---------------------------------------------------------------------------
+   Showcase: workflow prompts and example workflows
+   --------------------------------------------------------------------------- */
+.prompt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.prompt-card { display: flex; flex-direction: column; min-width: 0; padding: 24px; border: 1px solid var(--border); background: linear-gradient(155deg, #14161c, #0c0e12); }
+.prompt-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; color: #7d838d; font: 600 .58rem "SFMono-Regular", Consolas, monospace; letter-spacing: .1em; }
+.prompt-card .interface-tag { color: #a7acb5; }
+.prompt-card h3 { margin: 0 0 8px; font-size: 1.14rem; letter-spacing: -.025em; }
+.prompt-card > p { margin: 0 0 17px; color: var(--muted); font-size: .85rem; line-height: 1.8; }
+.prompt-card .agent-prompt { max-width: none; margin: auto 0 0; }
+.prompt-card .example-tags { margin: 16px 0 0; }
+.folder-list { border-top: 1px solid #353841; }
+.folder-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: start; gap: 20px; padding: 20px 4px; border-bottom: 1px solid #2a2d34; transition: background .2s; }
+.folder-row:hover { background: rgba(255, 255, 255, .025); }
+.folder-kind { padding-top: 3px; color: #efb877; font: 600 .56rem "SFMono-Regular", Consolas, monospace; letter-spacing: .12em; }
+.folder-main { min-width: 0; }
+.folder-main > code { display: block; margin-bottom: 7px; color: #f0c089; font: .83rem "SFMono-Regular", Consolas, monospace; overflow-wrap: anywhere; }
+.folder-main p { max-width: 820px; margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.8; }
+.folder-main p code { color: #edbd89; font-family: "SFMono-Regular", Consolas, monospace; }
+.folder-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+.folder-tags span { padding: 5px 7px; border: 1px solid #343841; color: #afb3bd; font: 600 .55rem "SFMono-Regular", Consolas, monospace; letter-spacing: .08em; }
+.folder-open { padding-top: 2px; color: #868d98; font: 600 .56rem "SFMono-Regular", Consolas, monospace; letter-spacing: .08em; white-space: nowrap; }
+.folder-row:hover .folder-open { color: #f1bd86; }
+@media (max-width: 1050px) {
+  .prompt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .prompt-grid { grid-template-columns: 1fr; }
+  .folder-row { grid-template-columns: 1fr; gap: 8px; }
+  .folder-open { text-align: left; }
+}

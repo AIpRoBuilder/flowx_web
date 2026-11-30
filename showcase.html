@@ -7,8 +7,8 @@
     <meta name="google-site-verification" content="z1j2lOwTCyCSmdxdT_rCZAdQoIIs76KouPiEtdd7D3k" />
     <meta name="baidu-site-verification" content="codeva-i7WjuOg6xc" />
     <meta name="yandex-verification" content="f1fecc89b8e0a217" />
-    <title>Showcase | What a FlowX build leaves behind</title>
-    <meta name="description" content="FlowX showcase: a five-node picture workflow, the ticket-triage quickstart, SDK evolution and guided repair, media pipelines, and A2A delegation" />
+    <title>Showcase | Workflow prompts and example workflows</title>
+    <meta name="description" content="Three copyable FlowX workflow prompts and all four example files in the examples folder: _demo_agent.py, sdk_quickstart.py, sdk_evolve.py, and sdk_guided_repair.py." />
     <link rel="canonical" href="https://www.flow-x.work/showcase.html" />
     <link rel="alternate" hreflang="en" href="https://www.flow-x.work/showcase.html" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.flow-x.work/showcase.zh-CN.html" />
@@ -18,24 +18,24 @@
     <meta property="og:url" content="https://www.flow-x.work/showcase.html" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="zh_CN" />
-    <meta property="og:title" content="Showcase | What a FlowX build leaves behind" />
-    <meta property="og:description" content="From a recorded five-node picture workflow to ticket triage, SDK evolution, media pipelines, and A2A delegation." />
+    <meta property="og:title" content="Showcase | Workflow prompts and example workflows" />
+    <meta property="og:description" content="Three copyable prompts and all four example files in the examples folder. Copy a prompt, or open the source it came from." />
     <meta property="og:image" content="https://www.flow-x.work/assets/social-card.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="FlowX: build the process and keep it evolving" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Showcase | What a FlowX build leaves behind" />
-    <meta name="twitter:description" content="From a recorded five-node picture workflow to ticket triage, SDK evolution, media pipelines, and A2A delegation." />
+    <meta name="twitter:title" content="Showcase | Workflow prompts and example workflows" />
+    <meta name="twitter:description" content="Three copyable prompts and all four example files in the examples folder. Copy a prompt, or open the source it came from." />
     <meta name="twitter:image" content="https://www.flow-x.work/assets/social-card.png" />
     <meta name="twitter:image:alt" content="FlowX: build the process and keep it evolving" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "Showcase | What a FlowX build leaves behind",
-        "description": "FlowX showcase: a five-node picture workflow, the ticket-triage quickstart, SDK evolution and guided repair, media pipelines, and A2A delegation",
+        "name": "Showcase | Workflow prompts and example workflows",
+        "description": "Three copyable FlowX workflow prompts and all four example files in the examples folder: _demo_agent.py, sdk_quickstart.py, sdk_evolve.py, and sdk_guided_repair.py.",
         "url": "https://www.flow-x.work/showcase.html",
         "inLanguage": "en",
         "isPartOf": { "@type": "WebSite", "name": "FlowX", "url": "https://www.flow-x.work/" }
@@ -88,151 +88,87 @@
     <main id="main">
       <section class="page-hero" id="top">
         <div class="container page-hero-inner">
-          <p class="page-kicker"><a href="index.html">FLOWX</a> <span aria-hidden="true">/</span> SHOWCASE</p>
-          <h1>What a build<br /><span>leaves behind</span></h1>
-          <p class="section-lead">A recorded DeepSeek Harness session, a ticket-triage walkthrough, and the SDK examples that show repair and evolution. Every case is a real repository artifact, not a marketing mock.</p>
+          <p class="page-kicker"><a href="index.html">FLOWX</a> <span aria-hidden="true">/</span> SHOWCASE <span aria-hidden="true">/</span> EXAMPLES</p>
+          <h1>Workflow prompts<br /><span>and example workflows</span></h1>
+          <p class="section-lead">Three copyable prompts and all four example files in the examples folder. Nothing else: copy a prompt, or open the source it came from.</p>
           <div class="page-actions">
-            <a class="button button-primary" href="assets/picture-workflow-demo.html">Open the live demo <span aria-hidden="true">↗</span></a>
-            <a class="button button-outline" href="https://github.com/AIpRoBuilder/FlowX/tree/main/examples" target="_blank" rel="noopener noreferrer">Browse examples <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="#prompts">Copy a prompt <span aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="https://github.com/AIpRoBuilder/FlowX/tree/main/examples" target="_blank" rel="noopener noreferrer">Open examples/ <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="page-meta"><span><strong>5</strong> NODES · PICTURE DEMO</span><span><strong>3</strong> NODES · TICKET TRIAGE</span><span><strong>3</strong> SDK EXAMPLES</span></div>
+          <div class="page-meta"><span><strong>03</strong> PROMPTS · COPY-READY</span><span><strong>04</strong> EXAMPLE FILES</span><span><strong>SOURCE</strong> · EXAMPLES/</span></div>
         </div>
       </section>
 
-      <section class="section grid-surface">
+      <section class="section grid-surface" id="prompts">
         <div class="container">
           <div class="section-intro split-intro">
-            <div><p class="eyebrow"><span>01</span> / THE RECORDING</p><h2>A five-node workflow<br /><span class="text-gradient">builds itself</span></h2></div>
-            <p class="section-lead">From a RunningHub reference to a tested graph: FlowX plans the nodes, audits and dry-runs each one, then renders, scores, and packages four image variants</p>
+            <div><p class="eyebrow"><span>01</span> / WORKFLOW PROMPTS</p><h2>Copy an intent<br /><span class="text-gradient">into your harness</span></h2></div>
+            <p class="section-lead">Paste one into your coding agent after setup; FlowX turns it into a requirement, contract tasks, gated nodes, tests, and a runnable service</p>
           </div>
-          <a class="case-card is-featured" href="assets/picture-workflow-demo.html">
-            <div class="case-copy">
-              <span class="interface-label">TEXT-TO-IMAGE / DEEPSEEK HARNESS</span>
-              <h3>Picture workflow demo</h3>
-              <p>The host agent writes each node, FlowX gates the results, and the FlowX canvas syncs prompt and image cards. The recording covers the build conversation and the finished five-node run.</p>
-              <ul class="example-tags"><li>5 NODES</li><li>DRY-RUN TESTS</li><li>INTERACTIVE RECORDING</li></ul>
-              <span class="case-link">Open the interactive demo ↗</span>
-            </div>
-            <div class="case-visual"><img src="assets/picture-workflow-demo.gif" alt="Recording of a FlowX picture-generation workflow in DeepSeek Harness" width="1024" height="720" loading="lazy" /></div>
-          </a>
+          <div class="prompt-grid">
+            <article class="prompt-card">
+              <div class="prompt-card-head"><span>PROMPT 01 / GREETING</span><span class="interface-tag">EXAMPLES/</span></div>
+              <h3>Greeting workflow</h3>
+              <p>The two-node intent behind the SDK examples; it runs offline with a scripted agent.</p>
+              <div class="agent-prompt">
+                <div class="prompt-header"><span>PROMPT</span><button type="button" class="copy-button" data-copy-target="prompt-greeting" data-copied="Copied" data-failed="Copy manually" aria-label="Copy the greeting workflow prompt"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
+                <p id="prompt-greeting">Use flowx to build a workflow. A greeting workflow: Greeter produces a greeting and Shouter returns it in upper case.</p>
+                <span class="copy-result" role="status" aria-live="polite"></span>
+              </div>
+              <ul class="example-tags"><li>2 NODES</li><li>_DEMO_AGENT.PY</li></ul>
+            </article>
+            <article class="prompt-card">
+              <div class="prompt-card-head"><span>PROMPT 02 / EVOLVE ONE NODE</span><span class="interface-tag">EXAMPLES/</span></div>
+              <h3>Evolve one node</h3>
+              <p>Freeze graph topology, rewrite only the target node, and revalidate compatible descendants.</p>
+              <div class="agent-prompt">
+                <div class="prompt-header"><span>PROMPT</span><button type="button" class="copy-button" data-copy-target="prompt-evolve-one-node" data-copied="Copied" data-failed="Copy manually" aria-label="Copy the evolve one node prompt"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
+                <p id="prompt-evolve-one-node">Use flowx to evolve the Greeter node so it greets with "hey" instead of "hello". Keep the graph topology frozen, reuse unchanged nodes, and revalidate the descendants.</p>
+                <span class="copy-result" role="status" aria-live="polite"></span>
+              </div>
+              <ul class="example-tags"><li>NODE SCOPE</li><li>SDK_EVOLVE.PY</li></ul>
+            </article>
+            <article class="prompt-card">
+              <div class="prompt-card-head"><span>PROMPT 03 / REPAIR A NODE</span><span class="interface-tag">EXAMPLES/</span></div>
+              <h3>Repair a rejected node</h3>
+              <p>Turn a rejection into a bounded repair task that fixes exactly what FlowX reported.</p>
+              <div class="agent-prompt">
+                <div class="prompt-header"><span>PROMPT</span><button type="button" class="copy-button" data-copy-target="prompt-repair-a-node" data-copied="Copied" data-failed="Copy manually" aria-label="Copy the repair a node prompt"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
+                <p id="prompt-repair-a-node">Use flowx to repair the rejected node in my workflow. Fix only the findings FlowX returns — rule, line, and remediation — then submit the task again.</p>
+                <span class="copy-result" role="status" aria-live="polite"></span>
+              </div>
+              <ul class="example-tags"><li>FINDINGS</li><li>SDK_GUIDED_REPAIR.PY</li></ul>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section class="section">
+      <section class="section" id="workflows">
         <div class="container">
-          <div class="section-intro split-intro">
-            <div><p class="eyebrow"><span>02</span> / MORE BUILDS</p><h2>Different jobs.<br />Same <span class="text-gradient">loop</span></h2></div>
-            <p class="section-lead">Each case leaves a graph, versioned nodes, tests, and a runnable service; open the source to inspect the exact artifacts</p>
+          <div class="section-intro">
+            <div><p class="eyebrow"><span>02</span> / EXAMPLE WORKFLOWS</p><h2>Open the build,<br />not a <span class="text-gradient">summary</span></h2></div>
           </div>
-          <div class="case-grid">
-            <article class="case-card">
-              <span class="interface-label">QUICKSTART / MCP</span>
-              <h3>Ticket triage</h3>
-              <p>Classify a support ticket, assign a priority, and draft a reply as structured output. The README walks from intent to contract tasks to a finished build.</p>
-              <div class="case-visual"><pre>create_workflow("ticket-triage")
-begin_build(intent=...)
-  → requirement
-  → workflow.json
-  → classify + test
-  → prioritize + test
-  → draft_reply + test</pre></div>
-              <a class="case-link" href="https://github.com/AIpRoBuilder/FlowX#quick-start" target="_blank" rel="noopener noreferrer">Read the walkthrough ↗</a>
-            </article>
-            <article class="case-card">
-              <span class="interface-label">SDK / EVOLUTION</span>
-              <h3>Change one node</h3>
-              <p><code>examples/sdk_evolve.py</code> targets a single node, keeps the graph topology frozen, and reuses the nodes whose inputs did not change.</p>
-              <div class="case-visual"><pre>begin_build(
-  workflow_id,
-  intent="change the reply tone",
-  target="draft_reply",
-)
-reused: classify, prioritize</pre></div>
-              <a class="case-link" href="https://github.com/AIpRoBuilder/FlowX/blob/main/examples/sdk_evolve.py" target="_blank" rel="noopener noreferrer">Open the example ↗</a>
-            </article>
-            <article class="case-card">
-              <span class="interface-label">SDK / REPAIR</span>
-              <h3>Fix exactly what failed</h3>
-              <p><code>examples/sdk_guided_repair.py</code> walks a rejected node through findings, a repair task, and a second submission that passes.</p>
-              <div class="case-visual"><pre>findings: [
-  { rule_id, line, message, remediation }
-]
-→ repair task (attempt 2)
-→ submit_task(...)
-→ published v2</pre></div>
-              <a class="case-link" href="https://github.com/AIpRoBuilder/FlowX/blob/main/examples/sdk_guided_repair.py" target="_blank" rel="noopener noreferrer">Open the example ↗</a>
-            </article>
-            <article class="case-card">
-              <span class="interface-label">MEDIA / FLOWX 1.0.3</span>
-              <h3>Prompt, image, and video cards</h3>
-              <p>Generated nodes can return media cards alongside structured text. The media toolkit adds provider helpers, Pillow, FFmpeg, and a dry-run mode for zero-cost node tests.</p>
-              <div class="case-visual"><pre>node output:
-  cards: [
-    { type: "prompt", ... },
-    { type: "image", ... },
-    { type: "video", ... }
-  ]</pre></div>
-              <a class="case-link" href="https://github.com/AIpRoBuilder/FlowX#news" target="_blank" rel="noopener noreferrer">Read the release note ↗</a>
-            </article>
-            <article class="case-card">
-              <span class="interface-label">A2A / PEER AGENT</span>
-              <h3>Delegate a build</h3>
-              <p>Another agent can start a build through the non-streaming adapter. While contract tasks are open, the A2A task is <code>input-required</code>; answer on the same task id.</p>
-              <div class="case-visual"><pre>flowx-a2a --host 127.0.0.1 --port 8001
-
-POST /a2a  message/send
-→ input-required
-→ { task_id, artifacts }</pre></div>
-              <a class="case-link" href="https://github.com/AIpRoBuilder/FlowX#a2a-server" target="_blank" rel="noopener noreferrer">Read the A2A contract ↗</a>
-            </article>
-            <article class="case-card">
-              <span class="interface-label">UNDER THE HOOD / ARCHITECTURE</span>
-              <h3>Two entities, one runtime</h3>
-              <p>The builder gates artifacts and renders the service; the service manager runs steps and returns evidence. The generated FastAPI runtime sits underneath your UI.</p>
-              <div class="case-visual"><pre>intent → requirement → graph
-→ nodes + tests → entrypoint
-→ FastAPI + ag_ui_workflow
-→ run journal + evidence</pre></div>
-              <a class="case-link" href="https://github.com/AIpRoBuilder/FlowX#architecture" target="_blank" rel="noopener noreferrer">See the architecture ↗</a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section grid-surface">
-        <div class="container">
-          <div class="section-intro split-intro">
-            <div><p class="eyebrow"><span>03</span> / RECIPES</p><h2>Prompts that give<br />the agent a <span class="text-gradient">real job</span></h2></div>
-            <p class="section-lead">Copy one into your harness after setup; FlowX will turn it into contracts, gates, and a service</p>
-          </div>
-          <div class="recipe-grid">
-            <article class="recipe"><h3>Support triage</h3><pre>Use flowx to build a workflow.
-
-Accept a support ticket, classify its
-category, assign a priority, and draft
-a reply as structured output.</pre></article>
-            <article class="recipe"><h3>Document brief</h3><pre>Use flowx to build a workflow.
-
-Read a long document, extract the
-decisions, risks, and owners, then
-produce a one-page brief.</pre></article>
-            <article class="recipe"><h3>Image variants</h3><pre>Use flowx to build a workflow.
-
-Turn a product brief into four image
-prompts, render the candidates, score
-them, and package the winners.</pre></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="build-cta">
-        <div class="container build-cta-inner">
-          <p class="eyebrow"><span>04</span> / NEXT</p>
-          <h2>Bring your own<br /><span class="text-gradient">real workflow</span></h2>
-          <p class="section-lead">The fastest demo is the process your team already runs by hand. Build it once, inspect it, then evolve one node at a time.</p>
-          <div class="page-actions">
-            <a class="button button-primary" href="manual.html#install">Install FlowX <span aria-hidden="true">↗</span></a>
-            <a class="button button-outline" href="tools.html">Browse the tools <span aria-hidden="true">↗</span></a>
+          <div class="folder-list">
+            <a class="folder-row" href="https://github.com/AIpRoBuilder/FlowX/blob/main/examples/_demo_agent.py" target="_blank" rel="noopener noreferrer">
+              <span class="folder-kind">AGENT</span>
+              <div class="folder-main"><code>_demo_agent.py</code><p>A scripted stand-in for the coding agent: it answers the greeting workflow's contract tasks with a fixed requirement, graph, node code, and tests so the examples run offline.</p><div class="folder-tags"><span>OFFLINE</span><span>CONTRACT TASKS</span></div></div>
+              <span class="folder-open">OPEN SOURCE ↗</span>
+            </a>
+            <a class="folder-row" href="https://github.com/AIpRoBuilder/FlowX/blob/main/examples/sdk_quickstart.py" target="_blank" rel="noopener noreferrer">
+              <span class="folder-kind">SDK</span>
+              <div class="folder-main"><code>sdk_quickstart.py</code><p>Build the two-node greeting workflow with FlowXClient, inspect the published artifacts, drive one step, and stop the service.</p><div class="folder-tags"><span>2 NODES</span><span>QUICKSTART</span></div></div>
+              <span class="folder-open">OPEN SOURCE ↗</span>
+            </a>
+            <a class="folder-row" href="https://github.com/AIpRoBuilder/FlowX/blob/main/examples/sdk_evolve.py" target="_blank" rel="noopener noreferrer">
+              <span class="folder-kind">SDK</span>
+              <div class="folder-main"><code>sdk_evolve.py</code><p>Evolve an existing workflow: rewrite only the Greeter node with topology frozen, or edit the whole graph while unchanged nodes are reused.</p><div class="folder-tags"><span>NODE OR GRAPH</span><span>REUSE</span></div></div>
+              <span class="folder-open">OPEN SOURCE ↗</span>
+            </a>
+            <a class="folder-row" href="https://github.com/AIpRoBuilder/FlowX/blob/main/examples/sdk_guided_repair.py" target="_blank" rel="noopener noreferrer">
+              <span class="folder-kind">SDK</span>
+              <div class="folder-main"><code>sdk_guided_repair.py</code><p>Submit a deliberately wrong node, read the findings and repair task, fix exactly those issues, and submit again.</p><div class="folder-tags"><span>FINDINGS</span><span>ATTEMPT 2</span></div></div>
+              <span class="folder-open">OPEN SOURCE ↗</span>
+            </a>
           </div>
         </div>
       </section>

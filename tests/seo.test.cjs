@@ -170,6 +170,19 @@ test('tools pages ship the full 22-tool registry with filters', () => {
   }
 });
 
+test('showcase pages list copyable prompts and every examples folder file', () => {
+  for (const file of ['showcase.html', 'showcase.zh-CN.html']) {
+    const html = read(file);
+    assert.equal([...html.matchAll(/class="prompt-card"/g)].length, 3, `${file} lists three prompts`);
+    assert.equal([...html.matchAll(/class="folder-row"/g)].length, 4, `${file} lists four example files`);
+    assert.equal([...html.matchAll(/data-copy-target="prompt-/g)].length, 3, `${file} makes every prompt copyable`);
+    for (const name of ['_demo_agent.py', 'sdk_quickstart.py', 'sdk_evolve.py', 'sdk_guided_repair.py']) {
+      assert.ok(html.includes(`examples/${name}`), `${file} links examples/${name}`);
+    }
+    assert.doesNotMatch(html, /case-grid|recipe-grid/, `${file} drops the old case and recipe sections`);
+  }
+});
+
 test('manual pages expose the setup anchors used across the site', () => {
   for (const file of ['manual.html', 'manual.zh-CN.html']) {
     const html = read(file);

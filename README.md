@@ -16,11 +16,11 @@
 docker compose up --build -d
 ```
 
-默认监听本机 8080 端口。网站包含中英文首页，以及一一对应的 `why`（设计理念）、`tools`（MCP 工具面）、`showcase`（案例）和 `manual`（手册）页面；另有 `index.en.html`（旧英文地址的兼容跳转）、`styles.css`、`assets/`、`robots.txt` 和 `sitemap.xml`。
+默认监听本机 8080 端口。网站包含中英文首页，以及一一对应的 `why`（设计理念）、`tools`（MCP 工具面）、`showcase`（工作流提示词与示例工作流）和 `manual`（手册）页面；另有 `index.en.html`（旧英文地址的兼容跳转）、`styles.css`、`assets/`、`robots.txt` 和 `sitemap.xml`。
 
 ## 搜索与分享
 
-网站的规范地址为 <https://www.flow-x.work/>。每组中英文页面均包含规范地址、语言替代链接、社交分享元数据和结构化数据。首页的示例区链接到 `assets/picture-workflow-demo.html` 交互演示；站点地图列出五组中英文页面和该英文示例页；旧英文地址会跳转至首页。
+网站的规范地址为 <https://www.flow-x.work/>。每组中英文页面均包含规范地址、语言替代链接、社交分享元数据和结构化数据。首页的示例区链接到 `assets/picture-workflow-demo.html` 交互演示；案例页只列出可复制的工作流提示词与 examples 文件夹中的示例文件；站点地图列出五组中英文页面和该英文示例页；旧英文地址会跳转至首页。
 
 搜索引擎只读取域名根目录下的 `robots.txt`。使用自定义域名部署在根目录时，仓库中的文件会声明站点地图地址。请在搜索引擎站长工具中提交 <https://www.flow-x.work/sitemap.xml>。
 

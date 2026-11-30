@@ -16,11 +16,11 @@ The site can be deployed to GitHub Pages or another static host. An Nginx contai
 docker compose up --build -d
 ```
 
-The default host port is 8080. The site consists of English and Chinese homepages plus paired `why` (design rationale), `tools` (MCP tool surface), `showcase` (examples), and `manual` pages, along with `index.en.html` (a compatibility redirect), `styles.css`, `assets/`, `robots.txt`, and `sitemap.xml`.
+The default host port is 8080. The site consists of English and Chinese homepages plus paired `why` (design rationale), `tools` (MCP tool surface), `showcase` (workflow prompts and example workflows), and `manual` pages, along with `index.en.html` (a compatibility redirect), `styles.css`, `assets/`, `robots.txt`, and `sitemap.xml`.
 
 ## Search and sharing
 
-The canonical site is <https://www.flow-x.work/>. Every English and Chinese page includes canonical and language-alternate links, social sharing metadata, and structured data. The homepage examples section links to the interactive demo at `assets/picture-workflow-demo.html`; the sitemap lists the five page pairs plus that English-only example; the old English URL redirects to the homepage.
+The canonical site is <https://www.flow-x.work/>. Every English and Chinese page includes canonical and language-alternate links, social sharing metadata, and structured data. The homepage examples section links to the interactive demo at `assets/picture-workflow-demo.html`; the showcase lists copyable workflow prompts and every file in the examples folder; the sitemap lists the five page pairs plus that English-only example; the old English URL redirects to the homepage.
 
 Search engines only read `robots.txt` from the domain root. When deployed at the root of the custom domain, the included file declares the sitemap URL. Submit <https://www.flow-x.work/sitemap.xml> in your search engine's webmaster tools.
 
