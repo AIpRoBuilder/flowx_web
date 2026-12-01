@@ -175,6 +175,7 @@ h2 { margin-bottom: 0; font-size: clamp(2.05rem, 3.2vw, 3.15rem); line-height: 1
 .code-window { min-width: 0; border: 1px solid #343741; background: #0b0c10; }
 .code-header { min-height: 47px; padding: 0 16px; border-bottom: 1px solid #2b2e35; letter-spacing: .04em; }
 .code-window pre { max-width: 100%; margin: 0; padding: 20px 16px; overflow-x: auto; color: #d3d5dc; font: .76rem/1.8 "SFMono-Regular", Consolas, monospace; tab-size: 2; }
+.code-window pre.prompt-pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: "SFMono-Regular", Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
 .code-caption { margin: 16px 0 0; }
 .code-caption code { color: #edbd89; font-family: "SFMono-Regular", Consolas, monospace; }
 .agent-install { margin-top: 16px; border: 1px solid var(--border); background: rgba(16, 18, 23, .96); }
@@ -375,9 +376,10 @@ h2 { margin-bottom: 0; font-size: clamp(2.05rem, 3.2vw, 3.15rem); line-height: 1
 .live-stat b { color: #eab67c; font-weight: 600; }
 .signal-footnote { margin: 14px 0 0; }
 .quickstart-section .install-window { margin-top: 0; margin-bottom: 2px; }
+.quickstart-section .prompt-grid { margin-top: 16px; }
 .contact-inner > div { min-width: 0; }
-.contact-inner .install-window { max-width: 620px; margin-top: 22px; }
-.contact-inner .install-window pre { font-size: .7rem; }
+.contact-inner .install-window { max-width: 620px; margin: 22px 0 22px; }
+.contact-inner .install-window pre { font-size: .74rem; }
 
 .ladder-section { background: #0b0d11; }
 .ladder { border-top: 1px solid #30333a; }
