@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
+const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
 const site = 'https://www.flow-x.work/';
@@ -213,4 +214,111 @@ test('crawler files and the compatibility redirect are included in deployments',
   assert.match(dockerfile, /COPY \*\.html \/usr\/share\/nginx\/html\//);
   assert.match(dockerfile, /COPY robots\.txt sitemap\.xml \/usr\/share\/nginx\/html\//);
   assert.match(dockerfile, /COPY assets \/usr\/share\/nginx\/html\/assets/);
+});
+
+test('both homepages bind all live GitHub repo stats in Moments of the loop', () => {
+  const expectedKeys = ['latest_release', 'stargazers_count', 'forks_count', 'releases_count'];
+  const snapshots = ['index.html', 'index.zh-CN.html'].map((file) => {
+    const html = read(file);
+    const matches = [...html.matchAll(/data-github-stat="([^"]+)">([^<]+)</g)];
+    assert.deepEqual(
+      matches.map(([, key]) => key),
+      expectedKeys,
+      `${file} binds ${expectedKeys.join(', ')}`
+    );
+    return Object.fromEntries(matches.map(([, key, value]) => [key, value]));
+  });
+  assert.deepEqual(snapshots[0], snapshots[1], 'EN and ZH homepages share identical fallback values');
+});
+
+function runSiteStatsHarness({ fetchImpl, storage = new Map() }) {
+  const elements = [
+    { dataset: { githubStat: 'latest_release' }, textContent: 'v1.0.3' },
+    { dataset: { githubStat: 'stargazers_count' }, textContent: '239' },
+    { dataset: { githubStat: 'forks_count' }, textContent: '12' },
+    { dataset: { githubStat: 'releases_count' }, textContent: '5' },
+  ];
+  const localStorage = {
+    getItem: (key) => (storage.has(key) ? storage.get(key) : null),
+    setItem: (key, value) => storage.set(key, String(value)),
+  };
+  const document = {
+    querySelector: (selector) => (selector === '.mobile-menu' ? { addEventListener() {}, open: false } : null),
+    querySelectorAll: (selector) => (selector === '[data-github-stat]' ? elements : []),
+  };
+  const context = vm.createContext({
+    AbortController,
+    clearTimeout,
+    document,
+    fetch: fetchImpl,
+    setTimeout,
+    window: { isSecureContext: true, localStorage, matchMedia: () => ({ matches: false }) },
+  });
+  vm.runInContext(read('assets/site.js'), context);
+  return {
+    storage,
+    values: () => Object.fromEntries(elements.map((el) => [el.dataset.githubStat, el.textContent])),
+  };
+}
+
+test('site.js updates live GitHub stats via fallbacks when api.github.com is rate-limited', async () => {
+  const calls = [];
+  const jsonResponse = (body, status = 200, headers = {}) => ({
+    ok: status >= 200 && status < 300,
+    status,
+    headers: new Headers(headers),
+    json: async () => body,
+  });
+
+  const storage = new Map();
+  const harness = runSiteStatsHarness({
+    storage,
+    fetchImpl: async (url) => {
+      calls.push(url);
+      if (url.startsWith('https://api.github.com/')) {
+        return jsonResponse(
+          { message: 'API rate limit exceeded' },
+          403,
+          { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': String(Math.floor(Date.now() / 1000) + 1800) }
+        );
+      }
+      if (url.endsWith('/stars/AIpRoBuilder/FlowX.json')) return jsonResponse({ value: '1.2k' });
+      if (url.endsWith('/forks/AIpRoBuilder/FlowX.json')) return jsonResponse({ value: '15' });
+      if (url === 'https://ungh.cc/repos/AIpRoBuilder/FlowX') {
+        return jsonResponse({ repo: { stars: 1234, forks: 15 } });
+      }
+      if (url.endsWith('/v/release/AIpRoBuilder/FlowX.json')) return jsonResponse({ value: 'v1.0.6' });
+      if (url === 'https://ungh.cc/repos/AIpRoBuilder/FlowX/releases') {
+        return jsonResponse({
+          releases: [{ tag: 'v1.0.5' }, { tag: 'v1.0.4' }, { tag: 'v1.0.3' }, { tag: 'v1.0.2' }, { tag: 'v1.0.1' }, { tag: 'v1.0.0' }, { tag: 'v1' }],
+        });
+      }
+      throw new Error(`Unexpected URL: ${url}`);
+    },
+  });
+
+  await new Promise((resolve) => setTimeout(resolve, 30));
+  assert.deepEqual(harness.values(), {
+    latest_release: 'v1.0.6',
+    stargazers_count: '1,234',
+    forks_count: '15',
+    releases_count: '8',
+  });
+
+  // Subsequent load (e.g., switching EN <-> ZH) uses fresh cache with zero network requests.
+  calls.length = 0;
+  const secondLoad = runSiteStatsHarness({
+    storage,
+    fetchImpl: async () => {
+      throw new Error('should not fetch while cache is fresh');
+    },
+  });
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.equal(calls.length, 0);
+  assert.deepEqual(secondLoad.values(), {
+    latest_release: 'v1.0.6',
+    stargazers_count: '1,234',
+    forks_count: '15',
+    releases_count: '8',
+  });
 });
