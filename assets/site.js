@@ -1,15 +1,17 @@
 const mobileMenu = document.querySelector('.mobile-menu');
 
-mobileMenu.addEventListener('click', (event) => {
-  if (event.target.closest('a')) mobileMenu.open = false;
-});
+if (mobileMenu) {
+  mobileMenu.addEventListener('click', (event) => {
+    if (event.target.closest('a')) mobileMenu.open = false;
+  });
 
-mobileMenu.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && mobileMenu.open) {
-    mobileMenu.open = false;
-    mobileMenu.querySelector('summary').focus();
-  }
-});
+  mobileMenu.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobileMenu.open) {
+      mobileMenu.open = false;
+      mobileMenu.querySelector('summary').focus();
+    }
+  });
+}
 
 function copyWithSelection(text, button) {
   const field = document.createElement('textarea');
@@ -102,6 +104,100 @@ document.querySelectorAll('[data-quote-carousel]').forEach((carousel) => {
   });
   show(index);
   start();
+});
+
+// Interactive Agent <-> FlowX runtime walkthrough
+document.querySelectorAll('[data-interaction-demo]').forEach((demo) => {
+  const tabs = [...demo.querySelectorAll('[data-demo-tab]')];
+  const panels = [...demo.querySelectorAll('[data-demo-panel]')];
+  const counter = demo.querySelector('[data-demo-counter]');
+  const prevBtn = demo.querySelector('[data-demo-prev]');
+  const nextBtn = demo.querySelector('[data-demo-next]');
+  const playBtn = demo.querySelector('[data-demo-play]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let index = Math.max(0, tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'));
+  let timer = null;
+
+  function stopAuto() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+    if (playBtn) {
+      playBtn.setAttribute('aria-pressed', 'false');
+      playBtn.textContent = playBtn.dataset.playLabel || 'Play';
+    }
+  }
+
+  function select(target, focusTab = false) {
+    if (tabs.length === 0) return;
+    index = (target + tabs.length) % tabs.length;
+    tabs.forEach((tab, pos) => {
+      const active = pos === index;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+    panels.forEach((panel, pos) => {
+      panel.hidden = pos !== index;
+    });
+    if (counter) {
+      counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(tabs.length).padStart(2, '0')}`;
+    }
+    if (focusTab) tabs[index].focus();
+  }
+
+  function toggleAuto() {
+    if (timer) {
+      stopAuto();
+      return;
+    }
+    if (reducedMotion.matches || tabs.length < 2) return;
+    if (playBtn) {
+      playBtn.setAttribute('aria-pressed', 'true');
+      playBtn.textContent = playBtn.dataset.pauseLabel || 'Pause';
+    }
+    timer = setInterval(() => {
+      if (index === tabs.length - 1) {
+        stopAuto();
+      } else {
+        select(index + 1);
+      }
+    }, 3600);
+  }
+
+  tabs.forEach((tab, pos) => {
+    tab.addEventListener('click', () => {
+      stopAuto();
+      select(pos);
+    });
+    tab.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        stopAuto();
+        select(pos + 1, true);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        stopAuto();
+        select(pos - 1, true);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        stopAuto();
+        select(0, true);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        stopAuto();
+        select(tabs.length - 1, true);
+      }
+    });
+  });
+
+  prevBtn?.addEventListener('click', () => { stopAuto(); select(index - 1); });
+  nextBtn?.addEventListener('click', () => { stopAuto(); select(index + 1); });
+  playBtn?.addEventListener('click', toggleAuto);
+  if (playBtn && reducedMotion.matches) {
+    playBtn.hidden = true;
+  }
+  select(index);
 });
 
 // Tools registry: group filter and full-text search

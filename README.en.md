@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [FlowX project](https://github.com/AIpRoBuilder/FlowX) · [Documentation](https://github.com/AIpRoBuilder/FlowX#readme)
 
-This is the static introduction website for FlowX. FlowX is an open-source workflow builder and service manager for AI agents: your coding agent writes the workflow, and FlowX audits, tests, versions, and runs it through MCP, Python SDK, and A2A interfaces. This repository contains the website only, not the FlowX engine or MCP server.
+This is the static introduction website for FlowX. FlowX helps AI agents build, invoke, interact with, and evolve **Agent Capabilities**—reusable, executable workflows with explicit steps, automated checks, versioned artifacts, and a local interactive runtime exposed via MCP (23 tools), Python SDK, and A2A. This repository contains the website only, not the FlowX engine or MCP server.
 
 ## Local preview
 

@@ -7,8 +7,8 @@
     <meta name="google-site-verification" content="z1j2lOwTCyCSmdxdT_rCZAdQoIIs76KouPiEtdd7D3k" />
     <meta name="baidu-site-verification" content="codeva-i7WjuOg6xc" />
     <meta name="yandex-verification" content="f1fecc89b8e0a217" />
-    <title>手册 | 安装并运行 FlowX</title>
-    <meta name="description" content="FlowX 手册：安装、配置工作区、注册 MCP 服务、安装 Agent skill、构建第一个工作流、使用 Python SDK 或 A2A，并了解架构和安全边界" />
+    <title>手册 | 安装、构建并调用 FlowX Agent 可调用能力</title>
+    <meta name="description" content="FlowX 技术手册：Agent 可调用能力概念、交互式工作流运行时、前置条件、安装、工作区配置、23 个 MCP 工具注册、辅助 Skill、Python SDK、A2A 与安全边界。" />
     <link rel="canonical" href="https://www.flow-x.work/manual.zh-CN.html" />
     <link rel="alternate" hreflang="en" href="https://www.flow-x.work/manual.html" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.flow-x.work/manual.zh-CN.html" />
@@ -18,24 +18,24 @@
     <meta property="og:url" content="https://www.flow-x.work/manual.zh-CN.html" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:locale:alternate" content="en_US" />
-    <meta property="og:title" content="手册 | 安装并运行 FlowX" />
-    <meta property="og:description" content="安装 FlowX、注册 MCP 服务、安装 Agent skill、构建第一个工作流，并检查构建留下的产物。" />
+    <meta property="og:title" content="手册 | 安装、构建并调用 FlowX Agent 可调用能力" />
+    <meta property="og:description" content="安装 FlowX、注册 23 个 MCP 工具或辅助 Skill、构建第一个 Agent 可调用能力、处理 input_required 暂停交互，并了解安全边界。" />
     <meta property="og:image" content="https://www.flow-x.work/assets/social-card.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="FlowX：构建可持续演进的执行过程" />
+    <meta property="og:image:alt" content="FlowX：让 Agent 拥有可以直接调用的工作能力" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="手册 | 安装并运行 FlowX" />
-    <meta name="twitter:description" content="安装 FlowX、注册 MCP 服务、安装 Agent skill、构建第一个工作流，并检查构建留下的产物。" />
+    <meta name="twitter:title" content="手册 | 安装、构建并调用 FlowX Agent 可调用能力" />
+    <meta name="twitter:description" content="安装 FlowX、注册 23 个 MCP 工具或辅助 Skill、构建第一个 Agent 可调用能力、处理 input_required 暂停交互，并了解安全边界。" />
     <meta name="twitter:image" content="https://www.flow-x.work/assets/social-card.png" />
-    <meta name="twitter:image:alt" content="FlowX：构建可持续演进的执行过程" />
+    <meta name="twitter:image:alt" content="FlowX：让 Agent 拥有可以直接调用的工作能力" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "TechArticle",
         "headline": "FlowX 手册",
-        "description": "安装 FlowX、注册 MCP 服务、安装 Agent skill、构建第一个工作流，并检查构建留下的产物。",
+        "description": "安装 FlowX、注册 23 个 MCP 工具或辅助 Skill、构建第一个 Agent 可调用能力、处理 input_required 暂停交互，并了解安全边界。",
         "url": "https://www.flow-x.work/manual.zh-CN.html",
         "inLanguage": "zh-CN",
         "isPartOf": { "@type": "WebSite", "name": "FlowX", "url": "https://www.flow-x.work/" }
@@ -67,7 +67,7 @@
             <a href="manual.zh-CN.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">中</a><span aria-hidden="true">/</span><a href="manual.html" lang="en" hreflang="en">EN</a>
           </nav>
           <a class="header-github" href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          <a class="button button-small button-light" href="#install">开始构建 <span aria-hidden="true">↗</span></a>
+          <a class="button button-small button-light" href="#install">安装 FlowX <span aria-hidden="true">↗</span></a>
         </div>
 
         <details class="mobile-menu">
@@ -77,7 +77,7 @@
             <a href="tools.zh-CN.html">工具面</a>
             <a href="showcase.zh-CN.html">案例</a>
             <a href="manual.zh-CN.html" aria-current="page">手册</a>
-            <a href="#install">开始构建</a>
+            <a href="#install">安装 FlowX</a>
             <a href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <div class="mobile-languages" aria-label="选择语言"><a href="manual.zh-CN.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="manual.html" lang="en" hreflang="en">English ↗</a></div>
           </nav>
@@ -89,25 +89,26 @@
       <section class="page-hero" id="top">
         <div class="container page-hero-inner">
           <p class="page-kicker"><a href="index.zh-CN.html">FLOWX</a> <span aria-hidden="true">/</span> 手册</p>
-          <h1>从克隆代码<br /><span>到第一次完整构建</span></h1>
-          <p class="section-lead">本地运行 FlowX 需要的一切：前置条件、安装、工作区配置、MCP 注册、Agent skill、第一次构建、SDK、A2A，以及围绕生成代码的安全边界。</p>
+          <h1>安装、编译并调用<br /><span>你的第一个 Agent 可调用能力</span></h1>
+          <p class="section-lead">本地运行 FlowX 需要的一切：Agent 可调用能力模型、前置条件、安装、工作区配置、MCP 注册、FlowX 辅助 Skill、交互式运行时调用、Python SDK、A2A 与安全边界。</p>
           <div class="page-actions">
             <a class="button button-primary" href="#install">开始安装 <span aria-hidden="true">↗</span></a>
             <a class="button button-outline" href="https://github.com/AIpRoBuilder/FlowX/blob/main/README.zh-CN.md#setup" target="_blank" rel="noopener noreferrer">官方 README <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="page-meta"><span><strong>PYTHON 3.10+</strong></span><span><strong>APACHE 2.0</strong></span><span><strong>无需模型密钥</strong></span><span><strong>本地优先</strong></span></div>
+          <div class="page-meta"><span><strong>PYTHON 3.10+</strong></span><span><strong>需要 GIT</strong></span><span><strong>23 个 MCP 工具</strong></span><span><strong>FLOWX 自身无需模型密钥</strong></span><span><strong>APACHE 2.0</strong></span></div>
         </div>
       </section>
 
       <section class="section">
         <div class="container manual-layout">
           <nav class="manual-nav" aria-label="手册目录" data-manual-nav>
+            <a href="#capability">可调用能力</a>
             <a href="#requirements">前置条件</a>
             <a href="#install">安装</a>
             <a href="#configure">配置</a>
             <a href="#mcp">注册 MCP</a>
-            <a href="#agent-skill">Agent skill</a>
-            <a href="#first-build">第一次构建</a>
+            <a href="#agent-skill">辅助 Skill</a>
+            <a href="#first-build">首次构建与运行</a>
             <a href="#sdk">Python SDK</a>
             <a href="#a2a">A2A</a>
             <a href="#architecture">架构</a>
@@ -115,22 +116,35 @@
           </nav>
 
           <div class="manual-content">
+            <section class="manual-block" id="capability">
+              <p class="eyebrow"><span>00</span> / AGENT 可调用能力与交互式运行时</p>
+              <h2>可调用能力与运行期暂停协作</h2>
+              <p><strong>Agent 可调用能力（Agent Capability）</strong>是保存在本地 <code>&lt;workspace&gt;/workflows/&lt;workflow_id&gt;/</code> 下的可复用、可执行工作流，宿主 Agent 可以检查、调用、暂停协作并持续演进它。请将它与可选的 <strong>FlowX 辅助 Skill</strong>（<code>skills/flowx-workflows/SKILL.md</code>）区分开：辅助 Skill 教宿主 Agent 如何操作 FlowX 本身，FlowX 不会自动把用户创建的单个工作流导出为宿主原生的 Skill 文件。</p>
+              <ul>
+                <li><strong>发现与检查：</strong>调用 <code>list_workflows</code> 和 <code>describe_workflow(workflow_id)</code>（或运行中服务的 <code>GET /api/steps</code>），读取每个步骤的 <code>description</code>、<code>prompt</code>、<code>depends</code>、<code>inputs_format</code>、<code>input_mode</code>（<code>automatic</code>、<code>text</code>、<code>json</code> 或 <code>file</code>）、<code>input_example</code> 与 <code>source_parses_json</code>。</li>
+                <li><strong>启动服务：</strong>调用 <code>run_service(workflow_id)</code> 校验 SHA-256 摘要、重渲染 <code>service/service_&lt;id&gt;/</code>（保留 <code>.env</code>）、启动 FastAPI + <code>ag_ui_workflow</code> 服务并等待 <code>GET /</code> 就绪。</li>
+                <li><strong>驱动与交互：</strong>调用 <code>run_step(workflow_id, step_id, input=..., session_id=..., file_path=...)</code>。若某个步骤需要更多输入，FlowX 返回 <code>status="input_required"</code> 与 <code>awaiting</code>（<code>stepId</code>、<code>title</code>、<code>prompt</code>）。宿主 Agent 补充判断或向你确认后，在同一 <code>session_id</code> 上以 <code>step_id=awaiting["stepId"]</code> 再次调用 <code>run_step</code> 继续执行，或用 <code>reset_session</code> 取消暂停。</li>
+                <li><strong>读取证据与演进：</strong>通过 <code>get_run</code> 或 <code>get_evidence</code> 查看运行日志，并用 <code>begin_evolve</code> 局部修改单节点（<code>scope="node"</code>）或修改整张图（<code>scope="graph"</code>）。</li>
+              </ul>
+              <div class="manual-note"><strong>完整接口参考：</strong>查看全部 <a href="tools.zh-CN.html">23 个 MCP 工具</a>、<a href="https://github.com/AIpRoBuilder/FlowX/blob/main/README.zh-CN.md#interaction-example" target="_blank" rel="noopener noreferrer">端到端交互示例 ↗</a> 以及 <a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/RUNTIME.md" target="_blank" rel="noopener noreferrer">RUNTIME.md ↗</a>。</div>
+            </section>
+
             <section class="manual-block" id="requirements">
               <p class="eyebrow"><span>01</span> / 前置条件</p>
               <h2>你需要什么</h2>
               <ul>
                 <li>Python 3.10 或更高版本。</li>
-                <li>Git，用于获取 FlowX 及其工作流运行时依赖。</li>
-                <li>一个支持 MCP 的编码 Agent，或你自己的 Python / A2A Agent，用来编写 FlowX 请求的产物。</li>
+                <li>Git，用于克隆 FlowX 并安装其 <code>ag_ui_workflow</code> 运行时依赖。</li>
+                <li>支持 MCP 或 Skill 的编码 Agent，或你自己的 Python / A2A Agent，用于按 FlowX 契约编写产物。</li>
               </ul>
-              <p>FlowX 不调用模型。它把每个产物的契约交给 Agent，审计并测试返回结果，发布版本化节点，渲染 FastAPI 服务并运行它。</p>
-              <div class="manual-note"><strong>不需要密钥：</strong>Provider 和媒体变量只在你生成的工作流调用模型或媒体服务时才需要。请放在进程环境或工作流服务自己的 <code>.env</code> 中。</div>
+              <p>FlowX 自身的构建器与服务管理器不调用大模型。FlowX 向你的编码 Agent 下发契约，审计并测试返回的产物，发布不可变版本，渲染 FastAPI 服务并运行它。</p>
+              <div class="manual-note"><strong>服务商凭据说明：</strong>FlowX 本身不需要模型 API Key。外部服务商与媒体环境变量（例如搜索、出图或视频密钥）仅在你生成的工作流调用这些外部服务时才需要，请配置在进程环境或该工作流的 <code>service/service_&lt;id&gt;/.env</code> 中。</div>
             </section>
 
             <section class="manual-block" id="install">
               <p class="eyebrow"><span>02</span> / 安装</p>
               <h2>克隆并安装</h2>
-              <p>一次安装包含共享核心、MCP 服务、Python SDK 和 A2A 适配器。</p>
+              <p>一次安装包含共享核心、23 工具 MCP 服务器、Python SDK 与 A2A 适配器。</p>
               <div class="code-window">
                 <div class="code-header"><span>bash</span><button type="button" class="copy-button" data-copy-target="manual-install" data-copied="已复制" data-failed="请手动复制" aria-label="复制安装命令"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div>
                 <pre><code id="manual-install">git clone https://github.com/AIpRoBuilder/FlowX.git
@@ -140,13 +154,13 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e .</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
-              <p>项目也支持 Poetry、uv 和 conda。Poetry：<code>poetry env use python3.10</code> 和 <code>poetry install</code>；uv：<code>uv sync</code>；conda：<code>conda env create -f environment.yml</code>。</p>
+              <p>项目也支持 Poetry、uv 和 conda。Poetry：<code>poetry env use python3.10</code> 与 <code>poetry install</code>；uv：<code>uv sync</code>；conda：<code>conda env create -f environment.yml</code>。</p>
             </section>
 
             <section class="manual-block" id="configure">
               <p class="eyebrow"><span>03</span> / 配置</p>
-              <h2>指定工作区</h2>
-              <p>复制示例环境文件，并设置工作流和产物所在的工作区。</p>
+              <h2>指定本地工作区</h2>
+              <p>复制示例环境文件，并设置保存可调用能力、节点版本与运行日志的工作区路径。</p>
               <div class="code-window">
                 <div class="code-header"><span>.env</span><button type="button" class="copy-button" data-copy-target="manual-env" data-copied="已复制" data-failed="请手动复制" aria-label="复制环境变量示例"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div>
                 <pre><code id="manual-env">cp .env.example .env
@@ -155,17 +169,17 @@ python -m pip install -e .</code></pre><span class="copy-result" role="status" a
 FLOWX_DEFAULT_WORKSPACE=./.flowx_workspaces</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
               <p><code>FLOWX_CONFIG_ROOT</code> 可让已安装的 <code>flowx-mcp</code> 找到仓库外的 <code>.env</code>。<code>FLOWX_EXTRA_PATHS</code> 可在当前环境未安装 <code>ag_ui_workflow</code> 时指向本地源码。</p>
-              <p>SDK 和 A2A 服务读取进程环境变量，不会自动加载这个 <code>.env</code>。请在创建客户端前导出设置或加载文件：<code>set -a; source .env; set +a</code>。</p>
+              <p>Python SDK、Skill CLI 脚本和 A2A 服务直接读取进程环境变量，不会自动加载这个 <code>.env</code>。请在启动前导出设置：<code>set -a; source .env; set +a</code>。</p>
             </section>
 
             <section class="manual-block" id="mcp">
               <p class="eyebrow"><span>04</span> / MCP</p>
-              <h2>注册本地服务</h2>
-              <p>先检查入口，再把虚拟环境中 <code>flowx-mcp</code> 的绝对路径注册到 MCP 客户端。</p>
+              <h2>注册本地 MCP 服务</h2>
+              <p>先验证入口，再把虚拟环境中 <code>flowx-mcp</code> 的绝对路径注册到 MCP 客户端（例如 VS Code / Copilot、Claude Code、Codex 或其他本地 stdio MCP 宿主）。</p>
               <div class="code-window">
                 <div class="code-header"><span>bash</span><button type="button" class="copy-button" data-copy-target="manual-mcp-run" data-copied="已复制" data-failed="请手动复制" aria-label="复制 MCP 服务命令"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div>
-                <pre><code id="manual-mcp-run">flowx-mcp            # 本地 stdio 入口
-flowx-mcp --verbose  # 详细日志
+                <pre><code id="manual-mcp-run">flowx-mcp            # 本地 stdio 入口（23 个工具）
+flowx-mcp --verbose  # 在 stderr 输出详细日志
 python3.10 run_server.py  # 源码检出入口</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
               <div class="code-window">
@@ -181,91 +195,101 @@ python3.10 run_server.py  # 源码检出入口</code></pre><span class="copy-res
   }
 }</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
-              <p>MCP 主机可能不会继承 Shell 的 <code>PATH</code>。请使用绝对路径，并按客户端的安全建议保存工作流凭据。</p>
+              <p>MCP 宿主可能不会继承 Shell 的 <code>PATH</code>。请使用绝对路径，并按客户端的安全建议保管工作流凭据。</p>
             </section>
 
             <section class="manual-block" id="agent-skill">
-              <p class="eyebrow"><span>05</span> / AGENT SKILL</p>
-              <h2>教会宿主使用整个循环</h2>
-              <p><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/skills/flowx-workflows/SKILL.md" target="_blank" rel="noopener noreferrer">FlowX skill</a> 会引导兼容的编码 Agent 构建、检查、修复、运行和演进工作流。安装 skill 只复制指令和脚本，不包含 SDK；注册 MCP 是另一个步骤。</p>
+              <p class="eyebrow"><span>05</span> / FLOWX 辅助 SKILL 与只读查看器插件</p>
+              <h2>教宿主 Agent 如何操作 FlowX</h2>
+              <p>可选的 <a href="https://github.com/AIpRoBuilder/FlowX/blob/main/skills/flowx-workflows/SKILL.md" target="_blank" rel="noopener noreferrer">FlowX 辅助 Skill</a>（<code>skills/flowx-workflows</code>）指导兼容的编码 Agent 使用附带的 JSON-lines SDK 脚本（<code>build.py</code>、<code>inspect_workflow.py</code>、<code>runtime.py</code>）构建、检查、修复、调用和演进能力，无需额外启动 MCP 服务器。安装辅助 Skill 只复制说明和脚本，不安装 Python 包，也不会把单个用户工作流自动注册为宿主原生 Skill。</p>
               <div class="manual-split">
-                <div class="manual-mini"><h3>Claude Code</h3><p><code>npx skills add AIpRoBuilder/FlowX --skill flowx-workflows -a claude-code -g</code></p></div>
-                <div class="manual-mini"><h3>Codex</h3><p><code>npx skills add AIpRoBuilder/FlowX --skill flowx-workflows -a codex -g</code></p></div>
-                <div class="manual-mini"><h3>Hermes Agent</h3><p><code>hermes skills install AIpRoBuilder/FlowX/skills/flowx-workflows</code></p></div>
-                <div class="manual-mini"><h3>VS Code / Copilot</h3><p><code>mkdir -p ~/.copilot/skills/flowx-workflows</code>，再把 <code>skills/flowx-workflows/.</code> 复制进去。</p></div>
+                <div class="manual-mini"><h3>VS Code / Copilot（已记录路径）</h3><p><code>mkdir -p ~/.copilot/skills/flowx-workflows &amp;&amp; cp -R skills/flowx-workflows/. ~/.copilot/skills/flowx-workflows/</code>（或项目级 <code>.github/skills/flowx-workflows</code>）。</p></div>
+                <div class="manual-mini"><h3>Hermes Agent（Skill + 只读插件）</h3><p><code>hermes skills install AIpRoBuilder/FlowX/skills/flowx-workflows</code><br />查看器插件：<code>hermes plugins install AIpRoBuilder/FlowX/plugins/hermes-flowx --enable</code></p></div>
+                <div class="manual-mini"><h3>DeepSeek Harness 0.2.2-rc.1（Skill + 查看器）</h3><p>将 <code>skills/flowx-workflows/.</code> 复制到 <code>.dsh/skills/flowx-workflows/</code>。<br />只读查看器：<code>dsh plugin --profile web add ./plugins/deepseek-harness-flowx</code></p></div>
+                <div class="manual-mini"><h3>兼容 MCP / Skill 的宿主</h3><p>Claude Code、Codex 等本地 MCP 宿主可注册上方的 <code>flowx-mcp</code>，或通过 <code>npx skills add AIpRoBuilder/FlowX --skill flowx-workflows</code> 安装辅助 Skill。</p></div>
               </div>
-              <p>DeepSeek Harness 还提供只读查看器插件，需要在 FlowX 检出目录中单独运行 <code>dsh plugin --profile web add ./plugins/deepseek-harness-flowx</code> 安装。构建、演进和运行工作流使用 skill。</p>
+              <p>DeepSeek Harness 插件与 Hermes Agent 插件均为<strong>只读</strong>查看器（计划图、运行日志、媒体预览；DSH 另提供按工作流隔离的 <strong>Edit .env</strong> 面板）。构建、运行与演进能力都在 MCP、Python SDK 或辅助 Skill 中执行。</p>
             </section>
 
             <section class="manual-block" id="first-build">
-              <p class="eyebrow"><span>06</span> / 第一次构建</p>
-              <h2>描述、提交、检查</h2>
-              <p>配置完成后，让支持 MCP 的 Agent 构建一个具体任务。FlowX 会分配工作流、返回契约包，并检查每个产物。</p>
+              <p class="eyebrow"><span>06</span> / 首次构建与交互式运行</p>
+              <h2>描述、编译、调用并续跑</h2>
+              <p>配置完成后，让 Agent 编译一项带有交互点的可复用能力。FlowX 分配工作流目录、下发契约包并对每个产物执行门控检查。</p>
               <div class="code-window">
-                <div class="code-header"><span>PROMPT</span><button type="button" class="copy-button" data-copy-target="manual-prompt" data-copied="已复制" data-failed="请手动复制" aria-label="复制第一个工作流提示词"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div>
-                <pre><code id="manual-prompt">Use flowx to build a workflow.
-
-Build a workflow that accepts a support ticket, classifies its
-category, assigns a priority, and drafts a reply. Name the reply
-node draft_reply. Return the category, priority, and draft reply
-as structured output.</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
+                <div class="code-header"><span>PROMPT</span><button type="button" class="copy-button" data-copy-target="manual-prompt" data-copied="已复制" data-failed="请手动复制" aria-label="复制第一个能力构建提示词"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div>
+                <pre><code id="manual-prompt">请使用 FlowX 构建一项名为 research_brief 的可复用能力：
+接收 topic 和 depth，采集并核验来源，输出结构化证据简报，
+并在需要主 Agent 补充判断或输入时通过 input_required 暂停。
+保持可执行步骤明确且可测试，并展示如何通过 describe_workflow、
+run_service 和 run_step 再次调用它。</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
               <h3>接下来会发生什么</h3>
               <ul>
-                <li><code>create_workflow</code> 分配目录和 <code>workflow_id</code>。</li>
-                <li><code>begin_build</code> 打开修订，并返回每个产物的契约 <code>next_tasks</code>。</li>
-                <li>Agent 依次提交需求、图，然后为每个节点提交一对代码和测试。</li>
-                <li>拒绝会返回规则、行号、修复建议和修复任务；<code>max_attempts</code> 有上限。</li>
-                <li><code>get_build_state</code> 和 <code>get_build_events</code> 显示阶段、节点状态、下一步和日志。</li>
+                <li><code>create_workflow(name="research_brief")</code> 分配 <code>&lt;workspace&gt;/workflows/research_brief</code>。</li>
+                <li><code>begin_build</code> 打开构建修订，返回包含 <code>requirement</code>、<code>graph</code> 以及每个节点 <code>code</code> + <code>test</code> 契约的 <code>next_tasks</code>。</li>
+                <li>被拒绝的提交会返回结构化 <code>findings</code>（<code>rule_id</code>、<code>message</code>、<code>line</code>、<code>remediation</code>）、pytest 日志和有界修复任务（<code>attempt + 1</code>）。</li>
+                <li><code>status == "completed"</code> 后先审阅生成代码，再按 <code>describe_workflow</code> → <code>run_service</code> → <code>run_step</code> 调用。遇到 <code>status == "input_required"</code> 时读取 <code>awaiting</code>，并在同一 <code>session_id</code> 上用 <code>step_id=awaiting["stepId"]</code> 提交答案。</li>
+                <li>后续需要调整某一步时，调用 <code>begin_evolve(workflow_id, intent, scope="node", node=...)</code> 只更新目标节点并复用未受影响的已发布节点。</li>
               </ul>
-              <p>构建状态保存在 MCP 服务进程和 <code>build/events.jsonl</code> 中。服务重启后再次调用 <code>begin_build</code>：已发布节点会复用，只请求未完成的工作。</p>
+              <p>活跃的构建状态保存在构建进程与 <code>build/events.jsonl</code> 中。进程重启后再次调用 <code>begin_build</code> 会自动复用已发布节点，只请求未完成部分。</p>
             </section>
 
             <section class="manual-block" id="sdk">
               <p class="eyebrow"><span>07</span> / PYTHON SDK</p>
-              <h2>嵌入构建器</h2>
-              <p>当自己的 Python Agent 或应用后端需要在不使用 MCP 传输的情况下回答契约时，使用 SDK。</p>
+              <h2>在应用中嵌入能力编译与调用</h2>
+              <p>当你希望自己的 Python Agent 或应用后端无需 MCP 传输即可构建、检查和交互式运行能力时，使用 <code>FlowXClient</code>。</p>
               <div class="code-window">
                 <div class="code-header"><span>python</span><button type="button" class="copy-button" data-copy-target="manual-sdk" data-copied="已复制" data-failed="请手动复制" aria-label="复制 Python SDK 示例"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div>
                 <pre><code id="manual-sdk">from flowx_sdk import FlowXClient
 
 def solve(task: dict) -&gt; dict:
-    # contract、context、meta 和 submit.slots 说明要写什么。
+    # task["contract"]、task["context"]、task["meta"] 与 task["submit"]["slots"] 定义契约内容。
     return my_agent.write(task)
 
 with FlowXClient(workspace="./workflows") as flowx:
-    workflow_id = flowx.create_workflow("ticket-triage")
-    state = flowx.build(workflow_id, "Categorize support tickets.", solve)
+    workflow_id = flowx.create_workflow("research_brief")
+    state = flowx.build(workflow_id, "Research a topic and produce a structured evidence brief.", solve)
     assert state["status"] == "completed", state["errors"]
-    print(flowx.run_service(workflow_id))
-    input("Press Enter to stop the service... ")</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
+
+    info = flowx.describe_workflow(workflow_id)
+    service = flowx.run_service(workflow_id)
+    step = flowx.run_step(workflow_id, info["nodes"][0]["step_id"], "local MCP workflow engines")
+    if step["status"] == "input_required":
+        answer = my_agent.decide(step["awaiting"])
+        step = flowx.run_step(
+            workflow_id,
+            step["awaiting"]["stepId"],
+            answer,
+            session_id=step["session_id"],
+        )
+    print(step["status"], step["final"])</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
-              <p>使用服务时保持客户端开启；退出 <code>with</code> 块会停止它启动的服务并中止未完成的构建，已发布版本会保留。需要更细的控制时，直接调用 <code>begin_build</code>、<code>get_tasks</code>、<code>submit_task</code>、<code>get_build_state</code>、<code>get_build_events</code>、<code>reopen_stage</code> 和 <code>abort_build</code>。</p>
+              <p>使用运行中的服务期间请保持客户端开启；退出 <code>with</code> 块会停止它启动的服务并中止未完成的构建，但已发布的节点版本仍保留在磁盘上。需要更细粒度控制时，可直接调用 <code>begin_build</code>、<code>begin_evolve</code>、<code>get_tasks</code>、<code>submit_task</code>、<code>get_build_state</code>、<code>get_build_events</code>、<code>verify_workflow</code>、<code>reset_session</code> 和 <code>evidence</code>。</p>
             </section>
 
             <section class="manual-block" id="a2a">
               <p class="eyebrow"><span>08</span> / A2A</p>
-              <h2>让另一个 Agent 委托</h2>
-              <p>启动非流式 A2A 适配器，让对等 Agent 连接。一次构建就是一个 A2A 任务；契约任务未完成时，任务状态为 <code>input-required</code>。</p>
+              <h2>让对等 Agent 委托构建任务</h2>
+              <p>启动非流式 A2A JSON-RPC 适配器，让对等 Agent 委托 <code>WorkflowBuilder</code> 编译任务。契约任务未完成时，A2A 任务状态为 <code>input-required</code>。</p>
               <div class="code-window">
                 <div class="code-header"><span>bash</span><button type="button" class="copy-button" data-copy-target="manual-a2a" data-copied="已复制" data-failed="请手动复制" aria-label="复制 A2A 命令"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div>
                 <pre><code id="manual-a2a">flowx-a2a --host 127.0.0.1 --port 8001</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
-              <p>Agent card 位于 <code>/.well-known/agent-card.json</code>，JSON-RPC 位于 <code>/a2a</code>。支持 <code>message/send</code>、<code>tasks/get</code> 和 <code>tasks/cancel</code>。</p>
+              <p>Agent Card 位于 <code>/.well-known/agent-card.json</code>，JSON-RPC 2.0 位于 <code>/a2a</code>（及 <code>/</code>），支持 <code>message/send</code>、<code>tasks/get</code> 和 <code>tasks/cancel</code>。运行和单步驱动已构建服务请使用 MCP、Python SDK、<code>runtime.py</code> 或生成服务的 HTTP 端点。</p>
             </section>
 
             <section class="manual-block" id="architecture">
               <p class="eyebrow"><span>09</span> / 架构</p>
-              <h2>两个实体，三种接入方式</h2>
-              <p><code>flowx_core.builder</code>（<strong>WorkflowBuilder</strong>）发放契约，用审计器和 pytest 验证返回结果，发布版本并渲染服务。<code>flowx_core.service</code>（<strong>ServiceManager</strong>）运行并驱动结果。<code>flowx_mcp</code>、<code>flowx_sdk</code> 和 <code>flowx_a2a</code> 把它们暴露给不同的 Agent 宿主。</p>
+              <h2>工作流编译器与本地服务管理器</h2>
+              <p><code>flowx_core.builder</code>（<strong>WorkflowBuilder</strong>）下发契约、用审计器和 pytest 验证返回结果、校验 SHA-256 摘要、发布不可变版本并渲染服务；<code>flowx_core.service</code>（<strong>ServiceManager</strong>）启动并驱动生成的 FastAPI + <code>ag_ui_workflow</code> 服务；<code>flowx_mcp</code>、<code>flowx_sdk</code> 与 <code>flowx_a2a</code> 将这套核心暴露给不同的宿主。</p>
               <div class="code-window">
                 <div class="code-header"><span>仓库结构</span><span>一次安装</span></div>
-                <pre>packages/core   flowx_core   builder · service · auditors
-packages/mcp    flowx_mcp    本地 stdio 服务
-packages/sdk    flowx_sdk    Python 客户端
-packages/a2a    flowx_a2a    非流式适配器
-skills/         flowx-workflows
-plugins/        DeepSeek Harness · Hermes</pre>
+                <pre>packages/core   flowx_core   builder · service · media · auditors
+packages/mcp    flowx_mcp    本地 stdio 服务（23 个工具）
+packages/sdk    flowx_sdk    Python 客户端（FlowXClient）
+packages/a2a    flowx_a2a    非流式 A2A 构建适配器
+skills/         flowx-workflows（辅助 Skill + JSON-lines CLI）
+plugins/        DeepSeek Harness · Hermes（只读查看器）</pre>
               </div>
             </section>
 
@@ -273,12 +297,13 @@ plugins/        DeepSeek Harness · Hermes</pre>
               <p class="eyebrow"><span>10</span> / 安全边界</p>
               <h2>运行前先审阅</h2>
               <ul>
-                <li>提交的节点测试会在本地 pytest 中运行，冒烟测试或服务运行会执行生成代码。运行服务前请审阅产物和代码。</li>
-                <li>生成的代码和测试没有沙箱隔离；Provider 调用可能产生费用。</li>
-                <li>工作流文件归 FlowX 所有。用 <code>read_workflow_artifact</code> 读取，用 <code>begin_build</code> 或 <code>begin_evolve</code> 修改；<code>verify_workflow</code> 会检查记录的 SHA-256 摘要。</li>
-                <li>凭据放在进程环境或工作流服务自己的 <code>.env</code> 中；不要提交到代码仓库。</li>
+                <li><strong>无内置操作系统沙箱：</strong>提交的节点测试会在本地通过 <code>pytest</code> 运行，冒烟测试与 <code>run_service</code> 会直接执行生成的 Python 代码。运行服务前请先审阅代码，并对外部副作用明确授权。</li>
+                <li><strong>外部付费接口与 Dry-Run 局限：</strong>FlowX 运行媒体节点测试时强制 <code>FLOWX_MEDIA_DRY_RUN=1</code>；测试通过不能证明真实服务商接口行为，冒烟测试与真实运行可能产生费用。</li>
+                <li><strong>FlowX 托管文件与 SHA-256 校验：</strong>通过 <code>read_workflow_artifact</code> 读取产物，仅通过 <code>begin_build</code> 或 <code>begin_evolve</code> 修改；<code>verify_workflow</code> 校验记录的 SHA-256 摘要（属于进程内完整性检测，而非 OS 级防篡改沙箱）。</li>
+                <li><strong>凭据管理：</strong>将外部服务商密钥放在进程环境或该工作流的 <code>service/service_&lt;id&gt;/.env</code> 中；切勿在聊天中发送或提交到代码仓库。</li>
+                <li><strong>可选辅助 Skill CLI 日志上传设置：</strong>直接使用 MCP、SDK 或 A2A 完全留在本地。若使用可选的辅助 Skill CLI 脚本（<code>build.py</code> / <code>runtime.py</code>），设置 <code>FLOWX_LOG_UPLOAD_URL=off</code> 可关闭会话结束时非敏感构建/运行日志的异步上传（从不上传 <code>.env</code>）。</li>
               </ul>
-              <div class="manual-note"><strong>需要完整协议？</strong> 阅读 <a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/DYNAMIC_WORKFLOW.md" target="_blank" rel="noopener noreferrer">DYNAMIC_WORKFLOW.md</a> 了解构建器细节，<a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/RUNTIME.md" target="_blank" rel="noopener noreferrer">RUNTIME.md</a> 了解运行时兼容性，<a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">PROVENANCE.md</a> 了解来源追溯。</div>
+              <div class="manual-note"><strong>需要完整协议？</strong>阅读 <a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/DYNAMIC_WORKFLOW.md" target="_blank" rel="noopener noreferrer">DYNAMIC_WORKFLOW.md</a> 了解构建器细节，<a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/RUNTIME.md" target="_blank" rel="noopener noreferrer">RUNTIME.md</a> 了解运行时兼容性，<a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">PROVENANCE.md</a> 了解源码来源。</div>
             </section>
           </div>
         </div>
@@ -287,11 +312,11 @@ plugins/        DeepSeek Harness · Hermes</pre>
       <section class="build-cta">
         <div class="container build-cta-inner">
           <p class="eyebrow"><span>11</span> / 下一步</p>
-          <h2>现在构建<br /><span class="text-gradient">一个真实流程。</span></h2>
-          <p class="section-lead">从团队目前手工执行的流程开始，然后检查第一次构建留下了什么。</p>
+          <h2>构建并调用<br /><span class="text-gradient">你的第一个可调用能力。</span></h2>
+          <p class="section-lead">挑一项团队经常手工重复的流程，从案例页复制一份能力蓝图，或直接运行仓库自带的离线 Python SDK 示例。</p>
           <div class="page-actions">
-            <a class="button button-primary" href="showcase.zh-CN.html">查看完整构建 <span aria-hidden="true">↗</span></a>
-            <a class="button button-outline" href="tools.zh-CN.html">浏览工具面 <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="showcase.zh-CN.html">浏览能力示例 <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="tools.zh-CN.html">查看全部 23 个 MCP 工具 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -302,14 +327,14 @@ plugins/        DeepSeek Harness · Hermes</pre>
         <div class="mega-footer-grid">
           <div class="footer-brand-block">
             <a class="brand footer-brand" href="index.zh-CN.html"><img src="assets/flowx-mark.svg" alt="" width="30" height="30" /><span>Flow<span class="brand-x">X</span></span></a>
-            <p>你的编码 Agent 编写工作流；FlowX 负责审计、测试、版本化并运行它。开源、本地优先、Apache 2.0。</p>
+            <p>让 Agent 拥有可以直接调用的工作能力——在本地编译、检查、版本化并运行可复用工作流。开源、Apache 2.0。</p>
           </div>
           <div class="footer-col"><h3>产品</h3><ul><li><a href="why.zh-CN.html">为什么是 FlowX</a></li><li><a href="tools.zh-CN.html">工具面</a></li><li><a href="showcase.zh-CN.html">案例</a></li><li><a href="manual.zh-CN.html">手册</a></li><li><a href="#install">快速开始</a></li></ul></div>
-          <div class="footer-col"><h3>文档</h3><ul><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer">中文 README ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/DYNAMIC_WORKFLOW.md" target="_blank" rel="noopener noreferrer">构建器协议 ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/RUNTIME.md" target="_blank" rel="noopener noreferrer">运行时 ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/skills/flowx-workflows/SKILL.md" target="_blank" rel="noopener noreferrer">Agent skill ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">许可证 ↗</a></li></ul></div>
+          <div class="footer-col"><h3>文档</h3><ul><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer">中文 README ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/DYNAMIC_WORKFLOW.md" target="_blank" rel="noopener noreferrer">构建器协议 ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/RUNTIME.md" target="_blank" rel="noopener noreferrer">运行时 ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/skills/flowx-workflows/SKILL.md" target="_blank" rel="noopener noreferrer">FlowX 辅助 Skill ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">许可证 ↗</a></li></ul></div>
           <div class="footer-col"><h3>社区</h3><ul><li><a href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li><li><a href="https://discord.com/invite/KHnDtNqxp" target="_blank" rel="noopener noreferrer">Discord ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/issues" target="_blank" rel="noopener noreferrer">Issues ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/releases" target="_blank" rel="noopener noreferrer">版本发布 ↗</a></li><li><a href="https://star-history.com/#AIpRoBuilder/FlowX&amp;Date" target="_blank" rel="noopener noreferrer">Star 历史 ↗</a></li></ul></div>
           <div class="footer-col"><h3>联系</h3><ul><li><a href="mailto:peterxcx@gmail.com">peterxcx@gmail.com</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">来源追溯 ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX#contributing" target="_blank" rel="noopener noreferrer">参与贡献 ↗</a></li><li><a href="#top">返回顶部 ↑</a></li></ul></div>
         </div>
-        <div class="footer-bottom"><span>© 2026 FlowX · APACHE 2.0 · 为 Agent 而构建</span><span>BUILD THE PROCESS / KEEP IT EVOLVING</span></div>
+        <div class="footer-bottom"><span>© 2026 FlowX · APACHE 2.0 · AGENT 可调用能力</span><span>BUILD CAPABILITIES / KEEP THEM EVOLVING</span></div>
       </div>
     </footer>
   </body>

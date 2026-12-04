@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [FlowX 项目](https://github.com/AIpRoBuilder/FlowX) · [中文文档](https://github.com/AIpRoBuilder/FlowX/blob/main/README.zh-CN.md)
 
-这是 FlowX 的静态介绍网站。FlowX 是面向 AI Agent 的开源工作流构建器与服务管理器：你的编码 Agent 编写工作流，FlowX 通过 MCP、Python SDK 和 A2A 适配器审计、测试、版本化并运行它。本仓库只包含网站，不包含 FlowX 引擎或 MCP 服务。
+这是 FlowX 的静态介绍网站。FlowX 帮助 AI Agent 构建、调用、交互并演进 **Agent 可调用能力（Agent Capability）**——带有明确步骤、自动检查、版本化产物与本地交互式运行时的可执行工作流，通过 MCP（23 个工具）、Python SDK 与 A2A 适配器对外暴露。本仓库只包含网站，不包含 FlowX 引擎或 MCP 服务。
 
 ## 本地预览
 

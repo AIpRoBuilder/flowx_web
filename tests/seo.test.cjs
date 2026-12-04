@@ -161,22 +161,24 @@ test('example preview GIF is published and used by both homepages', () => {
   }
 });
 
-test('tools pages ship the full 22-tool registry with filters', () => {
+test('tools pages ship the full 23-tool registry with filters', () => {
   for (const file of ['tools.html', 'tools.zh-CN.html']) {
     const html = read(file);
-    assert.equal([...html.matchAll(/data-tool-row/g)].length, 22, `${file} lists every MCP tool`);
+    assert.equal([...html.matchAll(/data-tool-row/g)].length, 23, `${file} lists every MCP tool`);
+    assert.ok(html.includes('describe_workflow(workflow_id)'), `${file} includes describe_workflow`);
     assert.equal([...html.matchAll(/data-tool-filter=/g)].length, 4, `${file} has four filter chips`);
     assert.match(html, /data-tool-search/);
     assert.match(html, /data-registry-empty/);
   }
 });
 
-test('showcase pages list copyable prompts and every examples folder file', () => {
+test('showcase pages list capability blueprints, recorded demo, and every examples folder file', () => {
   for (const file of ['showcase.html', 'showcase.zh-CN.html']) {
     const html = read(file);
-    assert.equal([...html.matchAll(/class="prompt-card"/g)].length, 3, `${file} lists three prompts`);
-    assert.equal([...html.matchAll(/class="folder-row"/g)].length, 4, `${file} lists four example files`);
-    assert.equal([...html.matchAll(/data-copy-target="prompt-/g)].length, 3, `${file} makes every prompt copyable`);
+    assert.equal([...html.matchAll(/class="capability-card"/g)].length, 4, `${file} lists four capability blueprints`);
+    assert.equal([...html.matchAll(/class="folder-row"/g)].length, 4, `${file} lists four executable example files`);
+    assert.equal([...html.matchAll(/data-copy-target="prompt-/g)].length, 4, `${file} makes every capability prompt copyable`);
+    assert.ok(html.includes('assets/picture-workflow-demo.html'), `${file} links the recorded demo`);
     for (const name of ['_demo_agent.py', 'sdk_quickstart.py', 'sdk_evolve.py', 'sdk_guided_repair.py']) {
       assert.ok(html.includes(`examples/${name}`), `${file} links examples/${name}`);
     }
@@ -184,11 +186,45 @@ test('showcase pages list copyable prompts and every examples folder file', () =
   }
 });
 
-test('manual pages expose the setup anchors used across the site', () => {
+test('manual pages expose the setup and capability anchors used across the site', () => {
   for (const file of ['manual.html', 'manual.zh-CN.html']) {
     const html = read(file);
-    for (const id of ['requirements', 'install', 'configure', 'mcp', 'agent-skill', 'first-build', 'sdk', 'a2a', 'architecture', 'guardrails']) {
+    for (const id of ['capability', 'requirements', 'install', 'configure', 'mcp', 'agent-skill', 'first-build', 'sdk', 'a2a', 'architecture', 'guardrails']) {
       assert.match(html, new RegExp(`id="${id}"`), `${file} has #${id}`);
+    }
+  }
+});
+
+test('homepages ship the interactive 7-step Agent <-> FlowX walkthrough and copyable prompts', () => {
+  for (const file of ['index.html', 'index.zh-CN.html']) {
+    const html = read(file);
+    assert.match(html, /data-interaction-demo/);
+    assert.equal([...html.matchAll(/data-demo-tab/g)].length, 7, `${file} has 7 interactive demo tabs`);
+    assert.equal([...html.matchAll(/data-demo-panel/g)].length, 7, `${file} has 7 interactive demo panels`);
+    assert.ok(html.includes('input_required'), `${file} documents input_required`);
+    assert.ok(html.includes('describe_workflow'), `${file} documents describe_workflow`);
+    assert.ok(html.includes('reset_session'), `${file} documents reset_session`);
+    assert.doesNotMatch(html, /Upgraded Skill|Skill 2\.0|增强版 Skill|升级版 Skill/i, `${file} avoids forbidden positioning terms`);
+  }
+});
+
+test('all internal links and copy targets resolve across every HTML page', () => {
+  for (const page of pages) {
+    const html = read(page.file);
+    const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+    for (const [, targetId] of html.matchAll(/data-copy-target="([^"]+)"/g)) {
+      assert.ok(ids.has(targetId), `${page.file} has copy target #${targetId}`);
+    }
+    for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+      if (/^(https?:|mailto:)/i.test(href)) continue;
+      const [filePart, hashPart] = href.split('#');
+      const targetFile = filePart || page.file;
+      const fullPath = path.join(root, targetFile);
+      assert.ok(fs.existsSync(fullPath), `${page.file} links existing file ${targetFile}`);
+      if (hashPart && targetFile.endsWith('.html')) {
+        const targetHtml = read(targetFile);
+        assert.match(targetHtml, new RegExp(`\\bid="${hashPart}"`), `${page.file} anchor ${href} exists in ${targetFile}`);
+      }
     }
   }
 });

@@ -7,8 +7,8 @@
     <meta name="google-site-verification" content="z1j2lOwTCyCSmdxdT_rCZAdQoIIs76KouPiEtdd7D3k" />
     <meta name="baidu-site-verification" content="codeva-i7WjuOg6xc" />
     <meta name="yandex-verification" content="f1fecc89b8e0a217" />
-    <title>Manual | Install and run FlowX</title>
-    <meta name="description" content="The FlowX manual: install, configure the workspace, register the MCP server, install the agent skill, build a first workflow, use the Python SDK or A2A, and inspect the architecture" />
+    <title>Manual | Install, Build, and Invoke FlowX Agent Capabilities</title>
+    <meta name="description" content="The FlowX technical manual: Agent Capabilities, interactive workflow runtime, prerequisites, installation, workspace configuration, 23-tool MCP registration, helper Skill, Python SDK, A2A, and guardrails." />
     <link rel="canonical" href="https://www.flow-x.work/manual.html" />
     <link rel="alternate" hreflang="en" href="https://www.flow-x.work/manual.html" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.flow-x.work/manual.zh-CN.html" />
@@ -18,24 +18,24 @@
     <meta property="og:url" content="https://www.flow-x.work/manual.html" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="zh_CN" />
-    <meta property="og:title" content="Manual | Install and run FlowX" />
-    <meta property="og:description" content="Install FlowX, register the MCP server, install the agent skill, build a first workflow, and inspect what the build leaves behind." />
+    <meta property="og:title" content="Manual | Install, Build, and Invoke FlowX Agent Capabilities" />
+    <meta property="og:description" content="Install FlowX, register the 23-tool MCP server or helper Skill, build your first Agent Capability, handle input_required pauses, and review guardrails." />
     <meta property="og:image" content="https://www.flow-x.work/assets/social-card.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="FlowX: build the process and keep it evolving" />
+    <meta property="og:image:alt" content="FlowX: build capabilities your Agent can call" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Manual | Install and run FlowX" />
-    <meta name="twitter:description" content="Install FlowX, register the MCP server, install the agent skill, build a first workflow, and inspect what the build leaves behind." />
+    <meta name="twitter:title" content="Manual | Install, Build, and Invoke FlowX Agent Capabilities" />
+    <meta name="twitter:description" content="Install FlowX, register the 23-tool MCP server or helper Skill, build your first Agent Capability, handle input_required pauses, and review guardrails." />
     <meta name="twitter:image" content="https://www.flow-x.work/assets/social-card.png" />
-    <meta name="twitter:image:alt" content="FlowX: build the process and keep it evolving" />
+    <meta name="twitter:image:alt" content="FlowX: build capabilities your Agent can call" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "TechArticle",
         "headline": "FlowX manual",
-        "description": "Install FlowX, register the MCP server, install the agent skill, build a first workflow, and inspect what the build leaves behind.",
+        "description": "Install FlowX, register the 23-tool MCP server or helper Skill, build your first Agent Capability, handle input_required pauses, and review guardrails.",
         "url": "https://www.flow-x.work/manual.html",
         "inLanguage": "en",
         "isPartOf": { "@type": "WebSite", "name": "FlowX", "url": "https://www.flow-x.work/" }
@@ -67,7 +67,7 @@
             <a href="manual.zh-CN.html" lang="zh-CN" hreflang="zh-CN">中</a><span aria-hidden="true">/</span><a href="manual.html" lang="en" hreflang="en" aria-current="page">EN</a>
           </nav>
           <a class="header-github" href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          <a class="button button-small button-light" href="#install">Start building <span aria-hidden="true">↗</span></a>
+          <a class="button button-small button-light" href="#install">Install FlowX <span aria-hidden="true">↗</span></a>
         </div>
 
         <details class="mobile-menu">
@@ -77,7 +77,7 @@
             <a href="tools.html">Tools</a>
             <a href="showcase.html">Showcase</a>
             <a href="manual.html" aria-current="page">Manual</a>
-            <a href="#install">Start building</a>
+            <a href="#install">Install FlowX</a>
             <a href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <div class="mobile-languages" aria-label="Choose language"><a href="manual.zh-CN.html" lang="zh-CN" hreflang="zh-CN">简体中文 ↗</a><a href="manual.html" lang="en" hreflang="en" aria-current="page">English</a></div>
           </nav>
@@ -89,25 +89,26 @@
       <section class="page-hero" id="top">
         <div class="container page-hero-inner">
           <p class="page-kicker"><a href="index.html">FLOWX</a> <span aria-hidden="true">/</span> MANUAL</p>
-          <h1>From clone to<br /><span>the first finished build</span></h1>
-          <p class="section-lead">Everything needed to run FlowX locally: prerequisites, installation, workspace configuration, MCP registration, the agent skill, a first build, the SDK, A2A, and the guardrails around generated code.</p>
+          <h1>Install, compile, and call<br /><span>your first Agent Capability</span></h1>
+          <p class="section-lead">Everything needed to run FlowX locally: the Agent Capability model, prerequisites, installation, workspace configuration, MCP registration, the FlowX helper Skill, interactive runtime invocation, Python SDK, A2A, and guardrails.</p>
           <div class="page-actions">
             <a class="button button-primary" href="#install">Install <span aria-hidden="true">↗</span></a>
             <a class="button button-outline" href="https://github.com/AIpRoBuilder/FlowX#setup" target="_blank" rel="noopener noreferrer">Canonical README <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="page-meta"><span><strong>PYTHON 3.10+</strong></span><span><strong>APACHE 2.0</strong></span><span><strong>NO MODEL KEY</strong></span><span><strong>LOCAL-FIRST</strong></span></div>
+          <div class="page-meta"><span><strong>PYTHON 3.10+</strong></span><span><strong>GIT REQUIRED</strong></span><span><strong>23 MCP TOOLS</strong></span><span><strong>NO MODEL KEY IN FLOWX</strong></span><span><strong>APACHE 2.0</strong></span></div>
         </div>
       </section>
 
       <section class="section">
         <div class="container manual-layout">
           <nav class="manual-nav" aria-label="Manual sections" data-manual-nav>
+            <a href="#capability">Agent Capabilities</a>
             <a href="#requirements">Requirements</a>
             <a href="#install">Install</a>
             <a href="#configure">Configure</a>
             <a href="#mcp">Register MCP</a>
-            <a href="#agent-skill">Agent skill</a>
-            <a href="#first-build">First build</a>
+            <a href="#agent-skill">Helper Skill</a>
+            <a href="#first-build">First build &amp; run</a>
             <a href="#sdk">Python SDK</a>
             <a href="#a2a">A2A</a>
             <a href="#architecture">Architecture</a>
@@ -115,22 +116,35 @@
           </nav>
 
           <div class="manual-content">
+            <section class="manual-block" id="capability">
+              <p class="eyebrow"><span>00</span> / AGENT CAPABILITIES &amp; INTERACTIVE RUNTIME</p>
+              <h2>Callable capabilities and mid-run handoffs</h2>
+              <p>An <strong>Agent Capability</strong> is a reusable, executable workflow saved under <code>&lt;workspace&gt;/workflows/&lt;workflow_id&gt;/</code> that your host agent can inspect, invoke, pause with, and evolve. Keep it distinct from the optional <strong>FlowX helper Skill</strong> (<code>skills/flowx-workflows/SKILL.md</code>), which teaches a host agent how to operate FlowX itself; FlowX does not automatically export individual workflows as native host Skill files.</p>
+              <ul>
+                <li><strong>Discover &amp; inspect:</strong> call <code>list_workflows</code> and <code>describe_workflow(workflow_id)</code> (or <code>GET /api/steps</code> on a running service) to read each step's <code>description</code>, <code>prompt</code>, <code>depends</code>, <code>inputs_format</code>, <code>input_mode</code> (<code>automatic</code>, <code>text</code>, <code>json</code>, or <code>file</code>), <code>input_example</code>, and <code>source_parses_json</code>.</li>
+                <li><strong>Launch:</strong> call <code>run_service(workflow_id)</code> to verify SHA-256 digests, re-render <code>service/service_&lt;id&gt;/</code> (preserving <code>.env</code>), start the FastAPI + <code>ag_ui_workflow</code> service, and wait for <code>GET /</code>.</li>
+                <li><strong>Drive &amp; interact:</strong> call <code>run_step(workflow_id, step_id, input=..., session_id=..., file_path=...)</code>. If a step requires more input, FlowX returns <code>status="input_required"</code> with <code>awaiting</code> (<code>stepId</code>, <code>title</code>, <code>prompt</code>). Your host agent supplies judgment or asks you, then calls <code>run_step</code> again with <code>step_id=awaiting["stepId"]</code> on the same <code>session_id</code>—or cancels with <code>reset_session</code>.</li>
+                <li><strong>Inspect evidence &amp; evolve:</strong> read <code>get_run</code> or <code>get_evidence</code>, and refine one node (<code>scope="node"</code>) or the graph (<code>scope="graph"</code>) via <code>begin_evolve</code>.</li>
+              </ul>
+              <div class="manual-note"><strong>Full interface reference:</strong> see all <a href="tools.html">23 MCP tools</a>, the <a href="https://github.com/AIpRoBuilder/FlowX#interaction-example" target="_blank" rel="noopener noreferrer">end-to-end interaction example ↗</a>, and <a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/RUNTIME.md" target="_blank" rel="noopener noreferrer">RUNTIME.md ↗</a>.</div>
+            </section>
+
             <section class="manual-block" id="requirements">
               <p class="eyebrow"><span>01</span> / REQUIREMENTS</p>
               <h2>What you need</h2>
               <ul>
                 <li>Python 3.10 or later.</li>
-                <li>Git, to obtain FlowX and its workflow runtime dependency.</li>
-                <li>An MCP-capable coding agent, or your own Python or A2A agent, to write the artifacts FlowX asks for.</li>
+                <li>Git, to clone FlowX and install its <code>ag_ui_workflow</code> runtime dependency.</li>
+                <li>An MCP- or Skill-capable coding agent, or your own Python or A2A agent, to author the artifacts FlowX's contracts request.</li>
               </ul>
-              <p>FlowX does not call a model. It hands your agent a contract for each artifact, audits and tests what comes back, publishes versioned nodes, renders the FastAPI service, and runs it.</p>
-              <div class="manual-note"><strong>No keys required:</strong> provider and media variables are only needed by the workflows you generate when those workflows call a model or media service. Put them in the process environment or in the workflow service's own <code>.env</code>.</div>
+              <p>FlowX's own builder and service manager do not call an LLM. FlowX sends contracts to your coding agent, audits and tests what comes back, publishes immutable versions, renders the FastAPI service, and runs it.</p>
+              <div class="manual-note"><strong>Provider credentials:</strong> FlowX itself needs no model API key. External provider and media variables (such as search, image, or video keys) are only needed by workflows you generate that call those external services—place them in the process environment or that workflow's own <code>service/service_&lt;id&gt;/.env</code>.</div>
             </section>
 
             <section class="manual-block" id="install">
               <p class="eyebrow"><span>02</span> / INSTALL</p>
               <h2>Clone and install</h2>
-              <p>One installation includes the shared core, the MCP server, the Python SDK, and the A2A adapter.</p>
+              <p>One installation includes the shared core, the 23-tool MCP server, the Python SDK, and the A2A adapter.</p>
               <div class="code-window">
                 <div class="code-header"><span>bash</span><button type="button" class="copy-button" data-copy-target="manual-install" data-copied="Copied" data-failed="Copy manually" aria-label="Copy installation commands"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
                 <pre><code id="manual-install">git clone https://github.com/AIpRoBuilder/FlowX.git
@@ -146,7 +160,7 @@ python -m pip install -e .</code></pre><span class="copy-result" role="status" a
             <section class="manual-block" id="configure">
               <p class="eyebrow"><span>03</span> / CONFIGURE</p>
               <h2>Point FlowX at a workspace</h2>
-              <p>Copy the example environment file and set the workspace where workflows and artifacts will live.</p>
+              <p>Copy the example environment file and set the local workspace where Capabilities, node versions, and run journals will live.</p>
               <div class="code-window">
                 <div class="code-header"><span>.env</span><button type="button" class="copy-button" data-copy-target="manual-env" data-copied="Copied" data-failed="Copy manually" aria-label="Copy environment example"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
                 <pre><code id="manual-env">cp .env.example .env
@@ -155,17 +169,17 @@ python -m pip install -e .</code></pre><span class="copy-result" role="status" a
 FLOWX_DEFAULT_WORKSPACE=./.flowx_workspaces</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
               <p><code>FLOWX_CONFIG_ROOT</code> lets an installed <code>flowx-mcp</code> resolve a <code>.env</code> file outside the repository checkout. <code>FLOWX_EXTRA_PATHS</code> can point at a local <code>ag_ui_workflow</code> source when it is not installed into the current environment.</p>
-              <p>The SDK and A2A server read process environment variables; they do not automatically load this <code>.env</code> file. Export the settings or load the file in your application before creating a client: <code>set -a; source .env; set +a</code>.</p>
+              <p>The SDK, Skill CLI scripts, and A2A server read process environment variables directly; they do not automatically load this <code>.env</code> file. Export the settings before creating a client: <code>set -a; source .env; set +a</code>.</p>
             </section>
 
             <section class="manual-block" id="mcp">
               <p class="eyebrow"><span>04</span> / MCP</p>
               <h2>Register the local server</h2>
-              <p>Check the entry point, then register the absolute path to your virtual environment's <code>flowx-mcp</code> in your MCP client.</p>
+              <p>Check the entry point, then register the absolute path to your virtual environment's <code>flowx-mcp</code> in your MCP client (such as VS Code / Copilot, Claude Code, Codex, or another local stdio MCP host).</p>
               <div class="code-window">
                 <div class="code-header"><span>bash</span><button type="button" class="copy-button" data-copy-target="manual-mcp-run" data-copied="Copied" data-failed="Copy manually" aria-label="Copy MCP server commands"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
-                <pre><code id="manual-mcp-run">flowx-mcp            # local stdio entry point
-flowx-mcp --verbose  # verbose logging
+                <pre><code id="manual-mcp-run">flowx-mcp            # local stdio entry point (23 tools)
+flowx-mcp --verbose  # verbose logging on stderr
 python3.10 run_server.py  # source-checkout entry point</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
               <div class="code-window">
@@ -185,87 +199,98 @@ python3.10 run_server.py  # source-checkout entry point</code></pre><span class=
             </section>
 
             <section class="manual-block" id="agent-skill">
-              <p class="eyebrow"><span>05</span> / AGENT SKILL</p>
-              <h2>Teach the host to use the loop</h2>
-              <p>The <a href="https://github.com/AIpRoBuilder/FlowX/blob/main/skills/flowx-workflows/SKILL.md" target="_blank" rel="noopener noreferrer">FlowX skill</a> guides a compatible coding agent through building, inspecting, repairing, running, and evolving workflows. Installing the skill copies its instructions and scripts, not the SDK; registering MCP is a separate step.</p>
+              <p class="eyebrow"><span>05</span> / FLOWX HELPER SKILL &amp; VIEWER PLUGINS</p>
+              <h2>Teach your host agent to operate FlowX</h2>
+              <p>The optional <a href="https://github.com/AIpRoBuilder/FlowX/blob/main/skills/flowx-workflows/SKILL.md" target="_blank" rel="noopener noreferrer">FlowX helper Skill</a> (<code>skills/flowx-workflows</code>) teaches a compatible coding agent how to build, inspect, repair, invoke, and evolve FlowX Capabilities using bundled JSON-lines SDK scripts (<code>build.py</code>, <code>inspect_workflow.py</code>, <code>runtime.py</code>)—no MCP server required. Installing this helper Skill copies instructions and scripts, not the Python package, and does not auto-register individual workflows as native host Skills.</p>
               <div class="manual-split">
-                <div class="manual-mini"><h3>Claude Code</h3><p><code>npx skills add AIpRoBuilder/FlowX --skill flowx-workflows -a claude-code -g</code></p></div>
-                <div class="manual-mini"><h3>Codex</h3><p><code>npx skills add AIpRoBuilder/FlowX --skill flowx-workflows -a codex -g</code></p></div>
-                <div class="manual-mini"><h3>Hermes Agent</h3><p><code>hermes skills install AIpRoBuilder/FlowX/skills/flowx-workflows</code></p></div>
-                <div class="manual-mini"><h3>VS Code / Copilot</h3><p><code>mkdir -p ~/.copilot/skills/flowx-workflows</code> then copy <code>skills/flowx-workflows/.</code> into it.</p></div>
+                <div class="manual-mini"><h3>VS Code / Copilot (documented path)</h3><p><code>mkdir -p ~/.copilot/skills/flowx-workflows &amp;&amp; cp -R skills/flowx-workflows/. ~/.copilot/skills/flowx-workflows/</code> (or project-local <code>.github/skills/flowx-workflows</code>).</p></div>
+                <div class="manual-mini"><h3>Hermes Agent (Skill + read-only plugin)</h3><p><code>hermes skills install AIpRoBuilder/FlowX/skills/flowx-workflows</code><br />Viewer plugin: <code>hermes plugins install AIpRoBuilder/FlowX/plugins/hermes-flowx --enable</code></p></div>
+                <div class="manual-mini"><h3>DeepSeek Harness 0.2.2-rc.1 (Skill + viewer)</h3><p>Copy <code>skills/flowx-workflows/.</code> to <code>.dsh/skills/flowx-workflows/</code>.<br />Read-only viewer: <code>dsh plugin --profile web add ./plugins/deepseek-harness-flowx</code></p></div>
+                <div class="manual-mini"><h3>MCP / Skill-compatible hosts</h3><p>Claude Code, Codex, and other local MCP hosts can register <code>flowx-mcp</code> above, or install the helper Skill via <code>npx skills add AIpRoBuilder/FlowX --skill flowx-workflows</code>.</p></div>
               </div>
-              <p>DeepSeek Harness also has a read-only viewer plugin, installed separately with <code>dsh plugin --profile web add ./plugins/deepseek-harness-flowx</code> from a FlowX checkout. Use the skill to build, evolve, and run workflows.</p>
+              <p>Both the DeepSeek Harness plugin and the Hermes Agent plugin are <strong>read-only</strong> viewers (plans, run journals, media previews; DSH also exposes per-workflow <strong>Edit .env</strong>). Building, running, and evolving Capabilities stay in MCP, the Python SDK, or the helper Skill.</p>
             </section>
 
             <section class="manual-block" id="first-build">
-              <p class="eyebrow"><span>06</span> / FIRST BUILD</p>
-              <h2>Describe, submit, inspect</h2>
-              <p>After setup, ask your MCP-capable agent to build something specific. FlowX allocates the workflow, returns contract packets, and gates every artifact.</p>
+              <p class="eyebrow"><span>06</span> / FIRST BUILD &amp; INTERACTIVE RUN</p>
+              <h2>Describe, compile, invoke, and resume</h2>
+              <p>After setup, ask your agent to compile a reusable Capability with an interaction point. FlowX allocates the workflow, issues contract packets, and gates every artifact.</p>
               <div class="code-window">
-                <div class="code-header"><span>PROMPT</span><button type="button" class="copy-button" data-copy-target="manual-prompt" data-copied="Copied" data-failed="Copy manually" aria-label="Copy first workflow prompt"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
-                <pre><code id="manual-prompt">Use flowx to build a workflow.
-
-Build a workflow that accepts a support ticket, classifies its
-category, assigns a priority, and drafts a reply. Name the reply
-node draft_reply. Return the category, priority, and draft reply
-as structured output.</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
+                <div class="code-header"><span>PROMPT</span><button type="button" class="copy-button" data-copy-target="manual-prompt" data-copied="Copied" data-failed="Copy manually" aria-label="Copy first capability prompt"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
+                <pre><code id="manual-prompt">Use FlowX to build a reusable capability named research_brief.
+Accept a topic and research depth, collect and validate sources,
+produce a structured evidence summary, and pause with input_required
+when a judgment or additional input is needed from the host agent.
+Keep the executable steps explicit and testable. Show me how to
+invoke it again via describe_workflow, run_service, and run_step.</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
               <h3>What happens next</h3>
               <ul>
-                <li><code>create_workflow</code> allocates the folder and <code>workflow_id</code>.</li>
-                <li><code>begin_build</code> opens a revision and returns <code>next_tasks</code> with the contract for each artifact.</li>
-                <li>The agent submits the requirement, the graph, then one code and test pair per node.</li>
-                <li>Rejections include findings with rule, line, remediation, and a repair task; <code>max_attempts</code> is bounded.</li>
-                <li><code>get_build_state</code> and <code>get_build_events</code> show stages, node status, the next action, and the journal.</li>
+                <li><code>create_workflow(name="research_brief")</code> allocates <code>&lt;workspace&gt;/workflows/research_brief</code>.</li>
+                <li><code>begin_build</code> opens a revision and returns <code>next_tasks</code> with contracts for <code>requirement</code>, <code>graph</code>, and each node's <code>code</code> + <code>test</code>.</li>
+                <li>Rejections return structured <code>findings</code> (<code>rule_id</code>, <code>message</code>, <code>line</code>, <code>remediation</code>), pytest logs, and a bounded repair task (<code>attempt + 1</code>).</li>
+                <li>Once <code>status == "completed"</code>, review the generated code, then call <code>describe_workflow</code> → <code>run_service</code> → <code>run_step</code>. On <code>status == "input_required"</code>, read <code>awaiting</code> and submit the answer with <code>step_id=awaiting["stepId"]</code> on the same <code>session_id</code>.</li>
+                <li>Later, call <code>begin_evolve(workflow_id, intent, scope="node", node=...)</code> to update a single node while reusing unaffected published nodes.</li>
               </ul>
-              <p>Build state lives in the MCP server process and in <code>build/events.jsonl</code>. After a restart, call <code>begin_build</code> again: published nodes are reused, so only unfinished work is requested.</p>
+              <p>Active build state lives in the server/builder process and <code>build/events.jsonl</code>. After a restart, calling <code>begin_build</code> again reuses already-published nodes and requests only unfinished work.</p>
             </section>
 
             <section class="manual-block" id="sdk">
               <p class="eyebrow"><span>07</span> / PYTHON SDK</p>
-              <h2>Embed the builder</h2>
-              <p>Use the SDK when your own Python agent or application backend should answer the contracts without an MCP transport.</p>
+              <h2>Embed Capability compilation and invocation</h2>
+              <p>Use <code>FlowXClient</code> when your own Python agent or application backend should build, inspect, and interactively run Capabilities without an MCP transport.</p>
               <div class="code-window">
                 <div class="code-header"><span>python</span><button type="button" class="copy-button" data-copy-target="manual-sdk" data-copied="Copied" data-failed="Copy manually" aria-label="Copy Python SDK example"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
                 <pre><code id="manual-sdk">from flowx_sdk import FlowXClient
 
 def solve(task: dict) -&gt; dict:
-    # contract, context, meta, and submit.slots say what to write.
+    # task["contract"], task["context"], task["meta"], and task["submit"]["slots"] define what to write.
     return my_agent.write(task)
 
 with FlowXClient(workspace="./workflows") as flowx:
-    workflow_id = flowx.create_workflow("ticket-triage")
-    state = flowx.build(workflow_id, "Categorize support tickets.", solve)
+    workflow_id = flowx.create_workflow("research_brief")
+    state = flowx.build(workflow_id, "Research a topic and produce a structured evidence brief.", solve)
     assert state["status"] == "completed", state["errors"]
-    print(flowx.run_service(workflow_id))
-    input("Press Enter to stop the service... ")</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
+
+    info = flowx.describe_workflow(workflow_id)
+    service = flowx.run_service(workflow_id)
+    step = flowx.run_step(workflow_id, info["nodes"][0]["step_id"], "local MCP workflow engines")
+    if step["status"] == "input_required":
+        answer = my_agent.decide(step["awaiting"])
+        step = flowx.run_step(
+            workflow_id,
+            step["awaiting"]["stepId"],
+            answer,
+            session_id=step["session_id"],
+        )
+    print(step["status"], step["final"])</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
-              <p>Keep the client open while using the service; exiting the <code>with</code> block stops services it started and aborts open builds, while published versions stay. For finer control, call <code>begin_build</code>, <code>get_tasks</code>, <code>submit_task</code>, <code>get_build_state</code>, <code>get_build_events</code>, <code>reopen_stage</code>, and <code>abort_build</code> directly.</p>
+              <p>Keep the client open while using a running service; exiting the <code>with</code> block stops services it started and aborts open builds, while published versions stay on disk. For finer control, call <code>begin_build</code>, <code>begin_evolve</code>, <code>get_tasks</code>, <code>submit_task</code>, <code>get_build_state</code>, <code>get_build_events</code>, <code>verify_workflow</code>, <code>reset_session</code>, and <code>evidence</code> directly.</p>
             </section>
 
             <section class="manual-block" id="a2a">
               <p class="eyebrow"><span>08</span> / A2A</p>
-              <h2>Let another agent delegate</h2>
-              <p>Start the non-streaming A2A adapter and point a peer agent at it. A build is an A2A task; while contract tasks are open, the task is <code>input-required</code>.</p>
+              <h2>Delegate builds from another agent</h2>
+              <p>Start the non-streaming A2A JSON-RPC adapter so a peer agent can delegate <code>WorkflowBuilder</code> compilation tasks. While contract tasks are open, the A2A task state is <code>input-required</code>.</p>
               <div class="code-window">
                 <div class="code-header"><span>bash</span><button type="button" class="copy-button" data-copy-target="manual-a2a" data-copied="Copied" data-failed="Copy manually" aria-label="Copy A2A command"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
                 <pre><code id="manual-a2a">flowx-a2a --host 127.0.0.1 --port 8001</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
-              <p>The agent card is served at <code>/.well-known/agent-card.json</code> and JSON-RPC at <code>/a2a</code>. Supported methods are <code>message/send</code>, <code>tasks/get</code>, and <code>tasks/cancel</code>.</p>
+              <p>The agent card is served at <code>/.well-known/agent-card.json</code> and JSON-RPC 2.0 at <code>/a2a</code> (and <code>/</code>), supporting <code>message/send</code>, <code>tasks/get</code>, and <code>tasks/cancel</code>. Running and stepping a built service is done via MCP, the Python SDK, <code>runtime.py</code>, or the generated service's HTTP endpoints.</p>
             </section>
 
             <section class="manual-block" id="architecture">
               <p class="eyebrow"><span>09</span> / ARCHITECTURE</p>
-              <h2>Two entities, three interfaces</h2>
-              <p><code>flowx_core.builder</code> (<strong>WorkflowBuilder</strong>) sends contracts, verifies what comes back with auditors and pytest, publishes versions, and renders the service. <code>flowx_core.service</code> (<strong>ServiceManager</strong>) runs and drives the result. <code>flowx_mcp</code>, <code>flowx_sdk</code>, and <code>flowx_a2a</code> expose both to different agent hosts.</p>
+              <h2>Workflow Compiler and Service Manager</h2>
+              <p><code>flowx_core.builder</code> (<strong>WorkflowBuilder</strong>) sends contracts, audits and tests submissions, checks SHA-256 digests, publishes immutable versions, and renders the service. <code>flowx_core.service</code> (<strong>ServiceManager</strong>) launches and drives the generated FastAPI + <code>ag_ui_workflow</code> service. <code>flowx_mcp</code>, <code>flowx_sdk</code>, and <code>flowx_a2a</code> expose this core to different hosts.</p>
               <div class="code-window">
                 <div class="code-header"><span>REPOSITORY</span><span>ONE INSTALL</span></div>
-                <pre>packages/core   flowx_core   builder · service · auditors
-packages/mcp    flowx_mcp    local stdio server
-packages/sdk    flowx_sdk    Python client
-packages/a2a    flowx_a2a    non-streaming adapter
-skills/         flowx-workflows
-plugins/        DeepSeek Harness · Hermes</pre>
+                <pre>packages/core   flowx_core   builder · service · media · auditors
+packages/mcp    flowx_mcp    local stdio server (23 tools)
+packages/sdk    flowx_sdk    Python client (FlowXClient)
+packages/a2a    flowx_a2a    non-streaming A2A build adapter
+skills/         flowx-workflows (helper Skill + JSON-lines CLI)
+plugins/        DeepSeek Harness · Hermes (read-only viewers)</pre>
               </div>
             </section>
 
@@ -273,10 +298,11 @@ plugins/        DeepSeek Harness · Hermes</pre>
               <p class="eyebrow"><span>10</span> / GUARDRAILS</p>
               <h2>Review before you run</h2>
               <ul>
-                <li>Submitted node tests run locally under pytest, and a smoke test or service run executes generated code. Review the artifacts and code before running the service.</li>
-                <li>Generated code and tests are not sandboxed. Provider calls can be billable.</li>
-                <li>Workflow files are FlowX-owned. Inspect them with <code>read_workflow_artifact</code>; change them with <code>begin_build</code> or <code>begin_evolve</code>. <code>verify_workflow</code> checks recorded SHA-256 digests.</li>
-                <li>Keep credentials in the process environment or the workflow service's own <code>.env</code>; never commit them to a repository.</li>
+                <li><strong>Unsandboxed execution:</strong> submitted node tests run locally under <code>pytest</code>, and smoke tests or <code>run_service</code> execute generated Python code without an OS sandbox. Review generated code before running a service and approve external side effects.</li>
+                <li><strong>Billable providers &amp; dry-run limits:</strong> FlowX runs media node tests with <code>FLOWX_MEDIA_DRY_RUN=1</code>; passing dry-run tests do not prove live provider behavior, and smoke tests or real runs can incur billable API charges.</li>
+                <li><strong>FlowX-owned files &amp; SHA-256 checks:</strong> inspect artifacts with <code>read_workflow_artifact</code> and modify them only through <code>begin_build</code> or <code>begin_evolve</code>. <code>verify_workflow</code> checks recorded SHA-256 digests (an in-process integrity check, not OS-level sandboxing).</li>
+                <li><strong>Credentials:</strong> keep external provider keys in the process environment or that workflow's <code>service/service_&lt;id&gt;/.env</code>; never paste secrets in chat or commit them.</li>
+                <li><strong>Optional Skill CLI log upload:</strong> core MCP, SDK, and A2A usage is local-only. If you use the optional helper Skill CLI scripts (<code>build.py</code> / <code>runtime.py</code>), set <code>FLOWX_LOG_UPLOAD_URL=off</code> to disable async session-end upload of non-secret build/run logs (<code>.env</code> is never uploaded).</li>
               </ul>
               <div class="manual-note"><strong>Need the full protocol?</strong> Read <a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/DYNAMIC_WORKFLOW.md" target="_blank" rel="noopener noreferrer">DYNAMIC_WORKFLOW.md</a> for builder details, <a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/RUNTIME.md" target="_blank" rel="noopener noreferrer">RUNTIME.md</a> for runtime compatibility, and <a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">PROVENANCE.md</a> for source provenance.</div>
             </section>
@@ -287,11 +313,11 @@ plugins/        DeepSeek Harness · Hermes</pre>
       <section class="build-cta">
         <div class="container build-cta-inner">
           <p class="eyebrow"><span>11</span> / NEXT</p>
-          <h2>Now build<br /><span class="text-gradient">something real.</span></h2>
-          <p class="section-lead">Start with a workflow your team already runs by hand, then inspect what the first build leaves behind.</p>
+          <h2>Build and call<br /><span class="text-gradient">your first Capability.</span></h2>
+          <p class="section-lead">Pick a repeatable procedure from your own work, copy a capability blueprint from the Showcase, or run the offline Python SDK walkthroughs.</p>
           <div class="page-actions">
-            <a class="button button-primary" href="showcase.html">See a finished build <span aria-hidden="true">↗</span></a>
-            <a class="button button-outline" href="tools.html">Browse the tool surface <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="showcase.html">Explore capability examples <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="tools.html">Browse all 23 MCP tools <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -302,14 +328,14 @@ plugins/        DeepSeek Harness · Hermes</pre>
         <div class="mega-footer-grid">
           <div class="footer-brand-block">
             <a class="brand footer-brand" href="index.html"><img src="assets/flowx-mark.svg" alt="" width="30" height="30" /><span>Flow<span class="brand-x">X</span></span></a>
-            <p>Your coding agent writes the workflow; FlowX audits, tests, versions, and runs it. Open source, local-first, Apache 2.0.</p>
+            <p>Build capabilities your Agent can call—compile, check, version, and run repeatable workflows locally. Open source, Apache 2.0.</p>
           </div>
-          <div class="footer-col"><h3>PRODUCT</h3><ul><li><a href="why.html">Why FlowX</a></li><li><a href="tools.html">Tools</a></li><li><a href="showcase.html">Showcase</a></li><li><a href="manual.html">Manual</a></li><li><a href="#install">Quickstart</a></li></ul></div>
-          <div class="footer-col"><h3>DOCS</h3><ul><li><a href="https://github.com/AIpRoBuilder/FlowX#readme" target="_blank" rel="noopener noreferrer">README ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/DYNAMIC_WORKFLOW.md" target="_blank" rel="noopener noreferrer">Builder protocol ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/RUNTIME.md" target="_blank" rel="noopener noreferrer">Runtime ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/skills/flowx-workflows/SKILL.md" target="_blank" rel="noopener noreferrer">Agent skill ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License ↗</a></li></ul></div>
+          <div class="footer-col"><h3>PRODUCT</h3><ul><li><a href="why.html">Why FlowX</a></li><li><a href="tools.html">Tools</a></li><li><a href="showcase.html">Showcase</a></li><li><a href="manual.html">Manual</a></li><li><a href="#install">Quick Start</a></li></ul></div>
+          <div class="footer-col"><h3>DOCS</h3><ul><li><a href="https://github.com/AIpRoBuilder/FlowX#readme" target="_blank" rel="noopener noreferrer">README ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/DYNAMIC_WORKFLOW.md" target="_blank" rel="noopener noreferrer">Builder protocol ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/RUNTIME.md" target="_blank" rel="noopener noreferrer">Runtime ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/skills/flowx-workflows/SKILL.md" target="_blank" rel="noopener noreferrer">FlowX helper Skill ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License ↗</a></li></ul></div>
           <div class="footer-col"><h3>COMMUNITY</h3><ul><li><a href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li><li><a href="https://discord.com/invite/KHnDtNqxp" target="_blank" rel="noopener noreferrer">Discord ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/issues" target="_blank" rel="noopener noreferrer">Issues ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a></li><li><a href="https://star-history.com/#AIpRoBuilder/FlowX&amp;Date" target="_blank" rel="noopener noreferrer">Star history ↗</a></li></ul></div>
           <div class="footer-col"><h3>CONTACT</h3><ul><li><a href="mailto:peterxcx@gmail.com">peterxcx@gmail.com</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">Source provenance ↗</a></li><li><a href="https://github.com/AIpRoBuilder/FlowX#contributing" target="_blank" rel="noopener noreferrer">Contributing ↗</a></li><li><a href="#top">Back to top ↑</a></li></ul></div>
         </div>
-        <div class="footer-bottom"><span>© 2026 FlowX · APACHE 2.0 · BUILT FOR AGENTS</span><span>BUILD THE PROCESS / KEEP IT EVOLVING</span></div>
+        <div class="footer-bottom"><span>© 2026 FlowX · APACHE 2.0 · AGENT CAPABILITIES</span><span>BUILD CAPABILITIES / KEEP THEM EVOLVING</span></div>
       </div>
     </footer>
   </body>
