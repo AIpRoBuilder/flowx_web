@@ -7,8 +7,8 @@
     <meta name="google-site-verification" content="z1j2lOwTCyCSmdxdT_rCZAdQoIIs76KouPiEtdd7D3k" />
     <meta name="baidu-site-verification" content="codeva-i7WjuOg6xc" />
     <meta name="yandex-verification" content="f1fecc89b8e0a217" />
-    <title>FlowX | 让 Agent 拥有可以直接调用的工作能力</title>
-    <meta name="description" content="FlowX 把可重复的工作方法变成可复用、可交互的 Agent 可调用能力——面向 AI Agent 的可调用工作流、交互式工作流运行时、自动检查与版本管理。" />
+    <title>FlowX | 一个工作流搞定复杂 Agent 任务</title>
+    <meta name="description" content="FlowX = Skill + Agent 工作流 + 工具（MCP 调用）。把原本要管理多个流程的复杂任务合成一个 FlowX 工作流，在主流 AI Agent 里一句话调用、中途随时确认，还能直接用对话修改和自演化。" />
     <link rel="canonical" href="https://www.flow-x.work/index.zh-CN.html" />
     <link rel="alternate" hreflang="en" href="https://www.flow-x.work/" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.flow-x.work/index.zh-CN.html" />
@@ -18,24 +18,24 @@
     <meta property="og:url" content="https://www.flow-x.work/index.zh-CN.html" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:locale:alternate" content="en_US" />
-    <meta property="og:title" content="FlowX | 让 Agent 拥有可以直接调用的工作能力" />
-    <meta property="og:description" content="将工作方法与可执行工作流结合，构建 AI Agent 可直接调用、运行期可交互并持续演进的可调用能力。" />
+    <meta property="og:title" content="FlowX | 一个工作流搞定复杂 Agent 任务" />
+    <meta property="og:description" content="FlowX = Skill + Agent 工作流 + 工具（MCP 调用）。支持市面所有主流 AI Agent，一句对话即可调用、确认并持续自演化你的专属工作流。" />
     <meta property="og:image" content="https://www.flow-x.work/assets/social-card.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="FlowX：让 Agent 拥有可以直接调用的工作能力" />
+    <meta property="og:image:alt" content="FlowX：一个工作流搞定复杂 Agent 任务" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="FlowX | 让 Agent 拥有可以直接调用的工作能力" />
-    <meta name="twitter:description" content="将工作方法与可执行工作流结合，构建 AI Agent 可直接调用、运行期可交互并持续演进的可调用能力。" />
+    <meta name="twitter:title" content="FlowX | 一个工作流搞定复杂 Agent 任务" />
+    <meta name="twitter:description" content="FlowX = Skill + Agent 工作流 + 工具（MCP 调用）。支持市面所有主流 AI Agent，一句对话即可调用、确认并持续自演化你的专属工作流。" />
     <meta name="twitter:image" content="https://www.flow-x.work/assets/social-card.png" />
-    <meta name="twitter:image:alt" content="FlowX：让 Agent 拥有可以直接调用的工作能力" />
+    <meta name="twitter:image:alt" content="FlowX：一个工作流搞定复杂 Agent 任务" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
         "name": "FlowX",
-        "description": "面向 AI Agent 的开源工作流编译器与本地交互式工作流运行时：通过 MCP、Python SDK 和 A2A 构建可调用、可交互的 Agent 可调用能力",
+        "description": "开源 AI Agent 工作流工具：将 Skill、Agent 工作流与 MCP 工具调用合一，支持在主流 AI Agent 中一句话调用并对话自演化",
         "url": "https://www.flow-x.work/index.zh-CN.html",
         "codeRepository": "https://github.com/AIpRoBuilder/FlowX",
         "programmingLanguage": "Python",
@@ -94,96 +94,100 @@
       <section class="hero grid-surface" id="top">
         <div class="hero-inner hero-collab-layout container">
           <div class="hero-copy">
-            <p class="hero-kicker"><span class="status-dot"></span> 开源 <span class="kicker-divider">·</span> AGENT 可调用能力</p>
-            <h1>让 Agent 拥有<br /><span>可以直接调用的工作能力。</span></h1>
-            <p class="hero-description">FlowX 将工作方法与可执行工作流结合，让 Agent 能够调用复杂流程、在需要时与你协作，并持续复用和改进。</p>
+            <p class="hero-kicker"><span class="status-dot"></span> 开源 <span class="kicker-divider">·</span> 面向日常 AI AGENT 用户</p>
+            <h1>一个 FlowX 工作流，<br /><span>搞定复杂重复的事。</span></h1>
+            <div class="formula-strip" aria-label="FlowX 核心组成">
+              <span class="formula-brand">FlowX</span>
+              <span class="formula-op">=</span>
+              <span class="formula-chip">Skill</span>
+              <span class="formula-op">+</span>
+              <span class="formula-chip">Agent 工作流</span>
+              <span class="formula-op">+</span>
+              <span class="formula-chip is-mcp">工具 / MCP 调用</span>
+            </div>
+            <p class="hero-description">不用再东拼西凑管一堆提示词、脚本和零散流程。把你反复要做的事做成一条 FlowX 工作流，在常用 Agent 里一句话调用、遇到拿不准的地方自动问你，还能随时直接对话修改，让工作流不断自演化。</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#get-started">在你的 Agent 中试用 <span aria-hidden="true">↓</span></a>
-              <a class="button button-outline" href="#interactive-demo">观看 60 秒交互演示 <span aria-hidden="true">↗</span></a>
+              <a class="button button-outline" href="#interactive-demo">看 60 秒交互演示 <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="hero-hosts" aria-label="已验证的宿主集成">
-              <div class="hero-host-row">
-                <span class="hero-host-label">已维护插件与 Skill 路径</span>
-                <div class="hero-host-pills">
-                  <span class="hero-host-pill is-direct">Hermes Agent</span>
-                  <span class="hero-host-pill is-direct">DeepSeek Harness (0.2.2-rc.1)</span>
-                  <span class="hero-host-pill is-direct">VS Code / Copilot</span>
-                </div>
+            <div class="hero-agent-strip" aria-label="支持市面主流 Agent">
+              <span class="hero-agent-strip-label">支持市面主流 Agent</span>
+              <div class="hero-agent-mini-list">
+                <span class="hero-agent-mini">Claude Code</span>
+                <span class="hero-agent-mini">Cursor</span>
+                <span class="hero-agent-mini">VS Code / Copilot</span>
+                <span class="hero-agent-mini">Codex</span>
+                <span class="hero-agent-mini">Windsurf</span>
+                <span class="hero-agent-mini">Hermes</span>
+                <span class="hero-agent-mini">DeepSeek</span>
               </div>
-              <div class="hero-host-row">
-                <span class="hero-host-label">兼容 MCP / Skill 宿主</span>
-                <div class="hero-host-pills">
-                  <span class="hero-host-pill">Claude Code</span>
-                  <span class="hero-host-pill">Codex</span>
-                  <span class="hero-host-pill">支持本地 stdio MCP 的宿主</span>
-                </div>
-              </div>
+              <a class="hero-agent-link" href="#supported-agents">查看全部支持的 Agent ↓</a>
             </div>
           </div>
 
-          <figure class="hero-board" aria-label="示意图：宿主 Agent 调用 FlowX 可调用能力，在 input_required 处暂停交互，并在同一会话上继续执行">
+          <figure class="hero-board" aria-label="示意图：日常在常用 Agent 中一句话调用 FlowX 工作流，中途确认方向，并可直接对话修改升级">
             <div class="hero-board-head">
-              <span><i class="status-dot"></i> 宿主 AGENT ↔ FLOWX 可调用能力</span>
-              <span class="hero-board-badge">机制示意 · 当前运行时协议</span>
+              <span><i class="status-dot"></i> 你常用的 AGENT ↔ 一个 FLOWX 工作流</span>
+              <span class="hero-board-badge">MCP 调用 · 可对话自演化</span>
             </div>
             <div class="hero-board-grid">
               <div class="hero-pane">
-                <div class="hero-pane-title"><span>你常用的主 AGENT</span><em>对话层</em></div>
+                <div class="hero-pane-title"><span>日常对话</span><em>你的常用 AGENT</em></div>
                 <div class="chat-bubble is-user">
                   <small>你</small>
-                  调用 <code>research_brief</code>，简明调研“本地 MCP 工作流引擎”。
+                  用我的「调研简报」工作流，整理一下最近主流 AI 笔记工具的对比。
                 </div>
-                <div class="chat-call">describe_workflow → run_service → run_step</div>
+                <div class="chat-call">通过 MCP 自动调用 FlowX 工作流</div>
                 <div class="chat-bubble is-handoff">
-                  <small>主 AGENT · 等待判断</small>
-                  工作流在 <code>resolve_scope</code> 暂停：两份来源对冷启动开销的口径不一致。只对比本地 stdio，还是连 A2A 一起纳入？
+                  <small>AGENT · 暂停问你确认</small>
+                  流程跑到第 3 步发现两个方向：只看个人免费版，还是把团队付费方案一起对比？
                 </div>
                 <div class="chat-bubble is-user">
-                  <small>你（或主 AGENT 上下文判断）</small>
-                  只对比本地 stdio，并把两份来源都注明日期引用。
+                  <small>你</small>
+                  只看个人免费版，并帮我标出是否支持离线。
                 </div>
                 <div class="chat-bubble is-result">
-                  <small>主 AGENT · 已完成</small>
-                  已生成结构化证据简报，并附带完整运行记录。
+                  <small>AGENT · 已交付 &amp; 可继续微调</small>
+                  对比简报已整理好。如果你说“以后默认都加上离线支持这一列”，我可以直接把工作流升级。
                 </div>
               </div>
 
               <div class="hero-pane">
-                <div class="hero-pane-title"><span>FLOWX 运行时</span><em>research_brief · v2</em></div>
+                <div class="hero-pane-title"><span>FLOWX 工作流</span><em>调研简报 · 第 2 版</em></div>
                 <ol class="wf-step-list">
                   <li class="wf-step">
-                    <div><strong>collect_sources</strong><span>input_mode: text · 已配置检索工具</span></div>
+                    <div><strong>1. 收集资料</strong><span>自动调用搜索与网页工具</span></div>
                     <span class="wf-pill is-done">已完成</span>
                   </li>
                   <li class="wf-step">
-                    <div><strong>verify_claims</strong><span>automatic · 确定性冲突检查</span></div>
+                    <div><strong>2. 交叉核对</strong><span>核实功能点与来源出处</span></div>
                     <span class="wf-pill is-done">已完成</span>
                   </li>
                   <li class="wf-step is-handoff">
-                    <div><strong>resolve_scope</strong><span>返回 awaiting.stepId 与提示</span></div>
-                    <span class="wf-pill is-pause">INPUT_REQUIRED</span>
+                    <div><strong>3. 确认范围</strong><span>遇到分歧，暂停向你确认</span></div>
+                    <span class="wf-pill is-pause">等你拍板</span>
                   </li>
                   <li class="wf-step">
-                    <div><strong>compile_brief</strong><span>在同一 session_id 上继续执行</span></div>
-                    <span class="wf-pill is-done">COMPLETED</span>
+                    <div><strong>4. 生成简报</strong><span>收到回复后自动接着跑完</span></div>
+                    <span class="wf-pill is-done">已交付</span>
                   </li>
                 </ol>
                 <div class="wf-bridge">
-                  <span>← 返回 awaiting</span>
-                  <span>run_step(session_id) →</span>
+                  <span>← 拿不准先问你</span>
+                  <span>确认后接着跑 →</span>
                 </div>
                 <div class="wf-artifact-bar">
-                  本地工作区 · <code>runs/&lt;id&gt;/run.json</code> · SHA-256 完整性校验
+                  想改某一步？直接聊天说一声，工作流局部升级、自动保留历史版本。
                 </div>
               </div>
             </div>
             <figcaption class="hero-board-foot">
-              <span><strong>对话和判断留在你的 Agent 中。</strong>FlowX 在底层执行并管理流程版本。</span>
-              <span>APACHE 2.0 · 本地优先</span>
+              <span><strong>只需像平时一样聊天。</strong>复杂步骤、工具调用和版本演进交给 FlowX。</span>
+              <span>开源 APACHE 2.0 · 本地运行</span>
             </figcaption>
           </figure>
         </div>
-        <div class="hero-bottom container"><span>AGENT 可调用能力 / 可执行工作流 / 运行期交互</span><span>向下探索 <span aria-hidden="true">↓</span></span></div>
+        <div class="hero-bottom container"><span>FLOWX = SKILL + AGENT 工作流 + 工具（MCP 调用）</span><span>向下探索 <span aria-hidden="true">↓</span></span></div>
       </section>
 
       <!-- Section 2: The problem -->
@@ -192,144 +196,277 @@
           <div class="section-intro split-intro">
             <div>
               <p class="eyebrow"><span>01</span> / 现实痛点</p>
-              <h2>复杂的 Agent 工作，<br />常常散落在<span class="text-gradient">太多碎片之间。</span></h2>
+              <h2>以前要管一堆零散流程，<br />现在<span class="text-gradient">一个 FlowX 工作流全搞定。</span></h2>
             </div>
-            <p class="section-lead">小任务靠一个 Skill 或一段提示词就能搞定。但当工作增长到需要分支、校验、可复用代码、运行状态和中途交接时，你往往要分别维护好几个独立部件，还要自己处理它们之间的衔接。</p>
+            <p class="section-lead">平时用 AI Agent 处理简单问题，一句提示词就够了。但一旦事情稍微复杂一点，你往往要同时管好几个流程、脚本和工具，每次用都得自己来回切换、反复叮嘱。</p>
           </div>
-          <div class="fragment-grid">
-            <article class="fragment-card">
-              <span class="card-index">部件 01</span>
-              <h3>Skill / 指令说明</h3>
-              <p>告诉 Agent 何时以及如何着手任务，但与运行状态和测试各自为政。</p>
-            </article>
-            <article class="fragment-card">
-              <span class="card-index">部件 02</span>
-              <h3>独立脚本</h3>
-              <p>实现确定性处理、解析或格式化，却缺少统一的图结构与输入契约。</p>
-            </article>
-            <article class="fragment-card">
-              <span class="card-index">部件 03</span>
-              <h3>单独的工作流</h3>
-              <p>在另一套工具或配置里维护步骤顺序、依赖、分支与校验规则。</p>
-            </article>
-            <article class="fragment-card">
-              <span class="card-index">部件 04</span>
-              <h3>工具 / MCP / API</h3>
-              <p>连接外部系统与按服务隔离的凭据，需要在多个脚本和提示词之间保持同步。</p>
-            </article>
-            <article class="fragment-card">
-              <span class="card-index">部件 05</span>
-              <h3>主 Agent 胶水逻辑</h3>
-              <p>负责拼接上下文、组装输入、解析中间结果并手动续跑暂停的任务。</p>
-            </article>
-          </div>
-          <div class="fragment-glue">
-            <strong>真正的痛点是所有权分散与维护成本：</strong>一个 Skill 可以告诉 Agent 怎么做，一段脚本可以执行某个具体操作，一个 Workflow 可以安排步骤。但当流程需要分支、检查、状态和中途交互时，你往往要分别维护这些东西，还要自己处理它们之间的衔接。
+
+          <div class="pain-compare">
+            <div class="pain-col">
+              <div class="pain-col-head">
+                <h3>以前：同时维护多个零散流程</h3>
+                <span class="pain-col-badge">管理分散 · 容易漏步</span>
+              </div>
+              <ol class="pain-list">
+                <li class="pain-item">
+                  <span class="pain-item-num">01</span>
+                  <div>
+                    <strong>单独写一份 Skill 或长提示词</strong>
+                    <p>用来提醒 Agent 做事原则，但每次聊长了容易跑偏、忘掉要求。</p>
+                  </div>
+                </li>
+                <li class="pain-item">
+                  <span class="pain-item-num">02</span>
+                  <div>
+                    <strong>还要管好几个独立的小流程和脚本</strong>
+                    <p>搜集归一个流程、整理归一个流程、出图或导出又得切到另一个工具。</p>
+                  </div>
+                </li>
+                <li class="pain-item">
+                  <span class="pain-item-num">03</span>
+                  <div>
+                    <strong>外部工具和 MCP 各自零散配置</strong>
+                    <p>每次换个任务都要重新告诉 Agent 该调哪个工具、按什么顺序用。</p>
+                  </div>
+                </li>
+                <li class="pain-item">
+                  <span class="pain-item-num">04</span>
+                  <div>
+                    <strong>你不得不亲自当“人工胶水”</strong>
+                    <p>把上一步的结果复制粘贴给下一步，随时盯着别漏步骤；流程一改，好几个地方全得跟着改。</p>
+                  </div>
+                </li>
+              </ol>
+              <p class="pain-summary"><strong>最累的不是做一次，而是长期管一堆流程：</strong>零散的提示词、脚本、工具和工作流各管各的，用起来费心，改起来更头疼。</p>
+            </div>
+
+            <div class="pain-col is-after">
+              <div class="pain-col-head">
+                <h3>现在：只需要一个 FlowX 工作流全搞定</h3>
+                <span class="pain-col-badge">合一管理 · 对话自演化</span>
+              </div>
+              <div class="unified-formula-box">
+                <span class="unified-formula-label">一条工作流，把三件事合而为一</span>
+                <div class="unified-formula-eq">
+                  <span class="is-accent">FlowX</span>
+                  <em>=</em>
+                  <span>Skill</span>
+                  <em>+</em>
+                  <span>Agent 工作流</span>
+                  <em>+</em>
+                  <span>工具 / MCP 调用</span>
+                </div>
+              </div>
+              <ul class="unified-benefits">
+                <li><div><strong>一处沉淀方法与步骤：</strong>不再分开维护提示词和多个小流程，整件事收拢成一条清晰的工作流。</div></li>
+                <li><div><strong>统一串联外部工具与 MCP：</strong>搜索、读文档、做表格、生图等工具按顺序自动配合，不用你来回切换。</div></li>
+                <li><div><strong>中途该问你时自动暂停：</strong>遇到重要抉择不乱猜，回到你熟悉的聊天框等你一句话拍板，确认后继续跑完。</div></li>
+                <li><div><strong>对话就能改，越用越顺手：</strong>哪一步不满意，直接和 Agent 说一声就能局部修改，无需重头再搭。</div></li>
+              </ul>
+              <p class="pain-summary"><strong>告别“管一堆流程”的负担：</strong>不管事情多复杂，在常用 Agent 里只需记住并调用<strong>这一个 FlowX 工作流</strong>。</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 3: Introduce the Agent Capability concept -->
+      <!-- Section 3: What FlowX combines -->
       <section class="section grid-surface" id="capability">
         <div class="container">
           <div class="section-intro split-intro">
             <div>
-              <p class="eyebrow"><span>02</span> / AGENT 可调用能力</p>
-              <h2>一项可调用能力。<br /><span class="text-gradient">承载背后的完整流程。</span></h2>
+              <p class="eyebrow"><span>02</span> / 什么是 FLOWX</p>
+              <h2>Skill + Agent 工作流 + 工具，<br /><span class="text-gradient">还能边聊边进化。</span></h2>
             </div>
-            <p class="section-lead"><strong>Agent 可调用能力（Agent Capability）</strong>是 Agent 可以直接调用、执行并在需要时与之协作的一项可复用工作能力。它将工作方法与可执行工作流结合，包含明确步骤、检查，以及运行中由主 Agent 或用户补充输入的交互点。</p>
+            <p class="section-lead">FlowX 把你平时分散在不同地方的能力装进同一个工作流里，让你用最自然的聊天方式就能调用、协作和升级它。</p>
           </div>
           <div class="feature-grid">
             <article class="feature-card">
               <div class="feature-icon icon-orange" aria-hidden="true">✳</div>
-              <span class="card-index">01 / AGENT 上下文</span>
-              <h3>自描述调用接口</h3>
-              <p>保存工作流简介、需求分析与步骤契约。调用前，主 Agent 通过 <code>describe_workflow</code>（或 <code>GET /api/steps</code>）读取各步骤说明、提示词、<code>inputs_format</code>、<code>input_mode</code> 与 <code>input_example</code>。</p>
+              <span class="card-index">01 / SKILL（做事方法）</span>
+              <h3>记住你的标准与习惯</h3>
+              <p>把你的要求、格式偏好和注意事项存进工作流。以后每次使用都不必重复写一大段背景说明，Agent 一上手就知道按你的标准来。</p>
             </article>
             <article class="feature-card">
               <div class="feature-icon icon-purple" aria-hidden="true">◇</div>
-              <span class="card-index">02 / 可执行工作流</span>
-              <h3>明确的步骤与代码</h3>
-              <p>明确的 <code>WorkflowStepNode</code> 与 <code>WorkflowFileNode</code> 节点、<code>plan/workflow.json</code> 依赖图、带版本的 Python 模块，以及渲染出的本地 FastAPI + <code>ag_ui_workflow</code> 服务。</p>
+              <span class="card-index">02 / AGENT 工作流（稳步执行）</span>
+              <h3>步骤清晰，中途可交互</h3>
+              <p>把复杂任务拆成明确的步骤按顺序推进，不再碰运气。遇到需要你做决定或补充信息的地方，自动停下来问你，确认后接着完成。</p>
             </article>
             <article class="feature-card">
               <div class="feature-icon icon-green" aria-hidden="true">⌁</div>
-              <span class="card-index">03 / 检查与证据</span>
-              <h3>审计、测试与版本</h3>
-              <p>契约门控、静态审计器、离线节点 pytest、不可变节点版本、SHA-256 摘要校验（<code>verify_workflow</code>）以及按次记录的运行日志（<code>get_run</code>、<code>get_evidence</code>）。</p>
+              <span class="card-index">03 / 工具与 MCP 调用（直接干活）</span>
+              <h3>自动串联各类外部工具</h3>
+              <p>通过通用的 MCP 协议连接你的常用 Agent 和外部工具——查资料、处理文件、调用接口或生成图片，都能在一条流程里顺畅配合。</p>
             </article>
             <article class="feature-card">
               <div class="feature-icon icon-blue" aria-hidden="true">⇄</div>
-              <span class="card-index">04 / AGENT 交互</span>
-              <h3>宿主介导的暂停续跑</h3>
-              <p>当步骤需要更多输入时，<code>run_step</code> 返回 <code>status="input_required"</code> 与 <code>awaiting</code>。主 Agent 补充判断或向你确认，再在同一 <code>session_id</code> 上继续执行。</p>
+              <span class="card-index">04 / 对话自演化（越用越顺手）</span>
+              <h3>聊天就能改工作流</h3>
+              <p>需求变了、想加个核对步骤或换一种输出风格？不用懂代码，也不用推倒重来——直接跟 Agent 说怎么改，它自动升级对应步骤并保留历史版本。</p>
             </article>
           </div>
-          <div class="distinction-grid" aria-label="FlowX 辅助 Skill 与可调用能力的区别">
-            <article class="distinction-card">
-              <span class="card-index">教宿主如何操作 FLOWX</span>
-              <h3>FlowX 辅助 Skill（<code>skills/flowx-workflows/SKILL.md</code>）</h3>
-              <p>安装在宿主 Agent 中的可选说明包，用来教宿主如何使用 FlowX 本身——即如何通过附带脚本（或配合 MCP）构建、检查、修复、运行和演进工作流。</p>
-            </article>
-            <article class="distinction-card is-capability">
-              <span class="card-index">你构建并反复调用来完成工作</span>
-              <h3>FlowX 可调用能力（<code>&lt;workspace&gt;/workflows/&lt;id&gt;/</code>）</h3>
-              <p>你用 FlowX 构建并保存下来的每一项可执行流程。FlowX <strong>不会</strong>自动把每个工作流导出为宿主原生的 Skill 文件；主 Agent 通过 FlowX 支持的 MCP、Python SDK 或 CLI 接口发现并调用这些能力。</p>
-            </article>
+          <div class="interface-note">
+            <span class="note-mark" aria-hidden="true">✦</span>
+            <p><strong>平时用起来像聊天，背后有可靠保障：</strong>FlowX 会在本地自动检查每一步并保留版本记录。如果你是开发者，想查看完整底层协议与 23 个 MCP 工具，可以直接前往工具面与手册。</p>
+            <a href="tools.zh-CN.html">查看 23 个 MCP 工具 ↗</a>
           </div>
         </div>
       </section>
 
-      <!-- Section 4: How it works -->
-      <section class="section" id="how-it-works">
+      <!-- Section 4: Supported Mainstream Agents -->
+      <section class="section" id="supported-agents">
         <div class="container">
           <div class="section-intro split-intro">
             <div>
-              <p class="eyebrow"><span>03</span> / 工作机制</p>
-              <h2>三个清晰动作。<br /><span class="text-gradient">Agent 推理编写，FlowX 检查运行。</span></h2>
+              <p class="eyebrow"><span>03</span> / 支持的 AGENT</p>
+              <h2>市面上主流 AI Agent，<br /><span class="text-gradient">全部支持。</span></h2>
             </div>
-            <p class="section-lead">FlowX 不取代你的编码 Agent，自身也不调用 LLM。宿主 Agent 负责理解意图和编写产物；FlowX 负责检查、版本化并运行流程。</p>
+            <p class="section-lead">FlowX 基于通用的 MCP 与 Skill 方式接入。不用换掉你顺手的 AI 助手，打开你每天在用的那一个，就能直接创建、调用和修改 FlowX 工作流。</p>
+          </div>
+
+          <div class="agent-logo-grid" aria-label="支持的主流 AI Agent 列表">
+            <div class="agent-logo-card">
+              <span class="agent-icon" aria-hidden="true">
+                <img src="assets/agents/claude-code.svg" alt="" width="24" height="24" loading="lazy" />
+              </span>
+              <div class="agent-logo-meta"><strong>Claude Code</strong><span>MCP · Skill 接入</span></div>
+            </div>
+
+            <div class="agent-logo-card">
+              <span class="agent-icon" aria-hidden="true">
+                <img src="assets/agents/claude-desktop.svg" alt="" width="24" height="24" loading="lazy" />
+              </span>
+              <div class="agent-logo-meta"><strong>Claude Desktop</strong><span>MCP 桌面端接入</span></div>
+            </div>
+
+            <div class="agent-logo-card">
+              <span class="agent-icon" aria-hidden="true">
+                <img src="assets/agents/cursor.svg" alt="" width="24" height="24" loading="lazy" />
+              </span>
+              <div class="agent-logo-meta"><strong>Cursor</strong><span>MCP · Skill 接入</span></div>
+            </div>
+
+            <div class="agent-logo-card is-native">
+              <span class="agent-icon" aria-hidden="true">
+                <img src="assets/agents/copilot.svg" alt="" width="24" height="24" loading="lazy" />
+              </span>
+              <div class="agent-logo-meta"><strong>VS Code / Copilot</strong><span>MCP · 官方 Skill 路径</span></div>
+            </div>
+
+            <div class="agent-logo-card">
+              <span class="agent-icon" aria-hidden="true">
+                <img src="assets/agents/codex.svg" alt="" width="24" height="24" loading="lazy" />
+              </span>
+              <div class="agent-logo-meta"><strong>OpenAI Codex</strong><span>MCP · Skill 接入</span></div>
+            </div>
+
+            <div class="agent-logo-card">
+              <span class="agent-icon" aria-hidden="true">
+                <img src="assets/agents/windsurf.svg" alt="" width="24" height="24" loading="lazy" />
+              </span>
+              <div class="agent-logo-meta"><strong>Windsurf</strong><span>MCP 接入</span></div>
+            </div>
+
+            <div class="agent-logo-card">
+              <span class="agent-icon" aria-hidden="true">
+                <img src="assets/agents/cline.svg" alt="" width="24" height="24" loading="lazy" />
+              </span>
+              <div class="agent-logo-meta"><strong>Cline / Roo Code</strong><span>MCP 接入</span></div>
+            </div>
+
+            <div class="agent-logo-card">
+              <span class="agent-icon" aria-hidden="true">
+                <img src="assets/agents/gemini-cli.svg" alt="" width="24" height="24" loading="lazy" />
+              </span>
+              <div class="agent-logo-meta"><strong>Gemini CLI</strong><span>MCP · Skill 接入</span></div>
+            </div>
+
+            <div class="agent-logo-card">
+              <span class="agent-icon" aria-hidden="true">
+                <img src="assets/agents/trae.svg" alt="" width="24" height="24" loading="lazy" />
+              </span>
+              <div class="agent-logo-meta"><strong>Trae</strong><span>MCP 接入</span></div>
+            </div>
+
+            <div class="agent-logo-card">
+              <span class="agent-icon" aria-hidden="true">
+                <img src="assets/agents/kiro.svg" alt="" width="24" height="24" loading="lazy" />
+              </span>
+              <div class="agent-logo-meta"><strong>Kiro</strong><span>MCP · Skill 接入</span></div>
+            </div>
+
+            <div class="agent-logo-card is-native">
+              <span class="agent-icon" aria-hidden="true">
+                <img src="assets/agents/hermes.svg" alt="" width="24" height="24" loading="lazy" />
+              </span>
+              <div class="agent-logo-meta"><strong>Hermes Agent</strong><span>官方插件 · Skill</span></div>
+            </div>
+
+            <div class="agent-logo-card is-native">
+              <span class="agent-icon" aria-hidden="true">
+                <img src="assets/agents/deepseek.svg" alt="" width="24" height="24" loading="lazy" />
+              </span>
+              <div class="agent-logo-meta"><strong>DeepSeek Harness</strong><span>官方插件 · Skill</span></div>
+            </div>
+          </div>
+
+          <div class="agent-more-bar">
+            <p><strong>还有其他你顺手的工具？</strong>只要它支持 <strong>MCP</strong> 或 <strong>Skill</strong>（包括 OpenCode、Zed、Continue、Goose 及自定义桌面/命令行 Agent），都可以直接接入并使用 FlowX。</p>
+            <a class="text-link" href="manual.zh-CN.html#install">查看接入指南 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: How it works -->
+      <section class="section grid-surface" id="how-it-works">
+        <div class="container">
+          <div class="section-intro split-intro">
+            <div>
+              <p class="eyebrow"><span>04</span> / 日常怎么用</p>
+              <h2>建一次、随时用、<br /><span class="text-gradient">边聊边改，越用越顺手。</span></h2>
+            </div>
+            <p class="section-lead">全程都在你熟悉的对话窗口里完成。不用写代码，也不用单独学一套复杂的后台界面。</p>
           </div>
           <div class="action-grid">
             <article class="action-step">
               <span class="step-number">01</span>
               <div class="step-symbol icon-orange" aria-hidden="true">✎</div>
-              <h3>描述这项能力</h3>
-              <p>告诉现有的 Agent 你需要什么可调用能力——包括输入、预期输出、约束条件、需要接入的外部工具，以及哪些节点可能需要判断或确认。</p>
-              <div class="action-meta"><strong>执行角色：</strong> 你 + 宿主 Agent</div>
+              <h3>像聊天一样说出需求</h3>
+              <p>告诉你的 Agent 平时这件事怎么干：输入什么、查哪些资料、分哪几步、哪里需要问你确认。Agent 会帮你把它做成一条完整的 FlowX 工作流并做好检查。</p>
+              <div class="action-meta"><strong>你只需要：</strong>用大白话说清楚想做的事</div>
             </article>
             <article class="action-step">
               <span class="step-number">02</span>
-              <div class="step-symbol icon-purple" aria-hidden="true">⌁</div>
-              <h3>构建并验证</h3>
-              <p>宿主 Agent 按 FlowX 下发的契约编写需求、图、节点代码和测试。FlowX 执行静态审计和离线 pytest，发布通过的节点版本并准备好本地服务。</p>
-              <div class="action-meta"><strong>FLOWX 工具：</strong> <code>begin_build</code> · <code>submit_task</code> · <code>verify_workflow</code></div>
+              <div class="step-symbol icon-purple" aria-hidden="true">⚡</div>
+              <h3>一句话调用，中途随时配合</h3>
+              <p>以后再用时，只要在聊天里说一句“跑一下这个工作流”。Agent 通过 MCP 自动推进每一步并调用外部工具；遇到需要拿主意的地方暂停问你，确认后自动跑完。</p>
+              <div class="action-meta"><strong>告别繁琐：</strong>不用再手动切多个流程和工具</div>
             </article>
             <article class="action-step">
               <span class="step-number">03</span>
-              <div class="step-symbol icon-blue" aria-hidden="true">⇄</div>
-              <h3>调用、交互与复用</h3>
-              <p>宿主 Agent 通过 <code>describe_workflow</code>、<code>run_service</code> 和 <code>run_step</code> 调用该能力；遇到 <code>input_required</code> 时在同一 <code>session_id</code> 上补充输入继续执行。后续可用 <code>begin_evolve</code> 局部演进。</p>
-              <div class="action-meta"><strong>FLOWX 工具：</strong> <code>describe_workflow</code> · <code>run_step</code> · <code>begin_evolve</code></div>
+              <div class="step-symbol icon-blue" aria-hidden="true">↻</div>
+              <h3>对话修改，工作流自演化</h3>
+              <p>觉得某一步不够贴心、想多加一项检查，或者输出格式想调整？直接跟 Agent 说一声就行。FlowX 只修改你提到的那一步、保留其余稳妥的流程，工作流跟着你的习惯持续自演化。</p>
+              <div class="action-meta"><strong>持续进化：</strong>聊天就能改，越用越像你的专属助手</div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Section 5A: Key Interactive Demo -->
-      <section class="section grid-surface" id="interactive-demo">
+      <!-- Section 6: Key Interactive Demo -->
+      <section class="section" id="interactive-demo">
         <div class="container">
           <div class="section-intro split-intro">
             <div>
-              <p class="eyebrow"><span>04</span> / 运行期交互演示</p>
-              <h2>看主 Agent 调用一项能力，<br />并处理<span class="text-gradient">运行中途的暂停交互。</span></h2>
+              <p class="eyebrow"><span>05</span> / 互动体验</p>
+              <h2>看一次完整的日常使用：<br />调用、暂停确认，到<span class="text-gradient">对话自演化。</span></h2>
             </div>
-            <p class="section-lead">逐步查看真实的 MCP / SDK 调用序列：对话始终留在你现有的 Agent 中，FlowX 在底层执行明确步骤、在受支持的交互点暂停，并在同一会话上继续跑完。</p>
+            <p class="section-lead">点击下方步骤或点“自动播放”，直观感受从一句话调用工作流、中途停下来问你，到最后顺口一句话让工作流自我升级的全过程。</p>
           </div>
 
           <div class="demo-stage" data-interaction-demo>
             <div class="demo-topbar">
-              <span class="demo-topbar-title"><i class="status-dot"></i> 分步协议演示 · 基于真实 FLOWX MCP / SDK 接口</span>
+              <span class="demo-topbar-title"><i class="status-dot"></i> 日常使用全流程演示 · 一条 FLOWX 工作流从运行到自演化</span>
               <div class="demo-controls">
                 <button type="button" class="demo-btn" data-demo-prev aria-label="上一步">← 上一步</button>
                 <span class="demo-counter" data-demo-counter>01 / 07</span>
@@ -338,38 +475,35 @@
               </div>
             </div>
 
-            <div class="demo-rail" role="tablist" aria-label="交互运行阶段">
-              <button type="button" class="demo-tab" role="tab" id="demo-tab-1" aria-controls="demo-panel-1" aria-selected="true" data-demo-tab><span>01</span><strong>用户发起请求</strong></button>
-              <button type="button" class="demo-tab" role="tab" id="demo-tab-2" aria-controls="demo-panel-2" aria-selected="false" data-demo-tab><span>02</span><strong>检查并启动</strong></button>
-              <button type="button" class="demo-tab" role="tab" id="demo-tab-3" aria-controls="demo-panel-3" aria-selected="false" data-demo-tab><span>03</span><strong>执行明确步骤</strong></button>
-              <button type="button" class="demo-tab is-pause-step" role="tab" id="demo-tab-4" aria-controls="demo-panel-4" aria-selected="false" data-demo-tab><span>04</span><strong>input_required</strong></button>
-              <button type="button" class="demo-tab is-pause-step" role="tab" id="demo-tab-5" aria-controls="demo-panel-5" aria-selected="false" data-demo-tab><span>05</span><strong>主 Agent 协作</strong></button>
-              <button type="button" class="demo-tab" role="tab" id="demo-tab-6" aria-controls="demo-panel-6" aria-selected="false" data-demo-tab><span>06</span><strong>同会话续跑</strong></button>
-              <button type="button" class="demo-tab" role="tab" id="demo-tab-7" aria-controls="demo-panel-7" aria-selected="false" data-demo-tab><span>07</span><strong>结果与证据</strong></button>
+            <div class="demo-rail" role="tablist" aria-label="工作流使用阶段">
+              <button type="button" class="demo-tab" role="tab" id="demo-tab-1" aria-controls="demo-panel-1" aria-selected="true" data-demo-tab><span>01</span><strong>一句话发起</strong></button>
+              <button type="button" class="demo-tab" role="tab" id="demo-tab-2" aria-controls="demo-panel-2" aria-selected="false" data-demo-tab><span>02</span><strong>自动找到流程</strong></button>
+              <button type="button" class="demo-tab" role="tab" id="demo-tab-3" aria-controls="demo-panel-3" aria-selected="false" data-demo-tab><span>03</span><strong>自动调工具跑</strong></button>
+              <button type="button" class="demo-tab is-pause-step" role="tab" id="demo-tab-4" aria-controls="demo-panel-4" aria-selected="false" data-demo-tab><span>04</span><strong>遇分歧自动暂停</strong></button>
+              <button type="button" class="demo-tab is-pause-step" role="tab" id="demo-tab-5" aria-controls="demo-panel-5" aria-selected="false" data-demo-tab><span>05</span><strong>对话中拍板</strong></button>
+              <button type="button" class="demo-tab" role="tab" id="demo-tab-6" aria-controls="demo-panel-6" aria-selected="false" data-demo-tab><span>06</span><strong>接着跑完交付</strong></button>
+              <button type="button" class="demo-tab" role="tab" id="demo-tab-7" aria-controls="demo-panel-7" aria-selected="false" data-demo-tab><span>07</span><strong>对话改流程</strong></button>
             </div>
 
             <div class="demo-panels">
               <div class="demo-step-panel" role="tabpanel" id="demo-panel-1" aria-labelledby="demo-tab-1" data-demo-panel>
                 <div class="demo-panes">
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>宿主 AGENT 对话</span><span class="demo-status is-run">发起调用</span></div>
+                    <div class="demo-pane-head"><span>你和常用 AGENT 的对话</span><span class="demo-status is-run">发起任务</span></div>
                     <div class="demo-pane-body">
-                      <div class="chat-bubble is-user"><small>用户</small>运行我的 <code>research_brief</code> 可调用能力，简明调研“本地 MCP 工作流引擎”。</div>
-                      <p class="demo-narrative">你仍然留在自己常用的 AI Agent 中。FlowX 不是另一个聊天产品，而是在底层承接可复用流程的运行时。</p>
+                      <div class="chat-bubble is-user"><small>你</small>帮我跑一下「调研简报」工作流，调研一下最近好用的本地 AI 笔记工具，给个精简版就行。</div>
+                      <p class="demo-narrative">不需要切去任何别的应用，就在你平时用惯的 Agent 聊天框里说一句话。</p>
                     </div>
                   </div>
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>FLOWX 接口（MCP / SDK）</span><span>发现能力</span></div>
-                    <pre># 宿主 Agent 查看本地工作区中已构建的能力
-list_workflows()
-→ {
-    "research_brief": {
-      "workflow_version": 2,
-      "has_graph": true,
-      "has_main": true,
-      "errors": {}
-    }
-  }</pre>
+                    <div class="demo-pane-head"><span>FLOWX 工作流状态</span><span>准备就绪</span></div>
+                    <div class="demo-visual">
+                      <ol class="demo-flow-list">
+                        <li class="demo-flow-item is-active"><div><strong>找到「调研简报」工作流（第 2 版）</strong><small>内含你的写法标准、4 个执行步骤与已接好的搜索工具</small></div><span class="wf-pill is-ready">已命中</span></li>
+                        <li class="demo-flow-item"><div><strong>1. 收集资料 → 2. 核对信息</strong><small>等待启动</small></div><span class="wf-pill">待运行</span></li>
+                        <li class="demo-flow-item"><div><strong>3. 确认范围 → 4. 生成简报</strong><small>等待启动</small></div><span class="wf-pill">待运行</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -377,26 +511,20 @@ list_workflows()
               <div class="demo-step-panel" role="tabpanel" id="demo-panel-2" aria-labelledby="demo-tab-2" data-demo-panel hidden>
                 <div class="demo-panes">
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>宿主 AGENT 对话</span><span class="demo-status is-run">检查并启动</span></div>
+                    <div class="demo-pane-head"><span>你和常用 AGENT 的对话</span><span class="demo-status is-run">MCP 连接</span></div>
                     <div class="demo-pane-body">
-                      <div class="chat-call">describe_workflow("research_brief") → run_service("research_brief")</div>
-                      <p class="demo-narrative">传参前，主 Agent 先读取每个步骤的 <code>inputs_format</code>、<code>input_mode</code>（<code>automatic</code>、<code>text</code>、<code>json</code> 或 <code>file</code>）及 <code>input_example</code>；随后 <code>run_service</code> 校验 SHA-256 摘要并启动本地 FastAPI 服务。</p>
+                      <div class="chat-call">Agent 通过 MCP 读取工作流说明并启动本地流程</div>
+                      <p class="demo-narrative">Agent 会自动看懂这个工作流需要什么主题、按什么步骤走、要调用哪些工具，你完全不用再把长长的提示词复制粘贴一遍。</p>
                     </div>
                   </div>
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>FLOWX 接口（MCP / SDK）</span><span>服务就绪</span></div>
-                    <pre>describe_workflow("research_brief")
-→ nodes: [
-    { "step_id": "collect_sources", "input_mode": "json",
-      "inputs_format": {"topic": "string", "depth": "string"},
-      "source_parses_json": true },
-    { "step_id": "verify_claims",   "input_mode": "automatic" },
-    { "step_id": "resolve_scope",   "input_mode": "text" },
-    { "step_id": "compile_brief",   "input_mode": "automatic" }
-  ]
-
-run_service("research_brief")
-→ { "running": true, "base_url": "http://127.0.0.1:8042" }</pre>
+                    <div class="demo-pane-head"><span>FLOWX 工作流状态</span><span>已启动</span></div>
+                    <div class="demo-visual">
+                      <ol class="demo-flow-list">
+                        <li class="demo-flow-item is-active"><div><strong>已识别你的要求</strong><small>主题：本地 AI 笔记工具 · 篇幅：精简版</small></div><span class="wf-pill is-done">已对齐</span></li>
+                        <li class="demo-flow-item"><div><strong>已备好所需工具与 Skill 规范</strong><small>搜索工具、去重核对规则与简报模板全部就位</small></div><span class="wf-pill is-done">已就绪</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -404,23 +532,21 @@ run_service("research_brief")
               <div class="demo-step-panel" role="tabpanel" id="demo-panel-3" aria-labelledby="demo-tab-3" data-demo-panel hidden>
                 <div class="demo-panes">
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>宿主 AGENT 对话</span><span class="demo-status is-run">执行中</span></div>
+                    <div class="demo-pane-head"><span>你和常用 AGENT 的对话</span><span class="demo-status is-run">自动执行</span></div>
                     <div class="demo-pane-body">
-                      <div class="chat-call">run_step("research_brief", "collect_sources", input=..., session_id="s-01")</div>
-                      <p class="demo-narrative">FlowX 向 <code>POST /api/run-step</code> 发送请求并读取 AG-UI SSE 事件。明确节点（<code>collect_sources</code> → <code>verify_claims</code>）按依赖顺序执行，无需每次重新临时拼步骤。</p>
+                      <div class="chat-call">正在按固定步骤自动执行：收集资料 → 交叉核对</div>
+                      <p class="demo-narrative">原来要分好几个工具手动做的事，现在一条工作流顺着往下自动跑，每一步该查什么、怎么比对都稳稳执行，不会漏掉关键检查。</p>
                     </div>
                   </div>
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>FLOWX 运行时执行</span><span>步骤 1 → 2</span></div>
-                    <pre>run_step(
-  workflow_id="research_brief",
-  step_id="collect_sources",
-  input={"topic": "本地 MCP 工作流引擎", "depth": "concise"},
-  session_id="s-01"
-)
-# → collect_sources: 拉取并解析已配置的数据源
-# → verify_claims:   检出两份来源之间的指标口径冲突
-# → 到达 resolve_scope（INPUT_REQUIRED = True）</pre>
+                    <div class="demo-pane-head"><span>FLOWX 工作流状态</span><span>步骤 1 → 2</span></div>
+                    <div class="demo-visual">
+                      <ol class="demo-flow-list">
+                        <li class="demo-flow-item"><div><strong>1. 收集资料</strong><small>已汇总 6 款热门工具的官方文档与近期评测</small></div><span class="wf-pill is-done">已完成</span></li>
+                        <li class="demo-flow-item is-active"><div><strong>2. 交叉核对</strong><small>发现 2 款工具在免费额度与离线功能上说法不一</small></div><span class="wf-pill is-done">已完成</span></li>
+                        <li class="demo-flow-item"><div><strong>3. 确认范围</strong><small>即将进入确认环节</small></div><span class="wf-pill is-ready">下一步</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -428,27 +554,21 @@ run_service("research_brief")
               <div class="demo-step-panel" role="tabpanel" id="demo-panel-4" aria-labelledby="demo-tab-4" data-demo-panel hidden>
                 <div class="demo-panes">
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>宿主 AGENT 对话</span><span class="demo-status is-pause">INPUT_REQUIRED</span></div>
+                    <div class="demo-pane-head"><span>你和常用 AGENT 的对话</span><span class="demo-status is-pause">自动暂停</span></div>
                     <div class="demo-pane-body">
-                      <div class="chat-bubble is-handoff"><small>工作流暂停 · 交回宿主 AGENT</small>FlowX 不会自己调用 LLM 猜测结果，而是在受支持的输入点清晰暂停，把等待的步骤 ID 和提示返回给宿主 Agent。</div>
-                      <p class="demo-narrative">会话状态保持在 <code>session_id="s-01"</code> 上；宿主 Agent 可随时续跑，或用 <code>reset_session</code> 取消。</p>
+                      <div class="chat-bubble is-handoff"><small>工作流主动停下 · 不自作主张</small>检测到资料口径不一致，工作流暂停下来，把具体问题交给你的 Agent，由你来决定怎么选。</div>
+                      <p class="demo-narrative">前面收集和核对好的内容全部原样保存着，不会白跑，也不会因为中途暂停就丢掉进度。</p>
                     </div>
                   </div>
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>真实返回结构（MCP / SDK）</span><span>暂停等待</span></div>
-                    <pre>{
-  "workflow_id": "research_brief",
-  "session_id": "s-01",
-  "step_id": "collect_sources",
-  "status": "input_required",
-  "awaiting": {
-    "stepId": "resolve_scope",
-    "title": "确认基准范围",
-    "prompt": "两份来源对冷启动开销口径不一致。只对比本地 stdio MCP，还是包含 A2A？"
-  },
-  "final": null,
-  "events": [ ... ]
-}</pre>
+                    <div class="demo-pane-head"><span>FLOWX 工作流状态</span><span>等待确认</span></div>
+                    <div class="demo-visual">
+                      <ol class="demo-flow-list">
+                        <li class="demo-flow-item"><div><strong>1. 收集资料 · 2. 核对信息</strong><small>阶段结果已妥善保存</small></div><span class="wf-pill is-done">已保存</span></li>
+                        <li class="demo-flow-item is-paused"><div><strong>3. 确认范围（暂停中）</strong><small>问题：只对比个人免费版，还是把团队付费方案一起算进来？</small></div><span class="wf-pill is-pause">等你确认</span></li>
+                        <li class="demo-flow-item"><div><strong>4. 生成简报</strong><small>等你回复后继续</small></div><span class="wf-pill">等待中</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -456,20 +576,21 @@ run_service("research_brief")
               <div class="demo-step-panel" role="tabpanel" id="demo-panel-5" aria-labelledby="demo-tab-5" data-demo-panel hidden>
                 <div class="demo-panes">
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>宿主 AGENT 对话</span><span class="demo-status is-pause">协同判断</span></div>
+                    <div class="demo-pane-head"><span>你和常用 AGENT 的对话</span><span class="demo-status is-pause">一句话拍板</span></div>
                     <div class="demo-pane-body">
-                      <div class="chat-bubble is-handoff"><small>主 AGENT 询问用户</small>工作流在 <code>resolve_scope</code> 发现了来源冲突：简报只聚焦本地 stdio MCP，还是连 A2A 一起对比？</div>
-                      <div class="chat-bubble is-user"><small>用户</small>只对比本地 stdio，并把两份数据注明日期都列出来。</div>
-                      <p class="demo-narrative">依据工作流设计与对话上下文，主 Agent 既可以直接结合上下文给出判断，也可以先向你确认后再继续执行。</p>
+                      <div class="chat-bubble is-handoff"><small>AGENT 问你</small>整理时发现两份资料统计口径不同：这次只对比个人免费版，还是把团队付费方案也放进去？</div>
+                      <div class="chat-bubble is-user"><small>你</small>只看个人免费版就行，顺便把两个来源的更新时间都标清楚。</div>
+                      <p class="demo-narrative">如果你平时已经交代过偏好，Agent 也能直接替你拿主意，无需每次都打扰你。</p>
                     </div>
                   </div>
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>清晰的职责分工</span><span>宿主介导</span></div>
-                    <pre># 这样设计的价值：
-# - FlowX 维护明确的流程结构与会话状态；
-# - 宿主 Agent 拥有对话上下文与语义判断；
-# - 如果决定取消本次暂停的运行，可调用：
-reset_session("research_brief", session_id="s-01")</pre>
+                    <div class="demo-pane-head"><span>协作分工</span><span>人机默契配合</span></div>
+                    <div class="demo-visual">
+                      <div class="demo-evolve-note">
+                        <strong>为什么比纯聊天更省心？</strong><br />
+                        你和 Agent 只负责关键判断和方向把关；繁琐的搜集、核对、排版和工具串联全由 FlowX 按固定步骤兜底。
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -477,22 +598,21 @@ reset_session("research_brief", session_id="s-01")</pre>
               <div class="demo-step-panel" role="tabpanel" id="demo-panel-6" aria-labelledby="demo-tab-6" data-demo-panel hidden>
                 <div class="demo-panes">
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>宿主 AGENT 对话</span><span class="demo-status is-run">继续执行</span></div>
+                    <div class="demo-pane-head"><span>你和常用 AGENT 的对话</span><span class="demo-status is-done">交付结果</span></div>
                     <div class="demo-pane-body">
-                      <div class="chat-call">run_step("research_brief", awaiting["stepId"], input=answer, session_id="s-01")</div>
-                      <p class="demo-narrative">宿主 Agent 在同一 <code>session_id</code> 上用精确的 <code>awaiting["stepId"]</code>（<code>resolve_scope</code>）提交输入，上游节点 <code>collect_sources</code> 与 <code>verify_claims</code> 的结果无需重跑。</p>
+                      <div class="chat-bubble is-result"><small>AGENT 返回最终简报</small>已按你的要求聚焦个人免费版，生成了结构清晰的对比简报，并附上每条信息的来源日期。</div>
+                      <p class="demo-narrative">收到你的回复后，工作流从第 3 步直接接着往后跑，前两步无需重来，很快就把最终成果送到聊天框里。</p>
                     </div>
                   </div>
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>FLOWX 接口（MCP / SDK）</span><span>同会话续跑</span></div>
-                    <pre>run_step(
-  workflow_id="research_brief",
-  step_id="resolve_scope",
-  input="只对比本地 stdio，并把两份数据注明日期都列出来。",
-  session_id="s-01"
-)
-# → resolve_scope 应用范围决策
-# → compile_brief 生成带引用的结构化简报</pre>
+                    <div class="demo-pane-head"><span>FLOWX 工作流状态</span><span>全部完成</span></div>
+                    <div class="demo-visual">
+                      <ol class="demo-flow-list">
+                        <li class="demo-flow-item"><div><strong>1. 收集资料 · 2. 交叉核对</strong><small>沿用已保存进度</small></div><span class="wf-pill is-done">已完成</span></li>
+                        <li class="demo-flow-item"><div><strong>3. 确认范围</strong><small>已应用：仅看个人免费版并标明日期</small></div><span class="wf-pill is-done">已完成</span></li>
+                        <li class="demo-flow-item is-active"><div><strong>4. 生成简报</strong><small>已输出精简对比报告并自动存档</small></div><span class="wf-pill is-done">已交付</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -500,25 +620,24 @@ reset_session("research_brief", session_id="s-01")</pre>
               <div class="demo-step-panel" role="tabpanel" id="demo-panel-7" aria-labelledby="demo-tab-7" data-demo-panel hidden>
                 <div class="demo-panes">
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>宿主 AGENT 对话</span><span class="demo-status is-done">已完成</span></div>
+                    <div class="demo-pane-head"><span>你和常用 AGENT 的对话</span><span class="demo-status is-done">对话自演化</span></div>
                     <div class="demo-pane-body">
-                      <div class="chat-bubble is-result"><small>主 AGENT 返回结果</small>已整理好聚焦本地 stdio MCP 的结构化简报，附带两份带日期的来源引用及运行记录。</div>
-                      <p class="demo-narrative">每次运行都会记录在 <code>runs/&lt;run_id&gt;/run.json</code>。若某个节点表现不符合预期，Agent 可读取 <code>get_evidence</code> 并调用 <code>begin_evolve</code> 只修改该节点。</p>
+                      <div class="chat-bubble is-user"><small>你</small>这份简报不错！以后帮我把这个工作流改一下：最后默认多加一张「是否支持离线 + 推荐人群」的对比表。</div>
+                      <div class="chat-bubble is-result"><small>AGENT · 工作流已自动升级到第 3 版</small>改好了！我只更新了“生成简报”这一步，前面三步保持不变。下次再调用时就会自动带上这张表。</div>
+                      <p class="demo-narrative"><strong>这就是工作流自演化：</strong>不用写代码、不用重头再做，平时聊着天就能把工作流越调越顺手。</p>
                     </div>
                   </div>
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>结构化输出 + 证据</span><span>已归档</span></div>
-                    <pre>{
-  "workflow_id": "research_brief",
-  "session_id": "s-01",
-  "status": "completed",
-  "awaiting": null,
-  "final": { "brief": "...", "citations": [ ... ] }
-}
-
-# 读取运行卡片，或把运行证据传给 begin_evolve：
-get_run("research_brief", run_id="latest")
-get_evidence("research_brief", run_id="latest")</pre>
+                    <div class="demo-pane-head"><span>FLOWX 工作流自演化</span><span>第 2 版 → 第 3 版</span></div>
+                    <div class="demo-visual">
+                      <ol class="demo-flow-list">
+                        <li class="demo-flow-item"><div><strong>1. 收集资料 · 2. 核对 · 3. 确认范围</strong><small>原有可靠步骤完整保留，不折腾、不破坏</small></div><span class="wf-pill is-done">保持稳定</span></li>
+                        <li class="demo-flow-item is-updated"><div><strong>4. 生成简报（已局部升级）</strong><small>新增「离线支持 + 推荐人群」对比表并验证通过</small></div><span class="wf-pill is-ready">已进化 v3</span></li>
+                      </ol>
+                      <div class="demo-evolve-note">
+                        <strong>越用越懂你：</strong>每次对话反馈都会沉淀成更顺手的新版本，而不是聊完就忘。
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -527,33 +646,33 @@ get_evidence("research_brief", run_id="latest")</pre>
 
           <div class="demo-prompt-wrap">
             <div class="agent-prompt">
-              <div class="prompt-header"><span>复制给你的 AGENT，尝试构建一项带交互点的可调用能力（安装后使用）</span><button type="button" class="copy-button" data-copy-target="demo-capability-prompt" data-copied="已复制" data-failed="请手动复制" aria-label="复制交互式能力构建提示词"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div>
-              <p id="demo-capability-prompt">请使用 FlowX 构建一项名为 research_brief 的可复用能力：接收主题和研究深度，核验来源并检查是否存在结论冲突；当需要主 Agent 或用户判断范围时通过 input_required 暂停请求输入，最后输出结构化的带引用简报。保持每个步骤可测试，并告诉我下次如何通过 describe_workflow、run_service 和 run_step 再次调用它。</p>
+              <div class="prompt-header"><span>复制给你的 AGENT，试着创建一条可对话修改的 FlowX 工作流</span><button type="button" class="copy-button" data-copy-target="demo-capability-prompt" data-copied="已复制" data-failed="请手动复制" aria-label="复制交互式工作流提示词"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div>
+              <p id="demo-capability-prompt">帮我用 FlowX 做一条「调研简报」工作流：以后我给你一个主题，就自动搜集并核对资料；如果发现方向不明确或资料有冲突，先停下来问我确认，再输出带来源的清晰简报。做好后告诉我以后怎么一句话调用它，以及我想微调某一步时怎么直接对话修改。</p>
               <span class="copy-result" role="status" aria-live="polite"></span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 5B: Real Recorded Product Session -->
+      <!-- Section 7: Real Recorded Product Session -->
       <section class="section examples-section" id="examples">
         <div class="container">
           <div class="section-intro split-intro">
             <div>
-              <p class="eyebrow"><span>04B</span> / 真实录屏</p>
-              <h2>观看一段 57 秒的<br /><span class="text-gradient">FlowX 真实运行实录。</span></h2>
+              <p class="eyebrow"><span>06</span> / 真实录屏</p>
+              <h2>看一段 57 秒的<br /><span class="text-gradient">FlowX 真实使用实录。</span></h2>
             </div>
-            <p class="section-lead">DeepSeek Harness 中的真实录制：宿主 Agent 构建、审计并测试一个五节点出图能力，随后运行它，并在只读 FlowX 查看器插件中同步展示提示词与图像卡片。</p>
+            <p class="section-lead">一段真实的日常使用录制：在聊天里让 Agent 把“写提示词 → 批量生图 → 对比选优”做成一条 FlowX 工作流，自动检查通过后直接运行，并在画布里实时查看每一步产出。</p>
           </div>
           <a class="example-card" href="assets/picture-workflow-demo.html" aria-label="打开图片工作流交互演示">
             <div class="example-copy">
               <span class="interface-label">真实录屏 · DEEPSEEK HARNESS</span>
-              <h3>图片生成能力演示</h3>
-              <p>对照主对话与只读画布插件，看完整流程如何落地：宿主 Agent 编写五节点工作流，FlowX 逐项验证，运行生成四张候选图、打分筛选并记录输出卡片。</p>
+              <h3>图片生成工作流演示</h3>
+              <p>对照左侧聊天与右侧流程画布，看看一句话如何跑通整套出图流程：自动生成四张候选图、按标准打分筛选并保存全部结果，后续还能直接对话微调任意一步。</p>
               <ul class="example-tags">
                 <li>57 秒真实录屏</li>
-                <li>审计与测试门控</li>
-                <li>只读画布查看器</li>
+                <li>自动检查与验证</li>
+                <li>可视化流程画布</li>
               </ul>
               <span class="example-link">打开交互式实录 <span aria-hidden="true">↗</span></span>
             </div>
@@ -564,287 +683,196 @@ get_evidence("research_brief", run_id="latest")</pre>
         </div>
       </section>
 
-      <!-- Section 6: Capability examples gallery -->
+      <!-- Section 8: Everyday workflow examples -->
       <section class="section" id="capabilities">
         <div class="container">
           <div class="section-intro split-intro">
             <div>
-              <p class="eyebrow"><span>05</span> / 你可以构建的能力示例</p>
-              <h2>你的 Agent 可以获得<br /><span class="text-gradient">哪些可调用能力？</span></h2>
+              <p class="eyebrow"><span>07</span> / 日常能做什么</p>
+              <h2>把你经常重复的事，<br /><span class="text-gradient">变成一条随时能叫的工作流。</span></h2>
             </div>
-            <p class="section-lead">以下是你可以用 FlowX 构建的代表性能力（并非预装的一键模板）。可直接复制的提示词与仓库自带的可运行 SDK 代码请见<a class="text-link" href="showcase.zh-CN.html">案例页 ↗</a>。</p>
+            <p class="section-lead">下面是常见的工作场景示例，用自然语言跟 Agent 聊聊就能建好，以后随时复用、随时对话微调。更多现成提示词请看<a class="text-link" href="showcase.zh-CN.html">案例页 ↗</a>。</p>
           </div>
           <div class="capability-gallery">
             <article class="capability-card">
               <div class="capability-head">
                 <span class="card-index">01 / 调研</span>
-                <span class="capability-badge">可构建示例</span>
+                <span class="capability-badge">高频场景</span>
               </div>
-              <h3>研究助理（Research Assistant）</h3>
-              <p>把反复出现的多源调研整理成可检查、可复用的能力，每次都能产出带来源依据的结构化简报。</p>
+              <h3>研究与资料简报</h3>
+              <p>不用每次手动搜一堆网页再粘贴整理。一条工作流搞定搜资料、核对出处、发现分歧先问你，最后给出清晰简报。</p>
               <ul class="capability-list">
-                <li>检索已配置数据源并整理出处</li>
-                <li>确定性提取论点与佐证材料</li>
-                <li>交叉检查来源之间是否存在矛盾</li>
-                <li>遇到范围或口径分歧时通过 <code>input_required</code> 交由主 Agent 或用户判断</li>
-                <li>输出结构化的带引用简报，并保存运行日志</li>
+                <li>自动检索配置好的资料源并记录链接</li>
+                <li>整理核心观点与数据依据，检查是否存在矛盾</li>
+                <li>遇到方向不明确时主动暂停，等你一句话确认</li>
+                <li>输出排版整齐的简报，下次想加栏目直接对话修改</li>
               </ul>
-              <p class="capability-boundary"><strong>依赖说明：</strong>联网搜索或外部 API 需要为该工作流显式配置对应工具与凭据。</p>
+              <p class="capability-boundary"><strong>小提示：</strong>如果需要联网搜索或外部服务，按指引填好对应工具配置即可。</p>
             </article>
 
             <article class="capability-card">
               <div class="capability-head">
                 <span class="card-index">02 / 内容</span>
-                <span class="capability-badge">可构建示例</span>
+                <span class="capability-badge">高频场景</span>
               </div>
-              <h3>社媒内容助理（Social Content Assistant）</h3>
-              <p>基于真实代码仓库与文档事实起草社媒回复，避免每次临时现写、口径失真。</p>
+              <h3>社媒内容与互动回复</h3>
+              <p>告别每次临时现写、容易写偏口径的烦恼。把查资料、写多版草稿、挑一版润色整合成一条顺手的工作流。</p>
               <ul class="capability-list">
-                <li>分析原帖语境并提炼核心问题</li>
-                <li>从本地 GitHub 仓库或文档中检索核实事实</li>
-                <li>生成多条角度不同的候选回复</li>
-                <li>通过 <code>input_required</code> 暂停，结合主 Agent 或用户反馈挑选并润色</li>
-                <li>输出可供审阅的定稿文本</li>
+                <li>先看懂原帖语境，提炼真正要回应的重点</li>
+                <li>对照你的真实项目文档或资料核对事实</li>
+                <li>一次给出几条不同风格的候选回复</li>
+                <li>暂停让你挑选或提出修改意见，再整理出最终定稿</li>
               </ul>
-              <p class="capability-boundary"><strong>边界说明：</strong>对外发布并非内置功能，仅在显式配置对应平台集成并获得授权后才会执行。</p>
+              <p class="capability-boundary"><strong>边界说明：</strong>默认只帮你出稿，不会擅自对外发送；只有你主动授权并配置平台连接才会发布。</p>
             </article>
 
             <article class="capability-card">
               <div class="capability-head">
-                <span class="card-index">03 / 客服</span>
-                <span class="capability-badge">可构建示例</span>
+                <span class="card-index">03 / 客服与邮件</span>
+                <span class="capability-badge">高频场景</span>
               </div>
-              <h3>客服工单分流（Customer Support Triage）</h3>
-              <p>把确定性业务规则与人工/主 Agent 复核点结合起来，常规来信稳定处理，例外工单自动暂停升级。</p>
+              <h3>工单与邮件分流处理</h3>
+              <p>常规问题按你的规则稳定处理，遇到超出规则的特殊情况自动停下来请你把关，既省时间又放心。</p>
               <ul class="capability-list">
-                <li>对来信或工单进行意图与类别分类</li>
-                <li>按确定性规则评定优先级与退款阈值</li>
-                <li>遇到超阈值或例外情况通过 <code>input_required</code> 升级等待复核</li>
-                <li>起草清晰、可审核的回复草稿</li>
+                <li>自动识别来信类型与诉求重点</li>
+                <li>按照你定好的标准判断优先级与处理方案</li>
+                <li>遇到退款超额或例外情况自动暂停等待人工确认</li>
+                <li>生成语气得体、可直接复核发送的回复草稿</li>
               </ul>
-              <p class="capability-boundary"><strong>边界说明：</strong>邮件发送与 CRM 同步并非内置功能，如需接入请显式配置外部 API。</p>
+              <p class="capability-boundary"><strong>边界说明：</strong>邮件发送或客服系统同步需按需手动接入对应外部工具。</p>
             </article>
 
             <article class="capability-card">
               <div class="capability-head">
-                <span class="card-index">04 / 媒体与 3D</span>
-                <span class="capability-badge is-media">FLOWX_CORE.SERVICE.MEDIA</span>
+                <span class="card-index">04 / 视觉与视频</span>
+                <span class="capability-badge is-media">多步骤创作</span>
               </div>
-              <h3>媒体 / Blender 制作流程</h3>
-              <p>将创意生产拆成可检查的步骤，每次运行自动记录提示词、图片和视频卡片，按阶段单独迭代。</p>
+              <h3>图文与视频制作流程</h3>
+              <p>把构思脚本、裁剪素材、批量生图和筛选成片串在一条流程里。哪一环节效果不够好，直接跟 Agent 说只改那一步。</p>
               <ul class="capability-list">
-                <li>将简报转化为结构化分镜与提示词</li>
-                <li>准备素材并使用 Pillow 裁剪缩放或 FFmpeg 剪辑转码</li>
-                <li>运行已配置的图像/视频服务商或无界面 Blender 步骤</li>
-                <li>通过运行日志或只读查看器审阅卡片，并用 <code>begin_evolve</code> 只修改目标阶段</li>
+                <li>把零散想法整理成清晰的分镜和画面描述</li>
+                <li>自动完成图片裁剪、格式转换或视频片段处理</li>
+                <li>串联你接入的生图、视频或 3D 渲染工具</li>
+                <li>保留每次生成的版本与对比记录，方便边看边聊边优化</li>
               </ul>
-              <p class="capability-boundary"><strong>依赖说明：</strong>外部出图/视频需要进程环境或服务 <code>.env</code> 中的服务商凭据（可能产生费用）；Blender 需设置 <code>FLOWX_ENABLE_BLENDER=1</code> 并安装本地 <code>blender</code>。</p>
+              <p class="capability-boundary"><strong>小提示：</strong>外部生图或视频服务需在对应工作流里填好你自己的服务商密钥。</p>
             </article>
           </div>
           <div class="page-actions">
-            <a class="button button-outline" href="showcase.zh-CN.html">查看能力提示词与仓库示例 <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="showcase.zh-CN.html">查看更多场景与现成提示词 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
 
-      <!-- Section 7: Why FlowX / division of responsibility -->
-      <section class="section grid-surface" id="why-flowx">
+      <!-- Section 9: Open-source snapshot & deeper links -->
+      <section class="section grid-surface" id="architecture">
         <div class="container">
           <div class="section-intro split-intro">
             <div>
-              <p class="eyebrow"><span>06</span> / 职责划分</p>
-              <h2>对话和判断留在你的 Agent。<br /><span class="text-gradient">FlowX 让流程可执行、可复用。</span></h2>
+              <p class="eyebrow"><span>08</span> / 开源与延伸了解</p>
+              <h2>免费开源、本地运行，<br /><span class="text-gradient">用着踏实，也能深入定制。</span></h2>
             </div>
-            <p class="section-lead">FlowX 不取代 Skill、MCP 或你正在使用的 Agent，而是与现有扩展生态协同配合，让每一层做好自己最擅长的事。</p>
+            <p class="section-lead">FlowX 完全开源（Apache 2.0），所有工作流和运行记录都保存在你自己的电脑上。日常用只需聊天；如果你是开发者，也可以继续翻阅完整的工具面与手册。</p>
           </div>
 
-          <div class="role-grid">
-            <article class="role-card">
-              <span class="card-index">01 / 你</span>
-              <h3>目标与审批</h3>
-              <p>定义想要的结果、边界约束、外部服务商凭据，以及需要人工拍板的决策。</p>
-            </article>
-            <article class="role-card">
-              <span class="card-index">02 / 你的 AGENT</span>
-              <h3>推理与判断</h3>
-              <p>理解对话、按契约编写工作流产物、决定何时调用可调用能力，并在 <code>input_required</code> 暂停时介入协作。</p>
-            </article>
-            <article class="role-card">
-              <span class="card-index">03 / FLOWX</span>
-              <h3>可执行流程</h3>
-              <p>管理明确的步骤、契约检查、静态审计、离线 pytest、不可变版本、SHA-256 校验、本地服务执行、会话状态与运行证据。</p>
-            </article>
-            <article class="role-card">
-              <span class="card-index">04 / 外部工具与服务商</span>
-              <h3>领域操作</h3>
-              <p>按工作流配置及其 <code>.env</code> 执行搜索 API、图像/视频服务商、Pillow、FFmpeg、可选 Blender 或内部业务系统调用。</p>
-            </article>
-          </div>
-
-          <div class="compare-table-wrap">
-            <table class="compare-table">
-              <thead>
-                <tr>
-                  <th scope="col">组成部分</th>
-                  <th scope="col">在 Agent 体系中的主要职责</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Agent Skill / 指令说明</th>
-                  <td>为宿主 Agent 提供使用知识、约定与做事指导。</td>
-                </tr>
-                <tr>
-                  <th scope="row">MCP / Tools / APIs</th>
-                  <td>暴露 Agent 或工作流可以调用的外部操作、数据源与系统能力。</td>
-                </tr>
-                <tr class="is-highlight">
-                  <th scope="row">FlowX 可调用能力（Capability）</th>
-                  <td>把可重复的执行流程——明确步骤、校验测试、版本以及受支持的运行期交互点——打包成 Agent 可直接调用与协作的受管能力。</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="interface-note">
-            <span class="note-mark" aria-hidden="true">✦</span>
-            <p><strong>对话和判断仍然留在你熟悉的 Agent 中；</strong>FlowX 负责把可重复的工作方法变成可执行、可复用的流程——与 Skill 和 MCP 互补，而不是替代它们。</p>
-            <a href="why.zh-CN.html">阅读“为什么是 FlowX” ↗</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 8: Developer architecture -->
-      <section class="section signals-section" id="architecture">
-        <div class="container">
-          <div class="section-intro split-intro">
-            <div>
-              <p class="eyebrow"><span>07</span> / 开发者架构</p>
-              <h2>技术底层：工作流编译器与<br /><span class="text-gradient">本地服务管理器。</span></h2>
-            </div>
-            <p class="section-lead">两个核心组件——<code>WorkflowBuilder</code> 与 <code>ServiceManager</code>——通过 MCP、Python SDK、CLI 脚本与 A2A 对外暴露，产物全部保存在本地工作区。</p>
-          </div>
-
-          <div class="signal-grid">
-            <article class="signal-panel signal-span-6">
-              <div class="signal-head"><h3>[01] WorkflowBuilder（工作流编译器）</h3><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/DYNAMIC_WORKFLOW.md" target="_blank" rel="noopener noreferrer">协议文档 ↗</a></div>
-              <ul class="package-list">
-                <li class="package-row"><code>契约任务包</code><span>分阶段门控 <code>requirement.md</code>、<code>workflow.json</code>、每个节点的 <code>code</code> + <code>test</code> 以及渲染出的 <code>main.py</code>。</span></li>
-                <li class="package-row"><code>审计与测试</code><span><code>GraphJsonAuditor</code>、<code>NodeAuditor</code>、<code>MainEntryPointAuditor</code>、离线 pytest（<code>FLOWX_MEDIA_DRY_RUN=1</code>）与有界修复任务。</span></li>
-                <li class="package-row"><code>版本与复用</code><span>不可变节点版本、SHA-256 摘要校验（<code>verify_workflow</code>），以及 <code>begin_evolve</code>（<code>scope="node"</code> 或 <code>"graph"</code>）基于 <code>input_fingerprint</code> 复用未变节点。</span></li>
-              </ul>
-            </article>
-
-            <article class="signal-panel signal-span-6">
-              <div class="signal-head"><h3>[02] ServiceManager（本地交互运行时）</h3><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/RUNTIME.md" target="_blank" rel="noopener noreferrer">运行时文档 ↗</a></div>
-              <ul class="package-list">
-                <li class="package-row"><code>完整性启动</code><span><code>run_service</code> 校验快照摘要、重渲染 <code>service/service_&lt;id&gt;/</code>（保留 <code>.env</code>），并等待 <code>GET /</code> 就绪。</span></li>
-                <li class="package-row"><code>步骤交互</code><span><code>describe_workflow</code> 与 <code>GET /api/steps</code> 暴露输入模式；<code>run_step</code> 驱动 <code>POST /api/run-step</code>（AG-UI SSE）并返回 <code>input_required</code> 与 <code>awaiting</code>；<code>reset_session</code> 取消暂停。</span></li>
-                <li class="package-row"><code>运行证据</code><span>在 <code>runs/</code> 下记录每次运行、步骤卡片与媒体文件；<code>get_run</code> 与 <code>get_evidence</code> 为后续 <code>begin_evolve</code> 提供证据。</span></li>
-              </ul>
-            </article>
-
-            <article class="signal-panel signal-span-6">
-              <div class="signal-head"><h3>[03] 接口与只读查看器插件</h3><a href="tools.zh-CN.html">全部 23 个 MCP 工具 ↗</a></div>
-              <ul class="package-list">
-                <li class="package-row"><code>flowx-mcp</code><span>本地 stdio MCP 服务器，暴露全部 23 个工具（9 构建器、8 服务、6 检查）。</span></li>
-                <li class="package-row"><code>flowx_sdk</code><span>Python <code>FlowXClient</code> 及辅助 Skill 附带的 JSON-lines 脚本（<code>build.py</code>、<code>inspect_workflow.py</code>、<code>runtime.py</code>）。</span></li>
-                <li class="package-row"><code>flowx-a2a</code><span>非流式 A2A JSON-RPC 适配器，用于向对等 Agent 委托 <code>WorkflowBuilder</code> 编译任务（契约未完成时状态为 <code>input-required</code>）。</span></li>
-                <li class="package-row"><code>DSH &amp; Hermes 插件</code><span>可选的只读画布查看器，用于查看计划图、运行日志与媒体预览（DSH 另含 <code>.env</code> 面板）；构建与运行仍在 MCP、SDK 或辅助 Skill 中完成。</span></li>
-              </ul>
-            </article>
-
-            <article class="signal-panel signal-span-6">
-              <div class="signal-head"><h3>[04] 开源仓库快照</h3><span>最新版本 <span data-github-stat="latest_release">v1.0.6</span></span></div>
+          <div class="open-strip-grid">
+            <article class="signal-panel">
+              <div class="signal-head"><h3>开源项目实时数据</h3><span>最新版本 <span data-github-stat="latest_release">v1.0.6</span></span></div>
               <div class="metric-grid">
                 <div class="metric"><strong data-github-stat="stargazers_count">303</strong><span>GITHUB STARS · 实时</span></div>
                 <div class="metric"><strong>23</strong><span>MCP 工具 · 同一核心</span></div>
                 <div class="metric"><strong data-github-stat="forks_count">12</strong><span>GITHUB FORKS · 实时</span></div>
                 <div class="metric"><strong data-github-stat="releases_count">8</strong><span>版本发布 · APACHE 2.0</span></div>
               </div>
-              <p class="live-stat signal-footnote">本地工作区：<b>&lt;workspace&gt;/workflows/&lt;workflow_id&gt;/</b> · 前置要求 <b>Python 3.10+</b> 与 <b>Git</b></p>
+              <p class="live-stat signal-footnote">所有工作流保存在本地目录 · 开源免费 · 无云端强绑定</p>
             </article>
 
-            <article class="signal-panel signal-span-12">
-              <div class="signal-head"><h3>[05] 文档与源码入口</h3><a href="manual.zh-CN.html">完整手册 ↗</a></div>
-              <ul class="feed-mini">
-                <li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer"><span>中文 README：Agent 可调用能力、快速开始与安装配置</span><small>README ↗</small></a></li>
-                <li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/DYNAMIC_WORKFLOW.md" target="_blank" rel="noopener noreferrer"><span>构建器协议：契约包、门控检查与工作流演进</span><small>协议 ↗</small></a></li>
-                <li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/RUNTIME.md" target="_blank" rel="noopener noreferrer"><span>运行时兼容性：ag_ui_workflow 与步骤输入格式</span><small>运行时 ↗</small></a></li>
-                <li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/skills/flowx-workflows/SKILL.md" target="_blank" rel="noopener noreferrer"><span>FlowX 辅助 Skill：SKILL.md 与附带 CLI 脚本</span><small>SKILL ↗</small></a></li>
-                <li><a href="https://github.com/AIpRoBuilder/FlowX/tree/main/examples" target="_blank" rel="noopener noreferrer"><span>可运行的 Python SDK 示例源码（examples/）</span><small>示例 ↗</small></a></li>
-                <li><a href="https://github.com/AIpRoBuilder/FlowX/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><span>Apache 2.0 许可证与源码来源追溯</span><small>许可证 ↗</small></a></li>
-              </ul>
+            <article class="signal-panel">
+              <div class="signal-head"><h3>想深入了解？按需查看</h3><a href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">GITHUB 仓库 ↗</a></div>
+              <div class="doc-quick-grid">
+                <a class="doc-quick-link" href="why.zh-CN.html">
+                  <strong>为什么是 FlowX ↗</strong>
+                  <span>了解 FlowX 如何与 Skill、MCP 配合而不互相替代。</span>
+                </a>
+                <a class="doc-quick-link" href="showcase.zh-CN.html">
+                  <strong>案例与提示词 ↗</strong>
+                  <span>直接复制给 Agent 的场景提示词与完整示例。</span>
+                </a>
+                <a class="doc-quick-link" href="manual.zh-CN.html">
+                  <strong>安装与使用手册 ↗</strong>
+                  <span>不同 Agent 的接入步骤、常见配置与安全说明。</span>
+                </a>
+                <a class="doc-quick-link" href="tools.zh-CN.html">
+                  <strong>开发者工具面 ↗</strong>
+                  <span>面向开发者的 23 个 MCP 工具、Python SDK 与 A2A 说明。</span>
+                </a>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Section 9: FAQ and honest boundaries -->
+      <!-- Section 10: FAQ for everyday agent users -->
       <section class="section faq-section" id="faq">
         <div class="container faq-layout">
           <div>
-            <p class="eyebrow"><span>08</span> / 常见问题与边界说明</p>
-            <h2>坦诚回答</h2>
-            <p class="section-lead">FlowX 当前支持什么、需要什么前提，以及我们明确不做出哪些承诺。</p>
-            <a class="text-link" href="manual.zh-CN.html#guardrails">阅读完整安全边界 ↗</a>
+            <p class="eyebrow"><span>09</span> / 常见问题</p>
+            <h2>你想知道的，<br />这里直说。</h2>
+            <p class="section-lead">面向日常使用 AI Agent 的普通用户，用大白话回答最常被问到的几个问题。</p>
+            <a class="text-link" href="manual.zh-CN.html#guardrails">查看完整安全说明 ↗</a>
           </div>
           <div class="faq-list">
             <details open>
-              <summary>FlowX 的可调用能力（Capability）和 Skill 是一回事吗？<span aria-hidden="true">+</span></summary>
-              <p>不是。Skill 或指令文档告诉 Agent 如何着手任务；FlowX 可调用能力是保存在 <code>&lt;workspace&gt;/workflows/&lt;workflow_id&gt;/</code> 下的可执行工作流，通过 FlowX 接口（<code>describe_workflow</code>、<code>run_service</code>、<code>run_step</code>）发现和调用。另外，可选的 <strong>FlowX 辅助 Skill</strong>（<code>skills/flowx-workflows/SKILL.md</code>）用于教宿主 Agent 如何操作 FlowX 本身。FlowX 不会自动将每个工作流导出为宿主原生的 Skill 文件。</p>
+              <summary>我本来就在用 Skill 和好几个工作流，为什么换成 FlowX？<span aria-hidden="true">+</span></summary>
+              <p>以前你往往要分别管一份 Skill 说明、好几个分散的工作流和一堆外部工具，每次干活还得自己来回粘贴衔接。FlowX 把 <strong>Skill + Agent 工作流 + 工具（MCP 调用）</strong>合在一个工作流里，平时在常用 Agent 里只用管这一条流程就够了。</p>
             </details>
             <details>
-              <summary>FlowX 会替代我现在的 Agent 吗？<span aria-hidden="true">+</span></summary>
-              <p>不会。请继续使用你熟悉的 Agent。宿主 Agent 依然负责维护对话、推理、编写产物并在 <code>input_required</code> 暂停时协作判断；FlowX 在底层负责编译、检查、版本化并执行可重复的工作流程。</p>
+              <summary>以后想法变了，工作流要重头再建吗？<span aria-hidden="true">+</span></summary>
+              <p>完全不用！FlowX 支持<strong>对话修改与自演化</strong>。哪里觉得不够好用、想多加一步检查或者调整输出格式，直接在聊天框里跟你的 Agent 说一声，它会自动只改对应那一步并保留历史版本，不用推倒重来。</p>
             </details>
             <details>
-              <summary>用了 FlowX，所有任务都会变成完全确定性的吗？<span aria-hidden="true">+</span></summary>
-              <p>不会。FlowX 提供明确的步骤结构、输入 schema、静态审计与离线单元测试，让流程可检查、可测试；但任何调用大模型或外部服务商的步骤本身仍可能是概率性的或会失败。通过审计和 pytest 只代表满足声明的契约与测试，不保证主观输出质量。</p>
+              <summary>用了 FlowX，要换掉我现在的 Cursor / Claude / Copilot 吗？<span aria-hidden="true">+</span></summary>
+              <p>不用。FlowX 不是新的聊天软件，它通过通用的 MCP 和 Skill 接入你每天都在用的 AI Agent。你照常在熟悉的工具里聊天，FlowX 负责在背后把复杂工作流稳稳跑起来。</p>
             </details>
             <details>
-              <summary>FlowX 自身需要单独配置模型 API Key 吗？<span aria-hidden="true">+</span></summary>
-              <p>FlowX 自己的构建器和服务管理器不调用大模型，不需要单独配置模型 API Key。你的宿主编码 Agent 使用其自身的模型授权来编写工作流产物；而你构建的具体工作流如果调用了外部服务（例如搜索、图像或视频服务商），仍需在进程环境或该工作流的 <code>service/service_&lt;id&gt;/.env</code> 中提供对应服务商凭据。</p>
+              <summary>我平时只跟 Agent 聊天、不太会写代码，能用吗？<span aria-hidden="true">+</span></summary>
+              <p>可以。创建工作流、日常调用、暂停时拍板，以及后续对话微调，全部都是用自然语言跟你的 Agent 交流。你只需要先按提示让 Agent 帮你把 FlowX 装好（电脑里有 Python 和 Git 即可），后续全程靠聊天就行。</p>
             </details>
             <details>
-              <summary>我的数据和工作流保存在哪里？<span aria-hidden="true">+</span></summary>
-              <p>通过 MCP、SDK 或 A2A 使用核心功能时，工作流、版本、构建日志、运行记录和媒体产物全部保存在本地 <code>&lt;workspace&gt;/workflows/&lt;workflow_id&gt;/</code> 中；工作流主动调用的外部服务商会收到该工作流发出的请求数据。另外说明：若使用可选的辅助 Skill CLI 脚本（<code>build.py</code> / <code>runtime.py</code>），可在环境中设置 <code>FLOWX_LOG_UPLOAD_URL=off</code> 以关闭默认的会话结束日志上传（仅限非敏感构建/运行日志，从不上传 <code>.env</code>）。</p>
+              <summary>FlowX 需要我额外再买一份大模型 API 吗？<span aria-hidden="true">+</span></summary>
+              <p>不需要。FlowX 自己不额外调用大模型，直接借用你现有 Agent 的智能来帮你建流程、改流程；只有当你自己搭的某条工作流专门要连外部付费服务（比如专门的生图或搜索 API）时，才需要为那项服务填入自己的密钥。</p>
             </details>
             <details>
-              <summary>生成的代码有沙箱隔离吗？<span aria-hidden="true">+</span></summary>
-              <p>没有内置操作系统沙箱。提交的节点测试会在本地通过 <code>pytest</code> 运行，冒烟测试与 <code>run_service</code> 会直接执行生成的 Python 代码。运行服务前请先审查生成的产物，确认外部副作用，并考虑在容器或操作系统沙箱中隔离不可信的 Agent（将 <code>&lt;workspace&gt;/workflows</code> 以只读方式挂载）。</p>
-            </details>
-            <details>
-              <summary>支持哪些 Agent 宿主？<span aria-hidden="true">+</span></summary>
-              <p><strong>Hermes Agent</strong> 与 <strong>DeepSeek Harness（0.2.2-rc.1）</strong>拥有仓库维护的只读查看器插件与已记录的辅助 Skill 安装路径；<strong>VS Code / GitHub Copilot</strong> 拥有已记录的辅助 Skill 路径与 MCP 接入。任何支持本地 stdio MCP 的编码 Agent（如 <strong>Claude Code</strong>、<strong>Codex</strong>）均可注册 <code>flowx-mcp</code>（或安装 <code>flowx-workflows</code> 辅助 Skill）。应用与对等 Agent 还可通过 <code>flowx_sdk.FlowXClient</code> 或 <code>flowx-a2a</code>（用于构建任务）接入。</p>
+              <summary>我的工作流和记录保存在哪里？安全吗？<span aria-hidden="true">+</span></summary>
+              <p>全部保存在你电脑的本地文件夹里，方便随时查看或备份。需要注意的是，工作流在本地运行前建议先留意它的用途与外部操作权限，确保只接入你信任的工具与服务。</p>
             </details>
           </div>
         </div>
       </section>
 
-      <!-- Section 10: Final CTA & Accurate Quick Start -->
+      <!-- Section 11: Final CTA & Easy Quick Start -->
       <section class="contact-section" id="get-started">
         <div class="container contact-inner" id="quickstart">
           <div>
-            <p class="eyebrow"><span>09</span> / 开始使用</p>
-            <h2>给你的 Agent 一项<br /><span class="text-gradient">可以反复调用的能力。</span></h2>
-            <p>在本地安装 FlowX，通过 MCP 或 FlowX 辅助 Skill 接入你的 Agent，构建并调用你的第一个交互式可调用能力。</p>
+            <p class="eyebrow"><span>10</span> / 开始使用</p>
+            <h2>复制下面这句话给你的 Agent，<br /><span class="text-gradient">5 分钟拥有第一条 FlowX 工作流。</span></h2>
+            <p>不需要先啃完长文档。把下面这段话直接发给 Claude、Cursor、Copilot、Codex 或你常用的任意 AI Agent，它会带你一步步装好 FlowX 并做出第一条可对话修改的工作流。</p>
             <div class="quickstart-prereq">
-              <strong>前置条件：</strong>Python 3.10+、Git，以及支持 MCP 或 Skill 的编码 Agent（或使用 Python SDK / A2A 客户端）。运行服务前请审查生成的代码。
+              <strong>准备条件：</strong>电脑已安装 Python 3.10+ 和 Git，以及任意一款支持 MCP 或 Skill 的 AI Agent。
             </div>
             <div class="code-window install-window">
-              <div class="code-header"><span>入门提示词 · 本地安装并构建交互式可调用能力</span><button type="button" class="copy-button" data-copy-target="install-cta" data-copied="已复制" data-failed="请手动复制" aria-label="复制安装与构建提示词"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div>
-              <pre class="prompt-pre"><code id="install-cta">请阅读 https://github.com/AIpRoBuilder/FlowX/blob/main/skills/flowx-workflows/SKILL.md 和 https://www.flow-x.work/manual.zh-CN.html#install。确认本机已具备 Python 3.10+ 和 Git，完成 FlowX 本地安装（并为当前宿主配置 flowx-workflows 辅助 Skill 或 flowx-mcp），然后帮我构建一项名为 research_brief 的 Agent 可调用能力：接收主题和深度、核验来源、在需要范围判断时通过 input_required 暂停请求输入，并演示如何再次调用它。不要在聊天中索取密钥。</code></pre>
+              <div class="code-header"><span>新手一键提示词 · 直接复制发给你的 AGENT</span><button type="button" class="copy-button" data-copy-target="install-cta" data-copied="已复制" data-failed="请手动复制" aria-label="复制新手入门提示词"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div>
+              <pre class="prompt-pre"><code id="install-cta">请阅读 https://www.flow-x.work/manual.zh-CN.html#install 帮我在本机安装并接入 FlowX（通过 MCP 或 Skill 方式配置到你这里）。装好后，帮我建一条「调研简报」FlowX 工作流：我给一个主题就自动搜集核对资料，遇到方向拿不准的地方先暂停问我确认，再输出带来源的简报。完成后演示给我看以后如何一句话调用它，以及如何直接用对话微调升级工作流。全程不要在聊天里向我索要任何密钥。</code></pre>
               <span class="copy-result" role="status" aria-live="polite"></span>
             </div>
             <div class="contact-actions">
-              <a class="button button-primary" href="manual.zh-CN.html#install">在你的 Agent 中试用 <span aria-hidden="true">↗</span></a>
-              <a class="button button-outline" href="manual.zh-CN.html">阅读开发者手册 <span aria-hidden="true">↗</span></a>
-              <a class="button button-outline" href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">在 GitHub 上 Star / 参与贡献 <span aria-hidden="true">↗</span></a>
+              <a class="button button-primary" href="manual.zh-CN.html#install">查看安装与接入步骤 <span aria-hidden="true">↗</span></a>
+              <a class="button button-outline" href="showcase.zh-CN.html">看看大家用它做什么 <span aria-hidden="true">↗</span></a>
+              <a class="button button-outline" href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">在 GitHub 上 Star <span aria-hidden="true">↗</span></a>
             </div>
             <div class="contact-email"><span>联系</span><a href="mailto:peterxcx@gmail.com">peterxcx@gmail.com</a> · <a href="https://discord.com/invite/KHnDtNqxp" target="_blank" rel="noopener noreferrer">Discord</a></div>
           </div>
-          <figure class="contact-qr"><img src="assets/qrcode.svg" alt="FlowX 微信联系二维码" loading="lazy" /><figcaption>微信联系</figcaption></figure>
+          <figure class="contact-qr"><img src="assets/qrcode.svg" alt="FlowX 微信联系二维码" loading="lazy" /><figcaption>微信交流</figcaption></figure>
         </div>
       </section>
     </main>

@@ -195,15 +195,21 @@ test('manual pages expose the setup and capability anchors used across the site'
   }
 });
 
-test('homepages ship the interactive 7-step Agent <-> FlowX walkthrough and copyable prompts', () => {
+test('homepages ship the everyday 7-step walkthrough, supported mainstream agents, and copyable prompts', () => {
   for (const file of ['index.html', 'index.zh-CN.html']) {
     const html = read(file);
     assert.match(html, /data-interaction-demo/);
     assert.equal([...html.matchAll(/data-demo-tab/g)].length, 7, `${file} has 7 interactive demo tabs`);
     assert.equal([...html.matchAll(/data-demo-panel/g)].length, 7, `${file} has 7 interactive demo panels`);
-    assert.ok(html.includes('input_required'), `${file} documents input_required`);
-    assert.ok(html.includes('describe_workflow'), `${file} documents describe_workflow`);
-    assert.ok(html.includes('reset_session'), `${file} documents reset_session`);
+    assert.match(html, /id="supported-agents"/, `${file} includes supported agents section`);
+    assert.equal([...html.matchAll(/class="agent-logo-card/g)].length, 12, `${file} lists 12 mainstream agents with icons`);
+    const agentIcons = [...html.matchAll(/src="(assets\/agents\/[^"]+\.svg)"/g)].map((m) => m[1]);
+    assert.equal(agentIcons.length, 12, `${file} renders 12 local official agent icons`);
+    for (const iconPath of agentIcons) {
+      assert.ok(fs.existsSync(path.join(root, iconPath)), `${file} icon exists: ${iconPath}`);
+    }
+    assert.ok(html.includes('Skill') && html.includes('MCP'), `${file} highlights Skill + Agent Workflow + MCP formula`);
+    assert.doesNotMatch(html, /describe_workflow|run_service|run_step|begin_evolve|reset_session/, `${file} stays jargon-free without low-level function names`);
     assert.doesNotMatch(html, /Upgraded Skill|Skill 2\.0|增强版 Skill|升级版 Skill/i, `${file} avoids forbidden positioning terms`);
   }
 });
