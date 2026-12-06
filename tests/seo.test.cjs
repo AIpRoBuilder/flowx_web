@@ -128,11 +128,9 @@ test('sitemap lists canonical pages with reciprocal language links', () => {
   assert.equal(tags(entries.at(-1), 'xhtml:link').length, 0, 'example page is English-only');
 });
 
-test('homepages point to the interactive picture workflow example', () => {
-  for (const file of ['index.html', 'index.zh-CN.html']) {
+test('showcase pages feature the interactive picture workflow example', () => {
+  for (const file of ['showcase.html', 'showcase.zh-CN.html']) {
     const html = read(file);
-    assert.match(html, /<section class="section examples-section" id="examples">/);
-    assert.match(html, /<a href="showcase(\.zh-CN)?\.html">/);
     const links = tags(html, 'a').filter((item) => item.href === 'assets/picture-workflow-demo.html');
     assert.ok(links.some((item) => item.class === 'example-card'), `${file} has a featured example card`);
   }
@@ -151,12 +149,12 @@ test('example page has its own canonical and share metadata', () => {
   assert.equal(only(metas.filter((item) => item.property === 'og:url'), 'example og:url').content, demoUrl);
 });
 
-test('example preview GIF is published and used by both homepages', () => {
+test('example preview GIF is published and used by both showcase pages', () => {
   const gif = fs.readFileSync(path.join(root, 'assets/picture-workflow-demo.gif'));
   assert.equal(gif.subarray(0, 6).toString('ascii'), 'GIF89a');
   assert.equal(gif.readUInt16LE(6), 1024);
   assert.equal(gif.readUInt16LE(8), 720);
-  for (const file of ['index.html', 'index.zh-CN.html']) {
+  for (const file of ['showcase.html', 'showcase.zh-CN.html']) {
     assert.match(read(file), /src="assets\/picture-workflow-demo\.gif"/);
   }
 });
@@ -186,21 +184,27 @@ test('showcase pages list capability blueprints, recorded demo, and every exampl
   }
 });
 
-test('manual pages expose the setup and capability anchors used across the site', () => {
+test('manual pages expose the setup, FAQ, and capability anchors used across the site', () => {
   for (const file of ['manual.html', 'manual.zh-CN.html']) {
     const html = read(file);
-    for (const id of ['capability', 'requirements', 'install', 'configure', 'mcp', 'agent-skill', 'first-build', 'sdk', 'a2a', 'architecture', 'guardrails']) {
+    for (const id of ['capability', 'requirements', 'install', 'configure', 'mcp', 'agent-skill', 'first-build', 'sdk', 'a2a', 'architecture', 'guardrails', 'faq']) {
       assert.match(html, new RegExp(`id="${id}"`), `${file} has #${id}`);
     }
   }
 });
 
-test('homepages ship the everyday 7-step walkthrough, supported mainstream agents, and copyable prompts', () => {
+test('homepages ship the workflow diagram hero, aligned experience comparison, 4-step usage flow, supported agents, and copyable prompt', () => {
   for (const file of ['index.html', 'index.zh-CN.html']) {
     const html = read(file);
+    assert.match(html, /class="hero-wordmark">Flow<span class="brand-x">X<\/span></, `${file} includes two-tone FlowX in Hero slogan`);
+    assert.match(html, /class="hero-flow-card"/, `${file} includes Hero workflow-building flow diagram`);
+    assert.match(html, /class="pain-compare-stack"/, `${file} includes 1-to-1 aligned experience comparison`);
+    assert.equal([...html.matchAll(/class="pain-pillar"/g)].length, 3, `${file} has 3 experience comparison pillars`);
+    assert.equal([...html.matchAll(/class="pain-pair-row"/g)].length, 9, `${file} has 9 aligned comparison rows`);
+    assert.doesNotMatch(html, /class="portal-grid"/, `${file} omits redundant bottom portal cards`);
     assert.match(html, /data-interaction-demo/);
-    assert.equal([...html.matchAll(/data-demo-tab/g)].length, 7, `${file} has 7 interactive demo tabs`);
-    assert.equal([...html.matchAll(/data-demo-panel/g)].length, 7, `${file} has 7 interactive demo panels`);
+    assert.equal([...html.matchAll(/data-demo-tab/g)].length, 4, `${file} has 4 interactive demo tabs`);
+    assert.equal([...html.matchAll(/data-demo-panel/g)].length, 4, `${file} has 4 interactive demo panels`);
     assert.match(html, /id="supported-agents"/, `${file} includes supported agents section`);
     assert.equal([...html.matchAll(/class="agent-logo-card/g)].length, 12, `${file} lists 12 mainstream agents with icons`);
     const agentIcons = [...html.matchAll(/src="(assets\/agents\/[^"]+\.svg)"/g)].map((m) => m[1]);
@@ -208,7 +212,8 @@ test('homepages ship the everyday 7-step walkthrough, supported mainstream agent
     for (const iconPath of agentIcons) {
       assert.ok(fs.existsSync(path.join(root, iconPath)), `${file} icon exists: ${iconPath}`);
     }
-    assert.ok(html.includes('Skill') && html.includes('MCP'), `${file} highlights Skill + Agent Workflow + MCP formula`);
+    assert.doesNotMatch(html, /id="how-it-works"|id="examples"/, `${file} drops removed homepage sections`);
+    assert.ok(html.includes('Skill') && html.includes('MCP'), `${file} highlights Skill and MCP`);
     assert.doesNotMatch(html, /describe_workflow|run_service|run_step|begin_evolve|reset_session/, `${file} stays jargon-free without low-level function names`);
     assert.doesNotMatch(html, /Upgraded Skill|Skill 2\.0|增强版 Skill|升级版 Skill/i, `${file} avoids forbidden positioning terms`);
   }

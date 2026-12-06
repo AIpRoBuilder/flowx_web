@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090b0f" />
+    <meta name="theme-color" content="#05070e" />
     <meta name="google-site-verification" content="z1j2lOwTCyCSmdxdT_rCZAdQoIIs76KouPiEtdd7D3k" />
     <meta name="baidu-site-verification" content="codeva-i7WjuOg6xc" />
     <meta name="yandex-verification" content="f1fecc89b8e0a217" />
-    <title>FlowX | One Workflow for Your Everyday AI Agent</title>
-    <meta name="description" content="FlowX = Skill + Agent Workflow + Tools (via MCP). Replace scattered prompts, scripts, and multiple workflows with one FlowX workflow—call it in chat, step in when needed, and evolve it just by talking to your Agent." />
+    <title>FlowX | Generate a Callable Sub-Agent Workflow in One Line</title>
+    <meta name="description" content="FlowX — Stop orchestrating Skills and MCP manually. Describe the flow once to generate a callable sub-Agent with pause-to-confirm and chat self-evolution." />
     <link rel="canonical" href="https://www.flow-x.work/" />
     <link rel="alternate" hreflang="en" href="https://www.flow-x.work/" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.flow-x.work/index.zh-CN.html" />
@@ -69,7 +69,7 @@
             <a href="index.zh-CN.html" lang="zh-CN" hreflang="zh-CN">中</a><span aria-hidden="true">/</span><a href="index.html" lang="en" hreflang="en" aria-current="page">EN</a>
           </nav>
           <a class="header-github" href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          <a class="button button-small button-light" href="#get-started">Try in your Agent <span aria-hidden="true">↗</span></a>
+          <a class="button button-small button-light" href="#get-started">Copy to your agent · Start using <span aria-hidden="true">↗</span></a>
         </div>
 
         <details class="mobile-menu">
@@ -79,9 +79,8 @@
             <a href="tools.html">Tools</a>
             <a href="showcase.html">Showcase</a>
             <a href="manual.html">Manual</a>
-            <a href="#interactive-demo">Interactive demo</a>
-            <a href="#faq">FAQ</a>
-            <a href="#get-started">Try in your Agent</a>
+            <a href="#interactive-demo">Usage flow</a>
+            <a href="#get-started">Copy to your agent · Start using</a>
             <a href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <div class="mobile-languages" aria-label="Choose language"><a href="index.zh-CN.html" lang="zh-CN" hreflang="zh-CN">简体中文 ↗</a><a href="index.html" lang="en" hreflang="en" aria-current="page">English</a></div>
           </nav>
@@ -91,417 +90,329 @@
 
     <main id="main">
       <!-- Section 1: Hero -->
-      <section class="hero grid-surface" id="top">
+      <section class="hero" id="top">
         <div class="hero-inner hero-collab-layout container">
           <div class="hero-copy">
-            <p class="hero-kicker"><span class="status-dot"></span> OPEN SOURCE <span class="kicker-divider">·</span> FOR EVERYDAY AI AGENT USERS</p>
-            <h1>One FlowX workflow<br /><span>for the whole job.</span></h1>
-            <div class="formula-strip" aria-label="What FlowX combines">
-              <span class="formula-brand">FlowX</span>
-              <span class="formula-op">=</span>
-              <span class="formula-chip">Skill</span>
-              <span class="formula-op">+</span>
-              <span class="formula-chip">Agent Workflow</span>
-              <span class="formula-op">+</span>
-              <span class="formula-chip is-mcp">Tools / MCP Calls</span>
-            </div>
-            <p class="hero-description">Stop juggling separate prompts, scripts, and multiple workflows. Pack recurring multi-step work into one FlowX workflow—call it in your favorite Agent with one message, step in whenever a choice is needed, and evolve it anytime just by chatting.</p>
+            <p class="hero-kicker"><span class="status-dot"></span> Open Source Apache 2.0 <span class="kicker-divider">·</span> Skill + Workflow + MCP</p>
+            <h1><span class="hero-wordmark">Flow<span class="brand-x">X</span></span>Stop orchestrating Skills and MCP manually</h1>
+            <p class="hero-description">Describe the flow once and generate a callable sub-Agent directly</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#get-started">Try it in your Agent <span aria-hidden="true">↓</span></a>
-              <a class="button button-outline" href="#interactive-demo">Watch the 60-second demo <span aria-hidden="true">↗</span></a>
+              <a class="button button-primary" href="#get-started">Copy to your agent · Start using <span aria-hidden="true">→</span></a>
+              <a class="button button-outline" href="#interactive-demo">Usage flow <span aria-hidden="true">→</span></a>
             </div>
-            <div class="hero-agent-strip" aria-label="Works with mainstream AI Agents">
-              <span class="hero-agent-strip-label">Works with mainstream Agents</span>
-              <div class="hero-agent-mini-list">
-                <span class="hero-agent-mini">Claude Code</span>
-                <span class="hero-agent-mini">Cursor</span>
-                <span class="hero-agent-mini">VS Code / Copilot</span>
-                <span class="hero-agent-mini">Codex</span>
-                <span class="hero-agent-mini">Windsurf</span>
-                <span class="hero-agent-mini">Hermes</span>
-                <span class="hero-agent-mini">DeepSeek</span>
-              </div>
-              <a class="hero-agent-link" href="#supported-agents">See all supported Agents ↓</a>
-            </div>
+            <nav class="hero-subnav" aria-label="Page sections">
+              <a href="#problem">Comparison</a>
+              <a href="#supported-agents">Supported Agents</a>
+              <a href="#interactive-demo">Usage flow</a>
+              <a href="showcase.html">Showcase ↗</a>
+            </nav>
           </div>
 
-          <figure class="hero-board" aria-label="Illustration of calling one FlowX workflow in everyday chat, confirming a decision mid-run, and evolving the workflow by talking to your Agent">
-            <div class="hero-board-head">
-              <span><i class="status-dot"></i> YOUR EVERYDAY AGENT ↔ ONE FLOWX WORKFLOW</span>
-              <span class="hero-board-badge">MCP POWERED · SELF-EVOLVING IN CHAT</span>
+          <figure class="hero-flow-card" aria-label="Flow diagram showing how to build a workflow with FlowX in your Agent">
+            <div class="hero-flow-head">
+              <span><i class="status-dot"></i> Build a workflow with FlowX in your Agent</span>
+              <span class="hero-flow-badge">4-STEP LOOP</span>
             </div>
-            <div class="hero-board-grid">
-              <div class="hero-pane">
-                <div class="hero-pane-title"><span>EVERYDAY CHAT</span><em>YOUR FAVORITE AGENT</em></div>
-                <div class="chat-bubble is-user">
-                  <small>YOU</small>
-                  Run my "Research Brief" workflow to compare popular local AI note-taking tools.
+            <div class="hero-flow-diagram">
+              <div class="flow-node">
+                <span class="flow-node-num">01</span>
+                <div class="flow-node-body">
+                  <strong>Describe your flow in your everyday Agent</strong>
+                  <span>"Build a research brief flow: search, cross-check, pause when unclear"</span>
                 </div>
-                <div class="chat-call">Automatically invokes your FlowX workflow via MCP</div>
-                <div class="chat-bubble is-handoff">
-                  <small>AGENT · PAUSES TO CHECK WITH YOU</small>
-                  At step 3, two sources conflict: should I focus only on free personal plans, or include paid team tiers too?
-                </div>
-                <div class="chat-bubble is-user">
-                  <small>YOU</small>
-                  Free personal plans only, and note whether each works offline.
-                </div>
-                <div class="chat-bubble is-result">
-                  <small>AGENT · DELIVERED &amp; READY TO EVOLVE</small>
-                  Your comparison brief is ready. Say "always add an offline support column from now on" and I will update the workflow for next time.
-                </div>
+                <span class="flow-node-tag">Your Agent</span>
               </div>
+              <div class="flow-connector"><span>Triggers FlowX build</span></div>
 
-              <div class="hero-pane">
-                <div class="hero-pane-title"><span>FLOWX WORKFLOW</span><em>Research Brief · v2</em></div>
-                <ol class="wf-step-list">
-                  <li class="wf-step">
-                    <div><strong>1. Gather sources</strong><span>Calls search &amp; reading tools via MCP</span></div>
-                    <span class="wf-pill is-done">DONE</span>
-                  </li>
-                  <li class="wf-step">
-                    <div><strong>2. Cross-check facts</strong><span>Verifies claims and source links</span></div>
-                    <span class="wf-pill is-done">DONE</span>
-                  </li>
-                  <li class="wf-step is-handoff">
-                    <div><strong>3. Confirm scope</strong><span>Pauses instead of guessing</span></div>
-                    <span class="wf-pill is-pause">YOUR CALL</span>
-                  </li>
-                  <li class="wf-step">
-                    <div><strong>4. Compile brief</strong><span>Picks up seamlessly and finishes</span></div>
-                    <span class="wf-pill is-done">DELIVERED</span>
-                  </li>
-                </ol>
-                <div class="wf-bridge">
-                  <span>← Checks with you</span>
-                  <span>Continues right away →</span>
+              <div class="flow-node is-flowx">
+                <span class="flow-node-num">02</span>
+                <div class="flow-node-body">
+                  <strong>FlowX compiles steps, wires tools, and verifies</strong>
+                  <span>Arranges tools in your business order and outputs a callable sub-Agent</span>
                 </div>
-                <div class="wf-artifact-bar">
-                  Want to tweak a step? Just say it in chat—your workflow updates cleanly with version history.
+                <span class="flow-node-tag">FLOWX BUILD</span>
+              </div>
+              <div class="flow-connector"><span>Ready to reuse</span></div>
+
+              <div class="flow-node">
+                <span class="flow-node-num">03</span>
+                <div class="flow-node-body">
+                  <strong>Daily call with FlowX, pause to confirm</strong>
+                  <span>"Run research brief" → executes in order and pauses on key choices</span>
                 </div>
+                <span class="flow-node-tag">FLOWX CALL</span>
+              </div>
+              <div class="flow-connector"><span>Refine anytime</span></div>
+
+              <div class="flow-node is-evolve">
+                <span class="flow-node-num">04</span>
+                <div class="flow-node-body">
+                  <strong>Evolve in chat, patch with version history</strong>
+                  <span>"Always add a comparison table" → updates only that step cleanly</span>
+                </div>
+                <span class="flow-node-tag">FLOWX EVOLVE</span>
               </div>
             </div>
-            <figcaption class="hero-board-foot">
-              <span><strong>Just keep chatting like normal.</strong> FlowX handles the steps, tools, and ongoing evolution underneath.</span>
-              <span>OPEN SOURCE APACHE 2.0 · LOCAL</span>
+            <figcaption class="hero-flow-foot">
+              <span><strong>All inside your Agent chat</strong> · Local &amp; open source</span>
+              <a class="text-link" href="why.html">How it works ↗</a>
             </figcaption>
           </figure>
         </div>
-        <div class="hero-bottom container"><span>FLOWX = SKILL + AGENT WORKFLOW + TOOLS (MCP CALLS)</span><span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
       </section>
 
-      <!-- Section 2: The problem -->
-      <section class="section" id="problem">
+      <!-- Section 2: Experience Comparison -->
+      <section class="section grid-surface" id="problem">
         <div class="container">
-          <div class="section-intro split-intro">
-            <div>
-              <p class="eyebrow"><span>01</span> / THE PROBLEM</p>
-              <h2>You used to juggle multiple workflows.<br />Now <span class="text-gradient">one FlowX workflow handles it all.</span></h2>
-            </div>
-            <p class="section-lead">A quick prompt works fine for one-off questions. Once a recurring task involves several steps and tools, you end up managing multiple separate workflows—and manually stitching them together every single time.</p>
+          <div class="section-intro is-centered">
+            <p class="eyebrow"><span>01</span> / EXPERIENCE COMPARISON</p>
+            <h2>Traditional way vs FlowX way</h2>
           </div>
 
-          <div class="pain-compare">
-            <div class="pain-col">
-              <div class="pain-col-head">
-                <h3>Before: Managing multiple scattered workflows</h3>
-                <span class="pain-col-badge">FRAGMENTED · EASY TO BREAK</span>
-              </div>
-              <ol class="pain-list">
-                <li class="pain-item">
-                  <span class="pain-item-num">01</span>
-                  <div>
-                    <strong>A separate Skill or long prompt document</strong>
-                    <p>Explains your standards, yet long chats still drift or forget important rules.</p>
-                  </div>
-                </li>
-                <li class="pain-item">
-                  <span class="pain-item-num">02</span>
-                  <div>
-                    <strong>Several disconnected workflows &amp; helper scripts</strong>
-                    <p>One flow to gather info, another to clean it up, and another tool to format or export.</p>
-                  </div>
-                </li>
-                <li class="pain-item">
-                  <span class="pain-item-num">03</span>
-                  <div>
-                    <strong>Scattered external tools and MCP connections</strong>
-                    <p>You keep reminding your Agent which tool to call and in what order for each task.</p>
-                  </div>
-                </li>
-                <li class="pain-item">
-                  <span class="pain-item-num">04</span>
-                  <div>
-                    <strong>You act as the manual glue in the middle</strong>
-                    <p>Copy-pasting results from step to step, watching for skipped checks, and fixing multiple places whenever requirements change.</p>
-                  </div>
-                </li>
-              </ol>
-              <p class="pain-summary"><strong>The real exhaustion is maintaining too many moving parts:</strong> separate prompts, scripts, tools, and workflows are tiring to run—and even harder to update.</p>
-            </div>
-
-            <div class="pain-col is-after">
-              <div class="pain-col-head">
-                <h3>Now: One FlowX workflow handles the whole job</h3>
-                <span class="pain-col-badge">ALL IN ONE · SELF-EVOLVING</span>
-              </div>
-              <div class="unified-formula-box">
-                <span class="unified-formula-label">THREE ESSENTIALS UNITED IN ONE WORKFLOW</span>
-                <div class="unified-formula-eq">
-                  <span class="is-accent">FlowX</span>
-                  <em>=</em>
-                  <span>Skill</span>
-                  <em>+</em>
-                  <span>Agent Workflow</span>
-                  <em>+</em>
-                  <span>Tools / MCP Calls</span>
+          <div class="pain-compare-stack">
+            <article class="pain-pillar">
+              <div class="pain-pillar-head">
+                <div class="pain-pillar-title">
+                  <span class="pain-card-num">01</span>
+                  <h3>Less workflow stitching</h3>
+                </div>
+                <div class="pain-pair-cols">
+                  <span class="pain-group-tag is-before">Traditional way</span>
+                  <span class="pain-legend-sep" aria-hidden="true">→</span>
+                  <span class="pain-group-tag is-after">FlowX way</span>
                 </div>
               </div>
-              <ul class="unified-benefits">
-                <li><div><strong>One place for your method and steps:</strong> No more juggling separate prompts and mini-workflows—everything lives in one clear flow.</div></li>
-                <li><div><strong>Built-in tools &amp; MCP orchestration:</strong> Search, documents, spreadsheets, and image tools work together automatically in sequence.</div></li>
-                <li><div><strong>Pauses to ask you when it matters:</strong> Instead of guessing on big decisions, it checks with you in chat and resumes seamlessly.</div></li>
-                <li><div><strong>Edit and evolve in plain conversation:</strong> Need a tweak? Just tell your Agent what to change—no rebuilding from scratch.</div></li>
-              </ul>
-              <p class="pain-summary"><strong>No more managing a maze of flows:</strong> no matter how multi-step the job is, your Agent only needs <strong>one FlowX workflow</strong>.</p>
-            </div>
+              <div class="pain-pair-table">
+                <div class="pain-pair-row">
+                  <div class="pain-pair-cell is-before">Copy-pasting results by hand between steps</div>
+                  <span class="pain-pair-arrow" aria-hidden="true">→</span>
+                  <div class="pain-pair-cell is-after">One sub-Agent runs every step in sequence</div>
+                </div>
+                <div class="pain-pair-row">
+                  <div class="pain-pair-cell is-before">Long chats skip steps or guess blindly</div>
+                  <span class="pain-pair-arrow" aria-hidden="true">→</span>
+                  <div class="pain-pair-cell is-after">Saved flows run reliably without skipping or guessing</div>
+                </div>
+                <div class="pain-pair-row">
+                  <div class="pain-pair-cell is-before">Mid-run changes force restarting from scratch</div>
+                  <span class="pain-pair-arrow" aria-hidden="true">→</span>
+                  <div class="pain-pair-cell is-after">Keeps prior progress and adjusts right from the pause</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="pain-pillar">
+              <div class="pain-pillar-head">
+                <div class="pain-pillar-title">
+                  <span class="pain-card-num">02</span>
+                  <h3>Less tool configuration</h3>
+                </div>
+                <div class="pain-pair-cols">
+                  <span class="pain-group-tag is-before">Traditional way</span>
+                  <span class="pain-legend-sep" aria-hidden="true">→</span>
+                  <span class="pain-group-tag is-after">FlowX way</span>
+                </div>
+              </div>
+              <div class="pain-pair-table">
+                <div class="pain-pair-row">
+                  <div class="pain-pair-cell is-before">Maintaining separate Skills or long prompt docs</div>
+                  <span class="pain-pair-arrow" aria-hidden="true">→</span>
+                  <div class="pain-pair-cell is-after">Describe it once to generate a reusable sub-Agent</div>
+                </div>
+                <div class="pain-pair-row">
+                  <div class="pain-pair-cell is-before">Re-explaining tool order on every single run</div>
+                  <span class="pain-pair-arrow" aria-hidden="true">→</span>
+                  <div class="pain-pair-cell is-after">Calls tools in your confirmed business sequence</div>
+                </div>
+                <div class="pain-pair-row">
+                  <div class="pain-pair-cell is-before">Switching across scattered scripts and tool windows</div>
+                  <span class="pain-pair-arrow" aria-hidden="true">→</span>
+                  <div class="pain-pair-cell is-after">Call in one line in your Agent; FlowX connects tools for you</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="pain-pillar">
+              <div class="pain-pillar-head">
+                <div class="pain-pillar-title">
+                  <span class="pain-card-num">03</span>
+                  <h3>Less time and token spend</h3>
+                </div>
+                <div class="pain-pair-cols">
+                  <span class="pain-group-tag is-before">Traditional way</span>
+                  <span class="pain-legend-sep" aria-hidden="true">→</span>
+                  <span class="pain-group-tag is-after">FlowX way</span>
+                </div>
+              </div>
+              <div class="pain-pair-table">
+                <div class="pain-pair-row">
+                  <div class="pain-pair-cell is-before">One tweak forces reworking prompts and scripts</div>
+                  <span class="pain-pair-arrow" aria-hidden="true">→</span>
+                  <div class="pain-pair-cell is-after">Start from the exact step to change; FlowX splits and updates it</div>
+                </div>
+                <div class="pain-pair-row">
+                  <div class="pain-pair-cell is-before">Trial-and-error reruns waste time and tokens</div>
+                  <span class="pain-pair-arrow" aria-hidden="true">→</span>
+                  <div class="pain-pair-cell is-after">Reliable reuse saves both time and token spend</div>
+                </div>
+                <div class="pain-pair-row">
+                  <div class="pain-pair-cell is-before">Proven workflows get buried in chat history</div>
+                  <span class="pain-pair-arrow" aria-hidden="true">→</span>
+                  <div class="pain-pair-cell is-after">Clean version history improves with every tweak</div>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- Section 3: What FlowX combines -->
-      <section class="section grid-surface" id="capability">
-        <div class="container">
-          <div class="section-intro split-intro">
-            <div>
-              <p class="eyebrow"><span>02</span> / WHAT IS FLOWX</p>
-              <h2>Skill + Agent Workflow + Tools,<br /><span class="text-gradient">evolving as you chat.</span></h2>
-            </div>
-            <p class="section-lead">FlowX brings everything a repeatable job needs into one workflow you can trigger, guide, and improve right inside your daily AI chat.</p>
-          </div>
-          <div class="feature-grid">
-            <article class="feature-card">
-              <div class="feature-icon icon-orange" aria-hidden="true">✳</div>
-              <span class="card-index">01 / SKILL (YOUR PLAYBOOK)</span>
-              <h3>Remembers how you like things done</h3>
-              <p>Captures your tone, quality bar, and formatting habits once. Stop re-explaining your rules every time you start a new chat.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon icon-purple" aria-hidden="true">◇</div>
-              <span class="card-index">02 / AGENT WORKFLOW (CLEAR STEPS)</span>
-              <h3>Runs step by step, checks with you</h3>
-              <p>Turns multi-step work into a dependable sequence. Whenever judgment or approval is needed, it pauses cleanly and continues right after you reply.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon icon-green" aria-hidden="true">⌁</div>
-              <span class="card-index">03 / TOOLS &amp; MCP CALLS (REAL ACTION)</span>
-              <h3>Connects external tools effortlessly</h3>
-              <p>Uses standard MCP calls so your everyday Agent can run search, file processing, web tools, or media pipelines together inside one flow.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon icon-blue" aria-hidden="true">⇄</div>
-              <span class="card-index">04 / CHAT SELF-EVOLUTION</span>
-              <h3>Modify workflows just by talking</h3>
-              <p>Want to add a check, adjust a step, or change the output layout? Just tell your Agent in plain language—it updates only what changed and keeps your workflow getting smarter over time.</p>
-            </article>
-          </div>
-          <div class="interface-note">
-            <span class="note-mark" aria-hidden="true">✦</span>
-            <p><strong>Simple as chat on the surface, rock-solid underneath:</strong> FlowX checks every step locally and tracks versions automatically. Developers looking for the full 23 MCP tools and protocol specs can jump straight to the Tools page.</p>
-            <a href="tools.html">Explore all 23 MCP tools ↗</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 4: Supported Mainstream Agents -->
+      <!-- Section 3: Supported Mainstream Agents -->
       <section class="section" id="supported-agents">
         <div class="container">
-          <div class="section-intro split-intro">
-            <div>
-              <p class="eyebrow"><span>03</span> / SUPPORTED AGENTS</p>
-              <h2>Works with every mainstream<br /><span class="text-gradient">AI Agent you already use.</span></h2>
-            </div>
-            <p class="section-lead">FlowX connects through standard MCP and Skills. There is no new chat app to switch to—open the AI assistant you already love and run, guide, or evolve your workflows right there.</p>
+          <div class="section-intro is-centered">
+            <p class="eyebrow"><span>02</span> / SUPPORTED AGENTS</p>
+            <h2>Works with mainstream AI Agents</h2>
+            <p class="section-lead">Connects via standard MCP and Skills right inside the AI Agent you already use</p>
           </div>
 
           <div class="agent-logo-grid" aria-label="Supported mainstream AI Agents">
             <div class="agent-logo-card">
               <span class="agent-icon" aria-hidden="true">
-                <img src="assets/agents/claude-code.svg" alt="" width="24" height="24" loading="lazy" />
+                <img src="assets/agents/claude-code.svg" alt="" width="38" height="38" loading="lazy" />
               </span>
-              <div class="agent-logo-meta"><strong>Claude Code</strong><span>MCP · Skill ready</span></div>
+              <div class="agent-logo-meta"><strong>Claude Code</strong><span>MCP · Skill</span></div>
             </div>
 
             <div class="agent-logo-card">
               <span class="agent-icon" aria-hidden="true">
-                <img src="assets/agents/claude-desktop.svg" alt="" width="24" height="24" loading="lazy" />
+                <img src="assets/agents/claude-desktop.svg" alt="" width="38" height="38" loading="lazy" />
               </span>
-              <div class="agent-logo-meta"><strong>Claude Desktop</strong><span>MCP desktop app</span></div>
+              <div class="agent-logo-meta"><strong>Claude Desktop</strong><span>MCP desktop</span></div>
             </div>
 
             <div class="agent-logo-card">
               <span class="agent-icon" aria-hidden="true">
-                <img src="assets/agents/cursor.svg" alt="" width="24" height="24" loading="lazy" />
+                <img src="assets/agents/cursor.svg" alt="" width="38" height="38" loading="lazy" />
               </span>
-              <div class="agent-logo-meta"><strong>Cursor</strong><span>MCP · Skill ready</span></div>
+              <div class="agent-logo-meta"><strong>Cursor</strong><span>MCP · Skill</span></div>
             </div>
 
             <div class="agent-logo-card is-native">
               <span class="agent-icon" aria-hidden="true">
-                <img src="assets/agents/copilot.svg" alt="" width="24" height="24" loading="lazy" />
+                <img src="assets/agents/copilot.svg" alt="" width="38" height="38" loading="lazy" />
               </span>
-              <div class="agent-logo-meta"><strong>VS Code / Copilot</strong><span>MCP · Built-in Skill path</span></div>
+              <div class="agent-logo-meta"><strong>VS Code / Copilot</strong><span>MCP · Built-in Skill</span></div>
             </div>
 
             <div class="agent-logo-card">
               <span class="agent-icon" aria-hidden="true">
-                <img src="assets/agents/codex.svg" alt="" width="24" height="24" loading="lazy" />
+                <img src="assets/agents/codex.svg" alt="" width="38" height="38" loading="lazy" />
               </span>
-              <div class="agent-logo-meta"><strong>OpenAI Codex</strong><span>MCP · Skill ready</span></div>
+              <div class="agent-logo-meta"><strong>OpenAI Codex</strong><span>MCP · Skill</span></div>
             </div>
 
             <div class="agent-logo-card">
               <span class="agent-icon" aria-hidden="true">
-                <img src="assets/agents/windsurf.svg" alt="" width="24" height="24" loading="lazy" />
+                <img src="assets/agents/windsurf.svg" alt="" width="38" height="38" loading="lazy" />
               </span>
               <div class="agent-logo-meta"><strong>Windsurf</strong><span>MCP ready</span></div>
             </div>
 
             <div class="agent-logo-card">
               <span class="agent-icon" aria-hidden="true">
-                <img src="assets/agents/cline.svg" alt="" width="24" height="24" loading="lazy" />
+                <img src="assets/agents/cline.svg" alt="" width="38" height="38" loading="lazy" />
               </span>
               <div class="agent-logo-meta"><strong>Cline / Roo Code</strong><span>MCP ready</span></div>
             </div>
 
             <div class="agent-logo-card">
               <span class="agent-icon" aria-hidden="true">
-                <img src="assets/agents/gemini-cli.svg" alt="" width="24" height="24" loading="lazy" />
+                <img src="assets/agents/gemini-cli.svg" alt="" width="38" height="38" loading="lazy" />
               </span>
-              <div class="agent-logo-meta"><strong>Gemini CLI</strong><span>MCP · Skill ready</span></div>
+              <div class="agent-logo-meta"><strong>Gemini CLI</strong><span>MCP · Skill</span></div>
             </div>
 
             <div class="agent-logo-card">
               <span class="agent-icon" aria-hidden="true">
-                <img src="assets/agents/trae.svg" alt="" width="24" height="24" loading="lazy" />
+                <img src="assets/agents/trae.svg" alt="" width="38" height="38" loading="lazy" />
               </span>
               <div class="agent-logo-meta"><strong>Trae</strong><span>MCP ready</span></div>
             </div>
 
             <div class="agent-logo-card">
               <span class="agent-icon" aria-hidden="true">
-                <img src="assets/agents/kiro.svg" alt="" width="24" height="24" loading="lazy" />
+                <img src="assets/agents/kiro.svg" alt="" width="38" height="38" loading="lazy" />
               </span>
-              <div class="agent-logo-meta"><strong>Kiro</strong><span>MCP · Skill ready</span></div>
+              <div class="agent-logo-meta"><strong>Kiro</strong><span>MCP · Skill</span></div>
             </div>
 
             <div class="agent-logo-card is-native">
               <span class="agent-icon" aria-hidden="true">
-                <img src="assets/agents/hermes.svg" alt="" width="24" height="24" loading="lazy" />
+                <img src="assets/agents/hermes.svg" alt="" width="38" height="38" loading="lazy" />
               </span>
               <div class="agent-logo-meta"><strong>Hermes Agent</strong><span>Official plugin · Skill</span></div>
             </div>
 
             <div class="agent-logo-card is-native">
               <span class="agent-icon" aria-hidden="true">
-                <img src="assets/agents/deepseek.svg" alt="" width="24" height="24" loading="lazy" />
+                <img src="assets/agents/deepseek.svg" alt="" width="38" height="38" loading="lazy" />
               </span>
               <div class="agent-logo-meta"><strong>DeepSeek Harness</strong><span>Official plugin · Skill</span></div>
             </div>
           </div>
 
           <div class="agent-more-bar">
-            <p><strong>Using another favorite assistant?</strong> Any AI Agent that supports <strong>MCP</strong> or <strong>Skills</strong> (including OpenCode, Zed, Continue, Goose, and custom desktop/CLI agents) works seamlessly with FlowX.</p>
-            <a class="text-link" href="manual.html#install">See setup guide ↗</a>
+            <p>Works with any Agent supporting <strong>MCP</strong> or <strong>Skills</strong> (OpenCode, Zed, Continue, Goose, and more)</p>
+            <a class="text-link" href="manual.html#install">Setup guide ↗</a>
           </div>
         </div>
       </section>
 
-      <!-- Section 5: How it works -->
-      <section class="section grid-surface" id="how-it-works">
+      <!-- Section 4: Usage Flow -->
+      <section class="section grid-surface" id="interactive-demo">
         <div class="container">
-          <div class="section-intro split-intro">
-            <div>
-              <p class="eyebrow"><span>04</span> / HOW IT WORKS</p>
-              <h2>Create once, run anytime,<br /><span class="text-gradient">evolve it just by chatting.</span></h2>
-            </div>
-            <p class="section-lead">Everything happens inside your familiar Agent chat—no coding required and no separate dashboard to learn.</p>
-          </div>
-          <div class="action-grid">
-            <article class="action-step">
-              <span class="step-number">01</span>
-              <div class="step-symbol icon-orange" aria-hidden="true">✎</div>
-              <h3>Describe it in plain language</h3>
-              <p>Tell your Agent how you usually get the job done—what inputs it takes, which tools to use, and where it should ask for your judgment. It packages everything into one verified FlowX workflow.</p>
-              <div class="action-meta"><strong>ALL YOU DO:</strong> Explain the job like you would to a teammate</div>
-            </article>
-            <article class="action-step">
-              <span class="step-number">02</span>
-              <div class="step-symbol icon-purple" aria-hidden="true">⚡</div>
-              <h3>Call it with one message</h3>
-              <p>Next time, just ask your Agent to run that workflow. It triggers the steps and external tools automatically via MCP, pauses whenever your input is needed, and finishes cleanly.</p>
-              <div class="action-meta"><strong>NO MORE JUGGLING:</strong> One workflow instead of five scattered tools</div>
-            </article>
-            <article class="action-step">
-              <span class="step-number">03</span>
-              <div class="step-symbol icon-blue" aria-hidden="true">↻</div>
-              <h3>Edit &amp; evolve in conversation</h3>
-              <p>Want to tweak step 3, add a verification check, or change the output format? Just say it in chat. FlowX updates only that step while keeping the rest intact—so your workflow self-evolves with your habits.</p>
-              <div class="action-meta"><strong>SELF-EVOLVING:</strong> Gets better every time you give feedback</div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 6: Key Interactive Demo -->
-      <section class="section" id="interactive-demo">
-        <div class="container">
-          <div class="section-intro split-intro">
-            <div>
-              <p class="eyebrow"><span>05</span> / INTERACTIVE WALKTHROUGH</p>
-              <h2>Follow a real everyday flow:<br />run, confirm, and <span class="text-gradient">evolve in chat.</span></h2>
-            </div>
-            <p class="section-lead">Click through the 7 moments (or hit Auto-step) to see how one FlowX workflow handles a multi-step job—and upgrades itself from a single chat message at the end.</p>
+          <div class="section-intro is-centered">
+            <p class="eyebrow"><span>03</span> / USAGE FLOW</p>
+            <h2>One complete everyday usage flow</h2>
+            <p class="section-lead">Call · Pause to confirm · Evolve in chat</p>
           </div>
 
           <div class="demo-stage" data-interaction-demo>
             <div class="demo-topbar">
-              <span class="demo-topbar-title"><i class="status-dot"></i> EVERYDAY WALKTHROUGH · FROM ONE-LINE CALL TO SELF-EVOLUTION</span>
+              <span class="demo-topbar-title"><i class="status-dot"></i> Research Brief · Usage Flow</span>
               <div class="demo-controls">
                 <button type="button" class="demo-btn" data-demo-prev aria-label="Previous step">← Prev</button>
-                <span class="demo-counter" data-demo-counter>01 / 07</span>
+                <span class="demo-counter" data-demo-counter>01 / 04</span>
                 <button type="button" class="demo-btn" data-demo-next aria-label="Next step">Next →</button>
                 <button type="button" class="demo-btn" data-demo-play data-play-label="Auto-step" data-pause-label="Pause" aria-pressed="false">Auto-step</button>
               </div>
             </div>
 
             <div class="demo-rail" role="tablist" aria-label="Interactive workflow stages">
-              <button type="button" class="demo-tab" role="tab" id="demo-tab-1" aria-controls="demo-panel-1" aria-selected="true" data-demo-tab><span>01</span><strong>Ask in chat</strong></button>
-              <button type="button" class="demo-tab" role="tab" id="demo-tab-2" aria-controls="demo-panel-2" aria-selected="false" data-demo-tab><span>02</span><strong>Match workflow</strong></button>
-              <button type="button" class="demo-tab" role="tab" id="demo-tab-3" aria-controls="demo-panel-3" aria-selected="false" data-demo-tab><span>03</span><strong>Run tools</strong></button>
-              <button type="button" class="demo-tab is-pause-step" role="tab" id="demo-tab-4" aria-controls="demo-panel-4" aria-selected="false" data-demo-tab><span>04</span><strong>Pause on conflict</strong></button>
-              <button type="button" class="demo-tab is-pause-step" role="tab" id="demo-tab-5" aria-controls="demo-panel-5" aria-selected="false" data-demo-tab><span>05</span><strong>You decide</strong></button>
-              <button type="button" class="demo-tab" role="tab" id="demo-tab-6" aria-controls="demo-panel-6" aria-selected="false" data-demo-tab><span>06</span><strong>Finish &amp; deliver</strong></button>
-              <button type="button" class="demo-tab" role="tab" id="demo-tab-7" aria-controls="demo-panel-7" aria-selected="false" data-demo-tab><span>07</span><strong>Evolve in chat</strong></button>
+              <button type="button" class="demo-tab" role="tab" id="demo-tab-1" aria-controls="demo-panel-1" aria-selected="true" data-demo-tab><span>01</span><strong>Call in chat</strong></button>
+              <button type="button" class="demo-tab" role="tab" id="demo-tab-2" aria-controls="demo-panel-2" aria-selected="false" data-demo-tab><span>02</span><strong>Run steps</strong></button>
+              <button type="button" class="demo-tab is-pause-step" role="tab" id="demo-tab-3" aria-controls="demo-panel-3" aria-selected="false" data-demo-tab><span>03</span><strong>Pause to confirm</strong></button>
+              <button type="button" class="demo-tab" role="tab" id="demo-tab-4" aria-controls="demo-panel-4" aria-selected="false" data-demo-tab><span>04</span><strong>Evolve in chat</strong></button>
             </div>
 
             <div class="demo-panels">
               <div class="demo-step-panel" role="tabpanel" id="demo-panel-1" aria-labelledby="demo-tab-1" data-demo-panel>
                 <div class="demo-panes">
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>YOUR EVERYDAY AGENT CHAT</span><span class="demo-status is-run">REQUEST</span></div>
+                    <div class="demo-pane-head"><span>EVERYDAY CHAT</span><span class="demo-status is-run">CALL</span></div>
                     <div class="demo-pane-body">
-                      <div class="chat-bubble is-user"><small>YOU</small>Run my "Research Brief" workflow on local AI note-taking tools and keep it concise.</div>
-                      <p class="demo-narrative">You stay right inside the AI assistant you already use every day—no switching apps, no pasting giant prompt templates.</p>
+                      <div class="chat-bubble is-user"><small>YOU</small>Run my "Research Brief" sub-Agent to compare local AI note-taking tools</div>
+                      <div class="chat-call">Matches and launches the FlowX sub-Agent via MCP</div>
                     </div>
                   </div>
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>FLOWX WORKFLOW STATUS</span><span>READY</span></div>
+                    <div class="demo-pane-head"><span>FLOW DETAILS</span><span>STEP 1</span></div>
                     <div class="demo-visual">
                       <ol class="demo-flow-list">
-                        <li class="demo-flow-item is-active"><div><strong>Found "Research Brief" workflow (v2)</strong><small>Includes your writing playbook, 4 clear steps, and connected search tools</small></div><span class="wf-pill is-ready">MATCHED</span></li>
-                        <li class="demo-flow-item"><div><strong>1. Gather sources → 2. Cross-check</strong><small>Waiting to start</small></div><span class="wf-pill">QUEUED</span></li>
-                        <li class="demo-flow-item"><div><strong>3. Confirm scope → 4. Compile brief</strong><small>Waiting to start</small></div><span class="wf-pill">QUEUED</span></li>
+                        <li class="demo-flow-item is-active"><div><strong>1. Match sub-Agent</strong><small>Loads your confirmed steps, rules, and external tools</small></div><span class="wf-pill is-ready">STARTED</span></li>
+                        <li class="demo-flow-item"><div><strong>2. Gather &amp; cross-check</strong><small>Calls tools in your confirmed business sequence</small></div><span class="wf-pill">QUEUED</span></li>
+                        <li class="demo-flow-item"><div><strong>3. Pause on conflict</strong><small>Hands ambiguous decisions back to you</small></div><span class="wf-pill">QUEUED</span></li>
+                        <li class="demo-flow-item"><div><strong>4. Deliver brief</strong><small>Outputs a clean sourced brief locally</small></div><span class="wf-pill">QUEUED</span></li>
                       </ol>
                     </div>
                   </div>
@@ -511,18 +422,20 @@
               <div class="demo-step-panel" role="tabpanel" id="demo-panel-2" aria-labelledby="demo-tab-2" data-demo-panel hidden>
                 <div class="demo-panes">
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>YOUR EVERYDAY AGENT CHAT</span><span class="demo-status is-run">MCP CONNECT</span></div>
+                    <div class="demo-pane-head"><span>EVERYDAY CHAT</span><span class="demo-status is-run">RUNNING</span></div>
                     <div class="demo-pane-body">
-                      <div class="chat-call">Your Agent connects via MCP and starts the saved workflow</div>
-                      <p class="demo-narrative">Your Agent automatically knows what topic you gave it, what steps to follow, and which external tools are wired in—zero manual setup per run.</p>
+                      <div class="chat-call">Running automatically: Gather sources → Cross-check facts</div>
+                      <p class="demo-narrative">Steps and tools run in your confirmed business sequence with zero copy-paste glue or skipped checks.</p>
                     </div>
                   </div>
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>FLOWX WORKFLOW STATUS</span><span>LAUNCHED</span></div>
+                    <div class="demo-pane-head"><span>FLOW DETAILS</span><span>STEP 2</span></div>
                     <div class="demo-visual">
                       <ol class="demo-flow-list">
-                        <li class="demo-flow-item is-active"><div><strong>Request understood</strong><small>Topic: Local AI note-taking tools · Length: Concise</small></div><span class="wf-pill is-done">ALIGNED</span></li>
-                        <li class="demo-flow-item"><div><strong>Skill rules &amp; tools loaded</strong><small>Search tools, fact-checking rules, and brief layout are all ready</small></div><span class="wf-pill is-done">READY</span></li>
+                        <li class="demo-flow-item"><div><strong>1. Match sub-Agent</strong><small>Topic aligned: Local AI note-taking tools</small></div><span class="wf-pill is-done">DONE</span></li>
+                        <li class="demo-flow-item is-active"><div><strong>2. Gather &amp; cross-check</strong><small>Checked 6 tools and flagged 2 pricing conflicts</small></div><span class="wf-pill is-done">DONE</span></li>
+                        <li class="demo-flow-item"><div><strong>3. Pause on conflict</strong><small>Preparing one quick scope question</small></div><span class="wf-pill is-ready">NEXT</span></li>
+                        <li class="demo-flow-item"><div><strong>4. Deliver brief</strong><small>Waiting for confirmation</small></div><span class="wf-pill">QUEUED</span></li>
                       </ol>
                     </div>
                   </div>
@@ -532,19 +445,19 @@
               <div class="demo-step-panel" role="tabpanel" id="demo-panel-3" aria-labelledby="demo-tab-3" data-demo-panel hidden>
                 <div class="demo-panes">
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>YOUR EVERYDAY AGENT CHAT</span><span class="demo-status is-run">RUNNING STEPS</span></div>
+                    <div class="demo-pane-head"><span>EVERYDAY CHAT</span><span class="demo-status is-pause">CONFIRMED</span></div>
                     <div class="demo-pane-body">
-                      <div class="chat-call">Running automatically: Gather sources → Cross-check facts</div>
-                      <p class="demo-narrative">Work that used to require hopping across multiple tabs and workflows now runs smoothly in order, without skipping verification.</p>
+                      <div class="chat-bubble is-handoff"><small>AGENT TO YOU</small>Sources conflict: focus on free personal plans only, or include paid team tiers?</div>
+                      <div class="chat-bubble is-user"><small>YOU</small>Free personal plans only, and note offline support</div>
                     </div>
                   </div>
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>FLOWX WORKFLOW STATUS</span><span>STEPS 1 → 2</span></div>
+                    <div class="demo-pane-head"><span>FLOW DETAILS</span><span>STEP 3</span></div>
                     <div class="demo-visual">
                       <ol class="demo-flow-list">
-                        <li class="demo-flow-item"><div><strong>1. Gather sources</strong><small>Collected official docs and recent reviews for 6 popular tools</small></div><span class="wf-pill is-done">DONE</span></li>
-                        <li class="demo-flow-item is-active"><div><strong>2. Cross-check facts</strong><small>Flagged conflicting pricing and offline claims across 2 sources</small></div><span class="wf-pill is-done">DONE</span></li>
-                        <li class="demo-flow-item"><div><strong>3. Confirm scope</strong><small>Handing over for a quick check</small></div><span class="wf-pill is-ready">NEXT</span></li>
+                        <li class="demo-flow-item"><div><strong>1–2. Gather &amp; cross-check</strong><small>Earlier progress stays saved—zero restart</small></div><span class="wf-pill is-done">SAVED</span></li>
+                        <li class="demo-flow-item is-paused"><div><strong>3. Pause on conflict</strong><small>Applied your answer and resumed in place</small></div><span class="wf-pill is-pause">DECIDED</span></li>
+                        <li class="demo-flow-item is-active"><div><strong>4. Deliver brief</strong><small>Delivered the free-plan brief with citations</small></div><span class="wf-pill is-done">DELIVERED</span></li>
                       </ol>
                     </div>
                   </div>
@@ -554,323 +467,51 @@
               <div class="demo-step-panel" role="tabpanel" id="demo-panel-4" aria-labelledby="demo-tab-4" data-demo-panel hidden>
                 <div class="demo-panes">
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>YOUR EVERYDAY AGENT CHAT</span><span class="demo-status is-pause">PAUSED FOR YOU</span></div>
+                    <div class="demo-pane-head"><span>EVERYDAY CHAT</span><span class="demo-status is-done">EVOLVED</span></div>
                     <div class="demo-pane-body">
-                      <div class="chat-bubble is-handoff"><small>WORKFLOW PAUSES · NEVER GUESSES BLINDLY</small>When sources disagree on scope, the workflow pauses cleanly and sends one clear question back to your Agent.</div>
-                      <p class="demo-narrative">All progress from earlier steps stays saved—nothing is wasted and nothing has to start over.</p>
+                      <div class="chat-bubble is-user"><small>YOU</small>Always end with an "Offline support + Best for" table from now on</div>
+                      <div class="chat-bubble is-result"><small>AGENT · UPGRADED TO V3</small>Updated step 4 only and verified it—steps 1 to 3 stay untouched</div>
                     </div>
                   </div>
                   <div class="demo-pane">
-                    <div class="demo-pane-head"><span>FLOWX WORKFLOW STATUS</span><span>WAITING</span></div>
+                    <div class="demo-pane-head"><span>FLOW DETAILS</span><span>STEP 4 · V2 → V3</span></div>
                     <div class="demo-visual">
                       <ol class="demo-flow-list">
-                        <li class="demo-flow-item"><div><strong>1. Gather sources · 2. Cross-check</strong><small>Intermediate results safely saved</small></div><span class="wf-pill is-done">SAVED</span></li>
-                        <li class="demo-flow-item is-paused"><div><strong>3. Confirm scope (paused)</strong><small>Question: Compare free personal plans only, or include paid team tiers too?</small></div><span class="wf-pill is-pause">YOUR CALL</span></li>
-                        <li class="demo-flow-item"><div><strong>4. Compile brief</strong><small>Ready to continue once you reply</small></div><span class="wf-pill">WAITING</span></li>
+                        <li class="demo-flow-item"><div><strong>1–3. Gather · Check · Confirm</strong><small>Unchanged steps reused with zero rework</small></div><span class="wf-pill is-done">STABLE</span></li>
+                        <li class="demo-flow-item is-updated"><div><strong>4. Deliver brief (patched)</strong><small>Added the Offline support + Best for comparison table</small></div><span class="wf-pill is-ready">EVOLVED V3</span></li>
                       </ol>
                     </div>
                   </div>
                 </div>
               </div>
-
-              <div class="demo-step-panel" role="tabpanel" id="demo-panel-5" aria-labelledby="demo-tab-5" data-demo-panel hidden>
-                <div class="demo-panes">
-                  <div class="demo-pane">
-                    <div class="demo-pane-head"><span>YOUR EVERYDAY AGENT CHAT</span><span class="demo-status is-pause">QUICK REPLY</span></div>
-                    <div class="demo-pane-body">
-                      <div class="chat-bubble is-handoff"><small>AGENT TO YOU</small>Two sources use different pricing scopes: should the brief focus on free personal plans only, or include paid team tiers?</div>
-                      <div class="chat-bubble is-user"><small>YOU</small>Free personal plans only, and note the publication date on both sources.</div>
-                      <p class="demo-narrative">If your Agent already knows your preference from earlier in the chat, it can answer on your behalf without even interrupting you.</p>
-                    </div>
-                  </div>
-                  <div class="demo-pane">
-                    <div class="demo-pane-head"><span>CLEAN TEAMWORK</span><span>YOU + AGENT + FLOWX</span></div>
-                    <div class="demo-visual">
-                      <div class="demo-evolve-note">
-                        <strong>Better than plain chat:</strong><br />
-                        You and your Agent focus on judgment and taste; FlowX handles the repetitive steps, tool calls, and progress tracking underneath.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="demo-step-panel" role="tabpanel" id="demo-panel-6" aria-labelledby="demo-tab-6" data-demo-panel hidden>
-                <div class="demo-panes">
-                  <div class="demo-pane">
-                    <div class="demo-pane-head"><span>YOUR EVERYDAY AGENT CHAT</span><span class="demo-status is-done">DELIVERED</span></div>
-                    <div class="demo-pane-body">
-                      <div class="chat-bubble is-result"><small>AGENT DELIVERS BRIEF</small>Here is your concise comparison focused on free personal plans, with dated citations for every source.</div>
-                      <p class="demo-narrative">The workflow picks up right from step 3—keeping steps 1 and 2 intact—and delivers the polished result straight into your chat.</p>
-                    </div>
-                  </div>
-                  <div class="demo-pane">
-                    <div class="demo-pane-head"><span>FLOWX WORKFLOW STATUS</span><span>COMPLETED</span></div>
-                    <div class="demo-visual">
-                      <ol class="demo-flow-list">
-                        <li class="demo-flow-item"><div><strong>1. Gather sources · 2. Cross-check</strong><small>Reused saved progress</small></div><span class="wf-pill is-done">DONE</span></li>
-                        <li class="demo-flow-item"><div><strong>3. Confirm scope</strong><small>Applied: free personal plans + dated citations</small></div><span class="wf-pill is-done">DONE</span></li>
-                        <li class="demo-flow-item is-active"><div><strong>4. Compile brief</strong><small>Final brief delivered and logged locally</small></div><span class="wf-pill is-done">DELIVERED</span></li>
-                      </ol>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="demo-step-panel" role="tabpanel" id="demo-panel-7" aria-labelledby="demo-tab-7" data-demo-panel hidden>
-                <div class="demo-panes">
-                  <div class="demo-pane">
-                    <div class="demo-pane-head"><span>YOUR EVERYDAY AGENT CHAT</span><span class="demo-status is-done">SELF-EVOLVED</span></div>
-                    <div class="demo-pane-body">
-                      <div class="chat-bubble is-user"><small>YOU</small>Looks great! Update this workflow so next time it always ends with a quick table showing offline support and who each tool is best for.</div>
-                      <div class="chat-bubble is-result"><small>AGENT · WORKFLOW UPGRADED TO V3</small>Done! I updated only the "Compile brief" step and kept the first three steps untouched. Next time you run it, that table will be included automatically.</div>
-                      <p class="demo-narrative"><strong>That is chat-driven self-evolution:</strong> no code to edit, no rebuilding from zero—your workflow improves right alongside your daily conversations.</p>
-                    </div>
-                  </div>
-                  <div class="demo-pane">
-                    <div class="demo-pane-head"><span>FLOWX SELF-EVOLUTION</span><span>V2 → V3</span></div>
-                    <div class="demo-visual">
-                      <ol class="demo-flow-list">
-                        <li class="demo-flow-item"><div><strong>1. Gather · 2. Cross-check · 3. Confirm</strong><small>Trusted steps remain untouched and stable</small></div><span class="wf-pill is-done">UNCHANGED</span></li>
-                        <li class="demo-flow-item is-updated"><div><strong>4. Compile brief (upgraded via chat)</strong><small>Now includes the offline support &amp; best-for table, verified automatically</small></div><span class="wf-pill is-ready">EVOLVED V3</span></li>
-                      </ol>
-                      <div class="demo-evolve-note">
-                        <strong>Gets smarter with use:</strong> Every tweak you mention in chat becomes a permanent upgrade instead of getting forgotten next session.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="demo-prompt-wrap">
-            <div class="agent-prompt">
-              <div class="prompt-header"><span>COPY TO YOUR AGENT TO TRY CREATING A SELF-EVOLVING WORKFLOW</span><button type="button" class="copy-button" data-copy-target="demo-capability-prompt" data-copied="Copied" data-failed="Copy manually" aria-label="Copy interactive workflow prompt"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
-              <p id="demo-capability-prompt">Use FlowX to create a reusable "Research Brief" workflow: when I give you a topic, gather and cross-check sources, pause to ask me if the scope is unclear or sources disagree, and return a clean sourced brief. Then show me how to call it with one message next time—and how to modify any step just by chatting with you.</p>
-              <span class="copy-result" role="status" aria-live="polite"></span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 7: Real Recorded Product Session -->
-      <section class="section examples-section" id="examples">
-        <div class="container">
-          <div class="section-intro split-intro">
-            <div>
-              <p class="eyebrow"><span>06</span> / RECORDED SESSION</p>
-              <h2>Watch a real 57-second<br /><span class="text-gradient">FlowX session in action.</span></h2>
-            </div>
-            <p class="section-lead">An authentic recorded run: ask your Agent to turn "write prompts → generate four candidate images → score and pick the best" into one FlowX workflow, verify it automatically, and watch every step live on the canvas.</p>
-          </div>
-          <a class="example-card" href="assets/picture-workflow-demo.html" aria-label="Open the interactive picture workflow demo">
-            <div class="example-copy">
-              <span class="interface-label">AUTHENTIC RECORDING · DEEPSEEK HARNESS</span>
-              <h3>Picture generation workflow demo</h3>
-              <p>Follow the everyday chat on the left alongside the visual workflow canvas on the right: one request builds a multi-step image workflow, generates four options, ranks them, and saves every output—ready to tweak in chat anytime.</p>
-              <ul class="example-tags">
-                <li>57-SECOND RECORDING</li>
-                <li>AUTOMATICALLY VERIFIED</li>
-                <li>VISUAL WORKFLOW CANVAS</li>
-              </ul>
-              <span class="example-link">Open the interactive recording <span aria-hidden="true">↗</span></span>
-            </div>
-            <div class="example-preview" aria-hidden="true">
-              <img src="assets/picture-workflow-demo.gif" alt="" width="1024" height="720" loading="lazy" />
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <!-- Section 8: Everyday workflow examples -->
-      <section class="section" id="capabilities">
-        <div class="container">
-          <div class="section-intro split-intro">
-            <div>
-              <p class="eyebrow"><span>07</span> / EVERYDAY WORKFLOWS</p>
-              <h2>Turn recurring work into<br /><span class="text-gradient">one workflow you can call anytime.</span></h2>
-            </div>
-            <p class="section-lead">Here are everyday workflows you can create just by chatting with your Agent—then reuse and evolve whenever your needs change. Find ready-to-copy prompts in the <a class="text-link" href="showcase.html">Showcase ↗</a>.</p>
-          </div>
-          <div class="capability-gallery">
-            <article class="capability-card">
-              <div class="capability-head">
-                <span class="card-index">01 / RESEARCH</span>
-                <span class="capability-badge">POPULAR USE CASE</span>
-              </div>
-              <h3>Research &amp; Brief Assistant</h3>
-              <p>Stop manually searching ten tabs and stitching notes together. One workflow gathers sources, cross-checks claims, pauses when scope is unclear, and delivers a clean brief.</p>
-              <ul class="capability-list">
-                <li>Searches your connected sources and collects references</li>
-                <li>Extracts key takeaways and flags conflicting numbers</li>
-                <li>Pauses to check your preference instead of guessing</li>
-                <li>Delivers a polished brief—and evolves whenever you ask to add new sections</li>
-              </ul>
-              <p class="capability-boundary"><strong>Tip:</strong> Connect web search or external APIs in the workflow setup when live online lookup is needed.</p>
-            </article>
-
-            <article class="capability-card">
-              <div class="capability-head">
-                <span class="card-index">02 / CONTENT</span>
-                <span class="capability-badge">POPULAR USE CASE</span>
-              </div>
-              <h3>Social &amp; Content Assistant</h3>
-              <p>Draft accurate posts and replies grounded in your real project docs—combining research, multiple draft angles, and your final review in one flow.</p>
-              <ul class="capability-list">
-                <li>Reads the original thread and spots the core question</li>
-                <li>Checks verified facts against your local docs or notes</li>
-                <li>Generates several distinct reply options in one pass</li>
-                <li>Pauses for your pick and edits before returning the final draft</li>
-              </ul>
-              <p class="capability-boundary"><strong>Boundary:</strong> Drafts are always reviewed by you first; external posting only happens if you explicitly connect and approve a publishing tool.</p>
-            </article>
-
-            <article class="capability-card">
-              <div class="capability-head">
-                <span class="card-index">03 / SUPPORT &amp; EMAIL</span>
-                <span class="capability-badge">POPULAR USE CASE</span>
-              </div>
-              <h3>Support &amp; Inbox Triage</h3>
-              <p>Handle routine messages consistently according to your rules, while automatically pausing to ask you whenever an unusual request or policy exception comes up.</p>
-              <ul class="capability-list">
-                <li>Sorts incoming messages by category and urgency</li>
-                <li>Applies your standard guidelines and refund limits</li>
-                <li>Pauses on edge cases so you stay in control before anything is sent</li>
-                <li>Prepares clear, polite draft replies ready for quick approval</li>
-              </ul>
-              <p class="capability-boundary"><strong>Boundary:</strong> Sending emails or syncing with a helpdesk is opt-in through external tools you choose to connect.</p>
-            </article>
-
-            <article class="capability-card">
-              <div class="capability-head">
-                <span class="card-index">04 / VISUAL &amp; VIDEO</span>
-                <span class="capability-badge is-media">MULTI-STEP CREATIVE</span>
-              </div>
-              <h3>Image &amp; Video Production</h3>
-              <p>Connect storyboarding, resizing assets, generating image or video variations, and picking the winner in one pipeline—and tweak any single step in chat without redoing the rest.</p>
-              <ul class="capability-list">
-                <li>Turns a rough idea into structured scenes and prompts</li>
-                <li>Crops images, prepares assets, or trims video clips automatically</li>
-                <li>Runs your connected image, video, or 3D tools in sequence</li>
-                <li>Keeps every draft and version organized so you can refine step by step</li>
-              </ul>
-              <p class="capability-boundary"><strong>Tip:</strong> External image or video generation uses your own provider keys configured for that workflow.</p>
-            </article>
-          </div>
-          <div class="page-actions">
-            <a class="button button-outline" href="showcase.html">Browse more ideas &amp; ready-to-copy prompts <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 9: Open-source snapshot & deeper links -->
-      <section class="section grid-surface" id="architecture">
-        <div class="container">
-          <div class="section-intro split-intro">
-            <div>
-              <p class="eyebrow"><span>08</span> / OPEN SOURCE &amp; GO DEEPER</p>
-              <h2>Free, open source, local-first—<br /><span class="text-gradient">simple to use, deep when you need it.</span></h2>
-            </div>
-            <p class="section-lead">FlowX is open source under Apache 2.0 and keeps every workflow and run log right on your own computer. Everyday users only need chat; developers can inspect the full tool surface and manual anytime.</p>
-          </div>
-
-          <div class="open-strip-grid">
-            <article class="signal-panel">
-              <div class="signal-head"><h3>Open-Source Live Snapshot</h3><span>LATEST <span data-github-stat="latest_release">v1.0.6</span></span></div>
-              <div class="metric-grid">
-                <div class="metric"><strong data-github-stat="stargazers_count">303</strong><span>GITHUB STARS · LIVE</span></div>
-                <div class="metric"><strong>23</strong><span>MCP TOOLS · 1 CORE</span></div>
-                <div class="metric"><strong data-github-stat="forks_count">12</strong><span>GITHUB FORKS · LIVE</span></div>
-                <div class="metric"><strong data-github-stat="releases_count">8</strong><span>RELEASES · APACHE 2.0</span></div>
-              </div>
-              <p class="live-stat signal-footnote">All workflows live locally on your machine · Free &amp; open source · No cloud lock-in</p>
-            </article>
-
-            <article class="signal-panel">
-              <div class="signal-head"><h3>Want to explore further?</h3><a href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">GITHUB REPO ↗</a></div>
-              <div class="doc-quick-grid">
-                <a class="doc-quick-link" href="why.html">
-                  <strong>Why FlowX ↗</strong>
-                  <span>See how FlowX complements Skills and MCP without replacing your Agent.</span>
-                </a>
-                <a class="doc-quick-link" href="showcase.html">
-                  <strong>Showcase &amp; Prompts ↗</strong>
-                  <span>Copyable prompts and complete examples you can try right away.</span>
-                </a>
-                <a class="doc-quick-link" href="manual.html">
-                  <strong>Setup &amp; User Manual ↗</strong>
-                  <span>Step-by-step connection guides for mainstream Agents and safety notes.</span>
-                </a>
-                <a class="doc-quick-link" href="tools.html">
-                  <strong>Developer Tool Surface ↗</strong>
-                  <span>All 23 MCP tools, Python SDK, and A2A reference for technical builders.</span>
-                </a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 10: FAQ for everyday agent users -->
-      <section class="section faq-section" id="faq">
-        <div class="container faq-layout">
-          <div>
-            <p class="eyebrow"><span>09</span> / FAQ</p>
-            <h2>Straight answers,<br />no jargon.</h2>
-            <p class="section-lead">Common questions from people who use AI Agents every day.</p>
-            <a class="text-link" href="manual.html#guardrails">Read full safety &amp; guardrails ↗</a>
-          </div>
-          <div class="faq-list">
-            <details open>
-              <summary>I already have Skills and a few separate workflows—why switch to FlowX?<span aria-hidden="true">+</span></summary>
-              <p>Before FlowX, you had to maintain a Skill prompt in one place, separate mini-workflows in another, and external tools somewhere else—copy-pasting between them by hand. FlowX combines <strong>Skill + Agent Workflow + Tools (MCP calls)</strong> into a single workflow, so you only manage and call one thing.</p>
-            </details>
-            <details>
-              <summary>What if my needs change later—do I have to rebuild the workflow from scratch?<span aria-hidden="true">+</span></summary>
-              <p>Not at all! FlowX supports <strong>editing and self-evolving workflows right in chat</strong>. Just tell your Agent what you want to adjust—add a check, change a step, or tweak the final format—and it updates only the affected step while saving a clean new version.</p>
-            </details>
-            <details>
-              <summary>Do I need to stop using Cursor, Claude, Copilot, or my current Agent?<span aria-hidden="true">+</span></summary>
-              <p>No. FlowX is not another chat app. It connects to mainstream AI Agents via standard MCP and Skills so you keep working in the assistant you already know and love.</p>
-            </details>
-            <details>
-              <summary>I mostly just chat with my AI Agent and don't code much—can I still use FlowX?<span aria-hidden="true">+</span></summary>
-              <p>Yes. Creating a workflow, running it, answering a mid-run confirmation, and evolving it later all happen in plain conversation. Once your Agent installs FlowX for you (with Python and Git on your computer), everything else is just chatting.</p>
-            </details>
-            <details>
-              <summary>Do I need to pay for an extra LLM API key just for FlowX?<span aria-hidden="true">+</span></summary>
-              <p>No. FlowX itself does not call an LLM—it works with the AI Agent you already have. You only need provider keys if a specific workflow you build calls an external paid service (like a dedicated web search or image generator).</p>
-            </details>
-            <details>
-              <summary>Where are my workflows and run history stored?<span aria-hidden="true">+</span></summary>
-              <p>Everything is stored locally in a folder on your own machine, so you can inspect or back it up anytime. Because workflows run locally, always review what external tools or actions a workflow uses before running it.</p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 11: Final CTA & Easy Quick Start -->
+      <!-- Section 5: Copy to your agent & Start using -->
       <section class="contact-section" id="get-started">
         <div class="container contact-inner" id="quickstart">
           <div>
-            <p class="eyebrow"><span>10</span> / GET STARTED</p>
-            <h2>Paste this into your Agent and get<br /><span class="text-gradient">your first FlowX workflow in 5 minutes.</span></h2>
-            <p>No need to read a long manual first. Send the message below to Claude, Cursor, Copilot, Codex, or any mainstream AI Agent—it will set up FlowX locally and build your first self-evolving workflow step by step.</p>
-            <div class="quickstart-prereq">
-              <strong>What you need:</strong> Python 3.10+ and Git on your computer, plus any AI Agent that supports MCP or Skills.
-            </div>
+            <p class="eyebrow"><span>04</span> / COPY TO YOUR AGENT · START USING</p>
+            <h2>Copy to your agent · Start using</h2>
+            <p>Send this to Claude, Cursor, Copilot, Codex, or any MCP / Skill Agent to install FlowX and create your first sub-Agent workflow</p>
             <div class="code-window install-window">
-              <div class="code-header"><span>STARTER MESSAGE · COPY &amp; PASTE TO YOUR AGENT</span><button type="button" class="copy-button" data-copy-target="install-cta" data-copied="Copied" data-failed="Copy manually" aria-label="Copy starter message"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
+              <div class="code-header"><span>STARTER MESSAGE · COPY TO YOUR AGENT</span><button type="button" class="copy-button" data-copy-target="install-cta" data-copied="Copied" data-failed="Copy manually" aria-label="Copy starter message"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
               <pre class="prompt-pre"><code id="install-cta">Please read https://www.flow-x.work/manual.html#install and help me install and connect FlowX locally (via MCP or Skill for this Agent). Once ready, build me a reusable "Research Brief" FlowX workflow: when I give you a topic, gather and cross-check sources, pause to confirm with me if the scope is unclear, and return a clean sourced brief. Then show me how to call it with one message next time and how to modify or evolve any step just by chatting. Never ask me for secrets or API keys in chat.</code></pre>
               <span class="copy-result" role="status" aria-live="polite"></span>
             </div>
-            <div class="contact-actions">
-              <a class="button button-primary" href="manual.html#install">See setup steps <span aria-hidden="true">↗</span></a>
-              <a class="button button-outline" href="showcase.html">Explore workflow ideas <span aria-hidden="true">↗</span></a>
-              <a class="button button-outline" href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">Star on GitHub <span aria-hidden="true">↗</span></a>
+            <p class="quickstart-prereq"><strong>Requirements:</strong> Python 3.10+ · Git · Any AI Agent supporting MCP or Skills</p>
+
+            <div class="stats-pill-strip" aria-label="Open-source live snapshot">
+              <span class="stats-pill">Latest <strong data-github-stat="latest_release">v1.0.6</strong></span>
+              <span class="stats-pill">Stars <strong data-github-stat="stargazers_count">303</strong></span>
+              <span class="stats-pill">Forks <strong data-github-stat="forks_count">12</strong></span>
+              <span class="stats-pill">Releases <strong data-github-stat="releases_count">8</strong></span>
+              <span class="stats-pill">Apache 2.0 · Local-first</span>
             </div>
-            <div class="contact-email"><span>Contact</span><a href="mailto:peterxcx@gmail.com">peterxcx@gmail.com</a> · <a href="https://discord.com/invite/KHnDtNqxp" target="_blank" rel="noopener noreferrer">Discord</a></div>
+
+            <div class="contact-email"><span>Contact</span><a href="mailto:peterxcx@gmail.com">peterxcx@gmail.com</a> · <a href="https://discord.com/invite/KHnDtNqxp" target="_blank" rel="noopener noreferrer">Discord</a> · <a href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
           </div>
           <figure class="contact-qr"><img src="assets/qrcode.svg" alt="FlowX WeChat contact QR code" loading="lazy" /><figcaption>Connect on WeChat</figcaption></figure>
         </div>

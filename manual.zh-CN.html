@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090b0f" />
+    <meta name="theme-color" content="#05070e" />
     <meta name="google-site-verification" content="z1j2lOwTCyCSmdxdT_rCZAdQoIIs76KouPiEtdd7D3k" />
     <meta name="baidu-site-verification" content="codeva-i7WjuOg6xc" />
     <meta name="yandex-verification" content="f1fecc89b8e0a217" />
@@ -67,7 +67,7 @@
             <a href="manual.zh-CN.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">中</a><span aria-hidden="true">/</span><a href="manual.html" lang="en" hreflang="en">EN</a>
           </nav>
           <a class="header-github" href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          <a class="button button-small button-light" href="#install">安装 FlowX <span aria-hidden="true">↗</span></a>
+          <a class="button button-small button-light" href="index.zh-CN.html#get-started">复制一句，即用 <span aria-hidden="true">↗</span></a>
         </div>
 
         <details class="mobile-menu">
@@ -77,7 +77,7 @@
             <a href="tools.zh-CN.html">工具面</a>
             <a href="showcase.zh-CN.html">案例</a>
             <a href="manual.zh-CN.html" aria-current="page">手册</a>
-            <a href="#install">安装 FlowX</a>
+            <a href="index.zh-CN.html#get-started">复制一句，即用</a>
             <a href="https://github.com/AIpRoBuilder/FlowX" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <div class="mobile-languages" aria-label="选择语言"><a href="manual.zh-CN.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="manual.html" lang="en" hreflang="en">English ↗</a></div>
           </nav>
@@ -113,6 +113,7 @@
             <a href="#a2a">A2A</a>
             <a href="#architecture">架构</a>
             <a href="#guardrails">安全边界</a>
+            <a href="#faq">常见问题</a>
           </nav>
 
           <div class="manual-content">
@@ -305,14 +306,45 @@ plugins/        DeepSeek Harness · Hermes（只读查看器）</pre>
               </ul>
               <div class="manual-note"><strong>需要完整协议？</strong>阅读 <a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/DYNAMIC_WORKFLOW.md" target="_blank" rel="noopener noreferrer">DYNAMIC_WORKFLOW.md</a> 了解构建器细节，<a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/RUNTIME.md" target="_blank" rel="noopener noreferrer">RUNTIME.md</a> 了解运行时兼容性，<a href="https://github.com/AIpRoBuilder/FlowX/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">PROVENANCE.md</a> 了解源码来源。</div>
             </section>
+
+            <section class="manual-block" id="faq">
+              <p class="eyebrow"><span>11</span> / 常见问题</p>
+              <h2>常见问题解答</h2>
+              <div class="faq-list">
+                <details open>
+                  <summary>我本来就在用 Skill 和好几个工作流，为什么换成 FlowX？<span aria-hidden="true">+</span></summary>
+                  <p>以前需要分别维护 Skill 说明、零散小流程和多个外部工具，每次都要手动衔接。FlowX 将 <strong>Skill + 工作流 + MCP 工具</strong>封装成一条可调用的子 Agent，日常只需调用这一条流程。</p>
+                </details>
+                <details>
+                  <summary>需求变了以后，工作流要重头再建吗？<span aria-hidden="true">+</span></summary>
+                  <p>不用。FlowX 支持<strong>对话修改与自演化</strong>，直接告诉 Agent 要调整哪一步，它会自动局部更新并保留历史版本，未变动的步骤直接复用。</p>
+                </details>
+                <details>
+                  <summary>用了 FlowX 需要换掉 Cursor / Claude / Copilot 吗？<span aria-hidden="true">+</span></summary>
+                  <p>不需要。FlowX 通过通用 MCP 和 Skill 接入你现有的 AI Agent，照常在熟悉的界面里聊天即可。</p>
+                </details>
+                <details>
+                  <summary>不太会写代码能用吗？<span aria-hidden="true">+</span></summary>
+                  <p>可以。创建、调用、暂停确认和对话微调全程使用自然语言完成，只需电脑安装 Python 3.10+ 和 Git。</p>
+                </details>
+                <details>
+                  <summary>FlowX 需要额外购买大模型 API 吗？<span aria-hidden="true">+</span></summary>
+                  <p>不需要。FlowX 自身不调用大模型，直接复用你现有 Agent；只有当某条工作流专门连接外部付费工具时，才需要为该工具填写密钥。</p>
+                </details>
+                <details>
+                  <summary>工作流和运行记录保存在哪里？<span aria-hidden="true">+</span></summary>
+                  <p>全部保存在你本机目录中，方便随时检查与备份；运行前请先审阅代码和外部操作权限。</p>
+                </details>
+              </div>
+            </section>
           </div>
         </div>
       </section>
 
       <section class="build-cta">
         <div class="container build-cta-inner">
-          <p class="eyebrow"><span>11</span> / 下一步</p>
-          <h2>构建并调用<br /><span class="text-gradient">你的第一个可调用能力。</span></h2>
+          <p class="eyebrow"><span>12</span> / 下一步</p>
+          <h2>构建并调用<br /><span class="text-gradient">你的第一个可调用能力</span></h2>
           <p class="section-lead">挑一项团队经常手工重复的流程，从案例页复制一份能力蓝图，或直接运行仓库自带的离线 Python SDK 示例。</p>
           <div class="page-actions">
             <a class="button button-primary" href="showcase.zh-CN.html">浏览能力示例 <span aria-hidden="true">↗</span></a>
